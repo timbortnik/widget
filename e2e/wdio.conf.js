@@ -18,13 +18,14 @@ exports.config = {
   runner: 'local',
 
   // Appium drives an Android emulator — no browser, so no virtual display is needed.
-  // Without this, WDIO 9 wraps each worker in xvfb-run when DISPLAY is unset, and
-  // Ubuntu 26.04's xvfb-run closes the worker's IPC fd: every worker dies with
+  // WDIO 10 renamed `autoXvfb` to this (default true: it starts a Weston/Xvfb
+  // server for the run). WDIO 9's version wrapped each worker in xvfb-run, and
+  // Ubuntu 26.04's xvfb-run closes the worker's IPC fd: every worker died with
   // "write EINVAL" on its first process.send (webdriverio/webdriverio#15685).
-  autoXvfb: false,
+  displayServerEnabled: false,
 
-  // Expect an Appium 2 server already running on this address (started by the
-  // CI step / `npm run appium`). Appium 2's default base path is '/'.
+  // Expect an Appium server already running on this address (started by the
+  // CI step / `npm run appium`). Appium's default base path is '/' (since 2.0).
   hostname: process.env.APPIUM_HOST || '127.0.0.1',
   port: Number(process.env.APPIUM_PORT || 4723),
   path: '/',
