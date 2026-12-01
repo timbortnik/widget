@@ -7,7 +7,9 @@
 set -o pipefail
 cd "$(dirname "$0")" || exit 1
 
-APPIUM_HOME="$PWD/.appium" npx appium --base-path / --log-timestamp > appium.log 2>&1 &
+# --log-level debug: Appium 4 lowered the default to info; keep appium.log (a CI
+# artifact) as detailed as it was under Appium 3.
+APPIUM_HOME="$PWD/.appium" npx appium --base-path / --log-timestamp --log-level debug > appium.log 2>&1 &
 appium_pid=$!
 
 # Wait up to ~60s for the server to accept connections, then fail fast if it
