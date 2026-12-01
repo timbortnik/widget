@@ -17,10 +17,17 @@
     "webdriverio": "10.2.0"
   },
   "//uiautomator2": "Driver installed via `npm run driver:install` (uiautomator2@10.4.1, peer-requires Appium ^4.0.0-beta.8). Not an npm dependency; lives under APPIUM_HOME=./.appium.",
-  "//overrides": "@wdio/session: wdio 10.2.0 declares an optional peer `appium: ^3.0.0`. With appium 4 at the root, npm nests a second appium@3 under @wdio/cli and @wdio/local-runner (Dependabot's lockfile for this bump omitted them, so `npm ci` failed). The peer only serves the `wdio session` agent daemon, which spawns Appium for mobile targets; `wdio run` never uses it, and we start Appium ourselves (run-ci.sh / `npm run appium`). So widen the peer to accept the root appium. Use a range, not `$appium`: npm 10 fails a fresh resolve with \"Unable to resolve reference $appium\". Drop once @wdio/session accepts appium 4.",
+  "//overrides": "@wdio/session: wdio 10.2.0 declares an optional peer `appium: ^3.0.0`. With appium 4 at the root, npm nests a second appium@3 under @wdio/cli and @wdio/local-runner (Dependabot's lockfile for this bump omitted them, so `npm ci` failed). The peer only serves the `wdio session` agent daemon, which spawns Appium for mobile targets; `wdio run` never uses it, and we start Appium ourselves (run-ci.sh / `npm run appium`). So widen the peer to accept the root appium. Use a range, not `$appium`: npm 10 fails a fresh resolve with \"Unable to resolve reference $appium\". Drop once @wdio/session accepts appium 4. mocha: 12.0.3 (latest, required by @wdio/mocha-framework 10) depends on glob ^13 and minimatch ^10.2.2, which resolve to glob 13.0.7 (GHSA-qxr8-q827-836c, >=13.0.5 <=14.0.5, fixed 14.0.6: ignore patterns skip braceExpandMax) and minimatch 10.2.6 (GHSA-g3hv-75wg-m249, <11.0.1: pattern amplification DoS). Both are fixed only in a new major, so give mocha the root glob 14 and minimatch 11 together. glob 14 is built on minimatch 11, unlike the rejected global `minimatch: ^11` override, under which glob 13 silently matched nothing. Mocha only uses them in lib/cli (spec lookup/watch); wdio passes spec files itself but loads those modules via run-helpers.cjs. Verified identical, non-empty results for lookupFiles (glob, directory, brace) and collectFiles (with and without ignore), and that the modules load. archiver: 8.0.0 (latest, via @appium/support and webdriverio) pins readdir-glob ^3.0.0, which uses minimatch ^10.2.2 (GHSA-g3hv-75wg-m249). readdir-glob 4.0.0's published code is byte-identical to 3.0.0; only package.json changed (minimatch ^11.0.1, engines node >=20). Verified identical results for @appium/support zip.toArchive with pattern and ignore. Drop each override once mocha or archiver adopt the patched ranges.",
   "overrides": {
     "@wdio/session": {
       "appium": ">=3"
+    },
+    "mocha": {
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.1"
+    },
+    "archiver": {
+      "readdir-glob": "^4.0.0"
     }
   }
 }
