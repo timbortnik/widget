@@ -64,6 +64,24 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
+      # Robolectric downloads one android-all-instrumented jar per test SDK
+      # (~600 MB) from Maven Central at test time into ~/.m2/repository; our build
+      # never uses mavenLocal(), so nothing else lands there. Uncached, every run
+      # re-fetched them, and Maven Central fetch failures failed PR #92's Tests twice
+      # (attempt 1: HTTP 429). ~/.m2/settings.xml is skipped: setup-java writes it
+      # fresh each run.
+      # An exact key hit is never re-saved, so the key includes the test sources: a
+      # new @Config(sdk=...) produces a new entry rather than a download on every run.
+      # restore-keys only falls back within the same build.gradle.kts (Robolectric
+      # version), so jars for SDKs no longer used don't pile up across bumps.
+      - name: Cache Robolectric SDK jars
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-robolectric-${{ hashFiles('android/app/build.gradle.kts') }}-${{ hashFiles('android/app/src/test/**') }}
+          restore-keys: |
+            ${{ runner.os }}-robolectric-${{ hashFiles('android/app/build.gradle.kts') }}-
+
       - name: Install dependencies
         run: flutter pub get
 
