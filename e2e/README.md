@@ -1,15 +1,16 @@
 # E2E UI tests (Appium + UiAutomator2)
 
 Black-box UI tests that drive the **installed APK** on an Android emulator/device.
-The harness is pure JavaScript (WebdriverIO + Appium) with **no Flutter
-dependency** — it locates elements through the Android accessibility tree
+The harness is plain Node.js with **no Flutter dependency** and a single npm
+dependency, Appium. Specs run on Node's built-in test runner (`node:test`) and talk
+to Appium through a minimal W3C WebDriver client over `fetch` (`webdriver.js`).
+It locates elements through the Android accessibility tree
 (`resource-id` / `content-desc`), which the app populates via Flutter `Semantics`
 (see `lib/a11y_ids.dart`).
 
 ## Prerequisites
 
-- Node ≥ 22.23.4 on the 22 line (or ≥ 24.22.1 / ≥ 26.12.1 — WebdriverIO 10) and
-  npm ≥ 10 (Appium 4)
+- Node ^22.22.2, ^24.15.0 or ≥ 26 and npm ≥ 10 (Appium 4)
 - An Android emulator or device, **API ≥ 30**, **x86_64** (matches `make debug`)
 - A debug APK for that ABI — from the repo root:
   ```bash
@@ -30,6 +31,10 @@ npm test                      # terminal 2: emulator booted + apk built
 Test a different build with `APP_PATH=/abs/path/to.apk npm test`.
 
 ## Specs
+
+`e2e.js` is the entry point: it opens one Appium session (`driver.js`: capabilities,
+screenshots into `artifacts/`) and runs both specs in it, so the app is installed and
+fetches weather once per run.
 
 - `specs/home_happy_path.e2e.js` — launch + core navigation (location/theme sheets).
 - `specs/accessibility.e2e.js` — black-box ADA: every control exposes a

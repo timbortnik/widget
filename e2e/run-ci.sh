@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # CI entrypoint for the E2E specs: start the Appium server (the UiAutomator2
-# driver lives under ./.appium), wait for it to come up, run the WebdriverIO
-# specs, then stop it. Kept as a file rather than an inline `script:` because
+# driver lives under ./.appium), wait for it to come up, run the specs,
+# then stop it. Kept as a file rather than an inline `script:` because
 # android-emulator-runner mangles multi-line inline shell (the for-loop is split
 # and `sh -c` sees `for … do` with no `done`).
 set -o pipefail
