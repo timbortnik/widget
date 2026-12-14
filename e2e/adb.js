@@ -2,6 +2,10 @@
 // tree (resource-id, content-desc, selected, bounds), `input` taps and presses keys, and
 // `screencap` takes screenshots. Specs locate elements by { resourceId } (exact) or
 // { descriptionContains } (substring of content-desc).
+//
+// A dump takes ~2 s (uiautomator start-up + 1 s of UI idle), so the last one is kept as a
+// snapshot: every tap or back discards it, and a wait that misses re-dumps on each poll.
+// Reads in between (labels, sizes, `selected`, counts) all come from one dump.
 const { execFile } = require('node:child_process');
 const { promisify } = require('node:util');
 
@@ -83,6 +87,7 @@ class Device {
     this.appActivity = appActivity;
     this.onAction = onAction;
     this.density = null; // dpi, read in start()
+    this.snapshot = null; // parsed nodes of the last dump; null after any tap/back
   }
 
   // Fresh install with runtime permissions granted, then launch.
@@ -119,9 +124,19 @@ class Device {
     return out.slice(start, end + '</hierarchy>'.length);
   }
 
-  // On-screen nodes matching a selector, in document order.
-  async find(selector) {
-    return parseNodes(await this.dump()).filter((node) => isDisplayed(node) && matches(node, selector));
+  // On-screen nodes matching a selector, in document order: from the snapshot, or from a
+  // new dump if there is none or `fresh` is set.
+  async find(selector, { fresh = false } = {}) {
+    if (fresh || !this.snapshot) {
+      this.snapshot = null; // a failed dump must not leave an older screen behind
+      this.snapshot = parseNodes(await this.dump());
+    }
+    return this.snapshot.filter((node) => isDisplayed(node) && matches(node, selector));
+  }
+
+  async tap(x, y) {
+    this.snapshot = null;
+    await adb(['shell', 'input', 'tap', String(x), String(y)]);
   }
 
   $(selector) {
@@ -133,6 +148,7 @@ class Device {
   }
 
   async back() {
+    this.snapshot = null;
     await adb(['shell', 'input', 'keyevent', 'KEYCODE_BACK']);
     await this.onAction('back');
   }
@@ -159,19 +175,20 @@ class Element {
     return JSON.stringify(this.selector);
   }
 
-  // The first matching on-screen node, looked up afresh on every call.
+  // The first matching on-screen node (from the snapshot, see top of file).
   async node() {
     const [node] = await this.device.find(this.selector);
     if (!node) throw new Error(`No element on screen matches ${this}`);
     return node;
   }
 
+  // Checks the snapshot first; every further poll takes a new dump.
   async waitForDisplayed({ timeout }) {
     const deadline = Date.now() + timeout;
     let lastDumpError = null;
-    for (;;) {
+    for (let fresh = false; ; fresh = true) {
       try {
-        if ((await this.device.find(this.selector)).length) return;
+        if ((await this.device.find(this.selector, { fresh })).length) return;
       } catch (e) {
         if (!(e instanceof DumpError)) throw e;
         lastDumpError = e;
@@ -186,9 +203,7 @@ class Element {
 
   async click() {
     const { left, top, width, height } = boundsOf(await this.node());
-    const x = Math.round(left + width / 2);
-    const y = Math.round(top + height / 2);
-    await adb(['shell', 'input', 'tap', String(x), String(y)]);
+    await this.device.tap(Math.round(left + width / 2), Math.round(top + height / 2));
     await this.device.onAction('click');
   }
 

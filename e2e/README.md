@@ -47,7 +47,10 @@ weather is fetched once per run.
 
 - **Locators:** `{ resourceId }` (exact) or `{ descriptionContains }` (substring of
   `content-desc`). An element counts as displayed when the dump lists it with a
-  non-empty on-screen area. Every call dumps afresh, so nothing goes stale.
+  non-empty on-screen area.
+- **Speed:** a dump takes ~2 s, so the last one is reused until the next tap or
+  back; a wait that misses re-dumps on every poll. Reads between two actions
+  (labels, sizes, `selected`) cost no extra dump.
 - **Charts** are plain Flutter `Image` widgets (PNG rasterized natively), so a
   normal `Semantics` reaches them: they carry both a `resource-id`
   (`homeHourlyChart` / `homeWeeklyChart`) and a localized `content-desc` label
