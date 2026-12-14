@@ -1,7 +1,8 @@
-name: E2E (Appium)
+name: E2E
 
-# Black-box UI tests on an x86_64 emulator. Kept separate from test.yml because
-# it needs KVM + an emulator (slow, ~10-15 min) and builds a different ABI.
+# Black-box UI tests on an x86_64 emulator, driven with adb + uiautomator (no Appium).
+# Kept separate from test.yml because it needs KVM + an emulator (slow, ~10-15 min)
+# and builds a different ABI.
 # Runs on PRs to main (gate before merge), on push to main (catch post-merge
 # integration drift), and manually.
 on:
@@ -20,7 +21,7 @@ concurrency:
 
 jobs:
   e2e:
-    name: Appium UiAutomator2 (x86_64 emulator)
+    name: E2E (x86_64 emulator)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -46,21 +47,14 @@ jobs:
       - name: Build x86_64 debug APK
         run: flutter build apk --debug --target-platform android-x64
 
-      # ---- Test stage: pure Node + Appium, consumes the prebuilt APK ----
-      # No Flutter on PATH from here on; the test only needs the APK by path.
+      # ---- Test stage: plain Node + adb, consumes the prebuilt APK ----
+      # No Flutter on PATH from here on; the test only needs the APK by path. No npm
+      # dependencies: specs use node:test, and adb.js drives the emulator.
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
-          # Appium 4 engines: ^22.22.2 || ^24.15.0 || >=26 (the only npm dependency).
-          node-version: '^22.22.2'
-          cache: 'npm'
-          cache-dependency-path: e2e/package-lock.json
-      - name: Install E2E dependencies
-        working-directory: e2e
-        run: npm ci
-      - name: Install UiAutomator2 driver
-        working-directory: e2e
-        run: npm run driver:install # pinned uiautomator2@10.4.1 (Appium 4)
+          # node:test's TestContext.fullName needs Node >= 22.3.
+          node-version: '22'
 
       - name: Enable KVM
         run: |
@@ -109,6 +103,6 @@ jobs:
         with:
           name: e2e-artifacts
           path: |
-            e2e/appium.log
+            e2e/logcat.txt
             e2e/artifacts/
           if-no-files-found: ignore

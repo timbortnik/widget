@@ -1,5 +1,5 @@
 // Lean happy-path smoke test: the app launches and its core navigation works.
-// Pure black-box (Appium + UiAutomator2) against the installed apk — no Flutter.
+// Pure black-box (adb + the device's accessibility tree) against the installed apk — no Flutter.
 // Assertions target launch-stable chrome (located by resource-id), never weather
 // values or chart content.
 const { describe, it } = require('node:test');
@@ -7,14 +7,14 @@ const assert = require('node:assert/strict');
 const { driver } = require('../driver');
 const ids = require('../a11y_ids');
 
-const byId = (id) => driver.$(`new UiSelector().resourceId("${id}")`);
+const byId = (id) => driver.$({ resourceId: id });
 
 // The home (success) screen only renders once weather has loaded. On a cold CI
 // emulator with no cached data that means waiting out location resolution (up to
 // a 15s fallback timeout) plus the fetch + first render — so allow generous time
 // and ALWAYS wait for an element before acting on it.
 const READY = 60000;
-// How long a presence check retries before failing (WebdriverIO's expect default).
+// How long a presence check retries before failing; at least one UI dump always runs.
 const CHECK = 2000;
 
 describe('Meteograph — home happy path', () => {
@@ -33,7 +33,7 @@ describe('Meteograph — home happy path', () => {
     await selector.waitForDisplayed({ timeout: READY });
     await selector.click();
     await byId(ids.locationSearchField).waitForDisplayed({ timeout: 15000 });
-    await byId(ids.locationGpsTile).waitForExist({ timeout: CHECK });
+    await byId(ids.locationGpsTile).waitForDisplayed({ timeout: CHECK });
     await driver.back(); // dismiss the sheet
   });
 
@@ -42,8 +42,8 @@ describe('Meteograph — home happy path', () => {
     await themeBtn.waitForDisplayed({ timeout: READY });
     await themeBtn.click();
     await byId(ids.themeOptionLight).waitForDisplayed({ timeout: 15000 });
-    await byId(ids.themeOptionSystem).waitForExist({ timeout: CHECK });
-    await byId(ids.themeOptionDark).waitForExist({ timeout: CHECK });
+    await byId(ids.themeOptionSystem).waitForDisplayed({ timeout: CHECK });
+    await byId(ids.themeOptionDark).waitForDisplayed({ timeout: CHECK });
     await driver.back(); // dismiss the sheet
   });
 

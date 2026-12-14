@@ -15,7 +15,7 @@ import '../services/widget_store.dart';
 import '../theme/app_theme.dart';
 import '../generated/version.dart';
 
-/// Wraps [child] so black-box UI tests (Appium + UiAutomator2) can locate it by
+/// Wraps [child] so black-box UI tests (e2e/, via uiautomator) can locate it by
 /// [id]: a Flutter `Semantics(identifier:)` surfaces to Android as the node's
 /// `resource-id`. `MergeSemantics` collapses the subtree into a SINGLE node so
 /// the resource-id, label (`content-desc`) and tap action all land together — a
@@ -974,8 +974,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           // PlatformView, so it stays out of Impeller's external-texture path
           // (which crashes on some Vulkan devices). A real Semantics node now
           // reaches the widget, carrying both a resource-id and a content-desc
-          // label for TalkBack and Appium. `gaplessPlayback` keeps the current
-          // frame on screen while a new one (theme/resize) decodes.
+          // label for TalkBack and the E2E tests. `gaplessPlayback` keeps the
+          // current frame on screen while a new one (theme/resize) decodes.
           return SizedBox(
             width: chartWidth,
             height: chartHeight,
@@ -1134,7 +1134,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 widget.onThemeModeChanged?.call(mode);
               },
             ),
-            // Exposes which option is active (UiAutomator2 `selected` attribute)
+            // Exposes which option is active (uiautomator `selected` attribute)
             // — announced by screen readers and asserted by the E2E theme-switch
             // test.
             selected: widget.themeMode == mode,
