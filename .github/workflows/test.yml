@@ -33,7 +33,7 @@ jobs:
           # GitHub reports pub.dev licenses lowercase ("bsd-3-clause"), which the action rejects as
           # invalid SPDX: https://github.com/actions/dependency-review-action/issues/1168
           # These are dart-lang packages (Apache-2.0 / BSD-3-Clause). Remove once fixed.
-          allow-dependencies-licenses: pkg:pub/clock, pkg:pub/stack_trace, pkg:pub/vector_math, pkg:pub/vm_service, pkg:pub/web
+          allow-dependencies-licenses: pkg:pub/clock, pkg:pub/stack_trace, pkg:pub/vector_math, pkg:pub/vm_service, pkg:pub/web, pkg:pub/http
 
   test:
     runs-on: ubuntu-latest
@@ -83,7 +83,7 @@ jobs:
             ${{ runner.os }}-robolectric-${{ hashFiles('android/app/build.gradle.kts') }}-
 
       - name: Install dependencies
-        run: flutter pub get
+        run: flutter pub get --enforce-lockfile
 
       - name: Generate version file
         run: ./scripts/generate_version.sh
