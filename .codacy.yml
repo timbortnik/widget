@@ -10,19 +10,18 @@ exclude_paths:
   - "build/**"
   - "android/**/build/**"
   - ".dart_tool/**"
-  # Local test-harness config: never shipped, never fed external input. The
-  # security scanners' taint analysis flags every path.join/fs call here as
-  # traversal, but both `base` and `currentTest` go through
-  # .replace(/[^a-z0-9]+/gi, '_') first, so "../" cannot survive. Five-plus
-  # rules across three tools fire on this one file; excluding it beats
-  # disabling each of those patterns repo-wide.
-  - "e2e/driver.js"
-  # Black-box e2e specs and their entry point (e2e.js). ESLint flags their CommonJS
-  # requires as misplaced. Same reasoning as the detekt exclusion below: these are
-  # test sources, and a typo'd name throws and fails the spec in CI anyway. The
-  # device driver (adb.js) stays in scope.
+  # e2e JavaScript: the CI-only black-box test harness (the repo's only JS). Never
+  # shipped, never fed external input: it parses this emulator's own UI dumps and
+  # names artifact files after test titles sanitized to [a-z0-9_]. Codacy's JS
+  # tools misfire on it: ESLint's TypeScript require rule on every CommonJS
+  # require, eslint-plugin-xss on '</hierarchy>' string handling,
+  # detect-unsafe-regex on the dump's attribute regex (linear: 600 KB of
+  # adversarial input in 12 ms), path-taint on artifact file names, and PMD's
+  # JavaScript parser on modern syntax ("Unnecessary block" on destructuring).
+  # Excluding the harness beats disabling those patterns repo-wide; e2e/run-ci.sh
+  # stays in scope.
+  - "e2e/*.js"
   - "e2e/specs/**"
-  - "e2e/e2e.js"
 
 engines:
   # detekt's complexity thresholds are written for production code and misfire on
@@ -33,10 +32,3 @@ engines:
   detekt:
     exclude_paths:
       - "android/app/src/test/**"
-
-  # PMD's JavaScript parser predates modern syntax: in the e2e JavaScript it reported
-  # a `try`, a destructuring assignment and a `{ width, height }` shorthand return as
-  # "Unnecessary block". ESLint covers the e2e JavaScript.
-  pmd:
-    exclude_paths:
-      - "e2e/**"
