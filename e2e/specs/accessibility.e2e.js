@@ -18,6 +18,8 @@ const byId = (id) => driver.$({ resourceId: id });
 // Cold CI emulator: the success screen only appears after weather loads (location
 // has a ~15s fallback timeout + fetch + render), so wait generously.
 const READY = 60000;
+// The charts render natively after the rest of the home screen; allow for that.
+const CHARTS = 15000;
 
 let minTapPx;
 
@@ -57,11 +59,13 @@ describe('Meteograph — accessibility (black-box)', () => {
     });
 
     it('chart images are labeled (native content-desc)', async () => {
+      // The charts render natively (SVG -> PNG) after the controls appear, so wait for
+      // their labels rather than checking the screen as it was when the controls showed.
+      await driver.$({ descriptionContains: '48-hour' }).waitForDisplayed({ timeout: CHARTS });
+      await driver.$({ descriptionContains: '7-day' }).waitForDisplayed({ timeout: CHARTS });
       const hourly = await driver.count({ descriptionContains: '48-hour' });
       const weekly = await driver.count({ descriptionContains: '7-day' });
       console.log(`  charts: hourly=${hourly} weekly=${weekly}`);
-      assert.ok(hourly >= 1, 'no 48-hour chart label');
-      assert.ok(weekly >= 1, 'no 7-day chart label');
     });
 
     it('control tap targets are >= 48dp', async () => {
