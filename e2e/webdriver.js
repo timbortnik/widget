@@ -8,9 +8,6 @@
 const REQUEST_TIMEOUT_MS = 5 * 60 * 1000;
 const POLL_INTERVAL_MS = 250;
 
-// The W3C key under which an element reference is returned.
-const ELEMENT_KEY = 'element-6066-11e4-a52e-4f735466cecf';
-
 class WebDriverError extends Error {
   constructor(method, path, error, message) {
     super(`${method} ${path} -> ${error}: ${message}`);
@@ -22,7 +19,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 class Driver {
   // onAction(name) runs after each user action (click, back), e.g. to take a screenshot.
-  constructor({ url, capabilities, onAction = async () => {} }) {
+  constructor({ url, capabilities, onAction }) {
     this.url = url.replace(/\/$/, '');
     this.requested = capabilities;
     this.onAction = onAction;
@@ -120,7 +117,7 @@ class Element {
         using: '-android uiautomator',
         value: this.uiSelector,
       });
-      return found[ELEMENT_KEY];
+      return found['element-6066-11e4-a52e-4f735466cecf']; // the W3C element reference key
     } catch (e) {
       if (e.error === 'no such element') return null;
       throw e;
