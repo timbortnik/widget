@@ -1,8 +1,8 @@
-// The one Appium session the specs share, configured for the app under test, plus the
-// screenshots and UI tree saved to artifacts/ (uploaded as a CI artifact every run).
+// The device the specs drive, set up for the app under test, plus the screenshots and
+// UI tree saved to artifacts/ (uploaded as a CI artifact every run).
 const fs = require('fs');
 const path = require('path');
-const { Driver } = require('./webdriver');
+const { Device } = require('./adb');
 
 const ARTIFACTS = path.resolve(__dirname, 'artifacts');
 
@@ -11,10 +11,6 @@ const ARTIFACTS = path.resolve(__dirname, 'artifacts');
 const APP_PATH =
   process.env.APP_PATH ||
   path.resolve(__dirname, '../build/app/outputs/flutter-apk/app-debug.apk');
-
-// Expect an Appium server already running on this address (started by run-ci.sh /
-// `npm run appium`). Appium's default base path is '/' (since 2.0).
-const APPIUM_URL = `http://${process.env.APPIUM_HOST || '127.0.0.1'}:${process.env.APPIUM_PORT || 4723}`;
 
 // Test names become file names: anything but [a-z0-9] turns into '_', so no path
 // separator or '..' can reach path.join.
@@ -33,28 +29,13 @@ async function saveScreenshot(fileName, context) {
   }
 }
 
-const driver = new Driver({
-  url: APPIUM_URL,
-  capabilities: {
-    platformName: 'Android',
-    'appium:automationName': 'UiAutomator2',
-    'appium:appPackage': 'org.bortnik.meteogram',
-    'appium:appActivity': 'org.bortnik.meteogram.MainActivity',
-    'appium:app': APP_PATH,
-    // Auto-grant manifest permissions so the runtime location dialog never
-    // blocks the run (the happy path stays off the GPS branch anyway).
-    'appium:autoGrantPermissions': true,
-    // Pin locale so content-desc labels match app_en.arb.
-    'appium:language': 'en',
-    'appium:locale': 'US',
-    'appium:disableWindowAnimation': true,
-    'appium:newCommandTimeout': 180,
-    'appium:fullReset': false,
-    'appium:noReset': false,
-    // Always install the apk under test, even if a same-version package is
-    // already present — otherwise a rebuilt apk (unchanged version) is skipped.
-    'appium:enforceAppInstall': true,
-  },
+// start() reinstalls the apk (fresh app data) with runtime permissions granted, so the
+// location dialog never blocks the run (the happy path stays off the GPS branch anyway).
+// adb targets the only connected device, or $ANDROID_SERIAL.
+const driver = new Device({
+  appPath: APP_PATH,
+  appPackage: 'org.bortnik.meteogram',
+  appActivity: 'org.bortnik.meteogram.MainActivity',
   // Screenshot after each user action (tap / back), i.e. each step, so the
   // artifacts show the flow progressing, not just end-of-test states.
   onAction: async (action) => {
@@ -69,7 +50,7 @@ function startTest(name) {
 }
 
 // Screenshot after EVERY test (pass or fail) so every run has visual artifacts;
-// additionally dump the UiAutomator2 page source on failure (bulky, only useful
+// additionally save the uiautomator UI tree on failure (bulky, only useful
 // for debugging).
 async function endTest(name, passed) {
   const base = fileLabel(name, 120);

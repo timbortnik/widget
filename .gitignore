@@ -50,8 +50,6 @@ app.*.map.json
 android/build/
 android/.kotlin/
 
-# E2E (Appium + WebdriverIO) harness
-e2e/node_modules/
-e2e/spike-pagesource.xml
-e2e/.appium/
+# E2E harness output (CI artifacts)
 e2e/artifacts/
+e2e/logcat.txt

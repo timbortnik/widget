@@ -3,7 +3,7 @@
 /// Each value is passed to `Semantics(identifier: ...)`, which the Flutter
 /// engine surfaces to Android as the node's `resource-id`
 /// (`AccessibilityBridge.setViewIdResourceName`). Black-box UI tests
-/// (Appium + UiAutomator2) locate elements by these exact strings, so they are
+/// (e2e/, via uiautomator) locate elements by these exact strings, so they are
 /// a stable, locale-independent contract — unlike visible text, which is
 /// localized across 30+ languages.
 ///

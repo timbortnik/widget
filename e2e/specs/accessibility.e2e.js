@@ -1,4 +1,4 @@
-// Black-box ADA checks (Appium + UiAutomator2), replacing Flutter
+// Black-box ADA checks (adb + the device's accessibility tree), replacing Flutter
 // meetsGuideline() tests so the harness stays Flutter-independent. Verifies two
 // guidelines on the device's accessibility tree:
 //   * Labeled: every interactive control exposes a non-empty content-desc.
@@ -13,7 +13,7 @@ const assert = require('node:assert/strict');
 const { driver } = require('../driver');
 const ids = require('../a11y_ids');
 
-const byId = (id) => driver.$(`new UiSelector().resourceId("${id}")`);
+const byId = (id) => driver.$({ resourceId: id });
 
 // Cold CI emulator: the success screen only appears after weather loads (location
 // has a ~15s fallback timeout + fetch + render), so wait generously.
@@ -23,7 +23,7 @@ let minTapPx;
 
 async function assertLabeled(id) {
   const el = byId(id);
-  await el.waitForExist({ timeout: 15000 });
+  await el.waitForDisplayed({ timeout: 15000 });
   const cd = await el.getAttribute('content-desc');
   console.log(`  labeled? ${id}: content-desc="${cd}"`);
   assert.ok(cd, `${id} has no content-desc`); // fails on null and ''
@@ -31,7 +31,7 @@ async function assertLabeled(id) {
 
 async function assertTapTarget(id) {
   const el = byId(id);
-  await el.waitForExist({ timeout: 15000 });
+  await el.waitForDisplayed({ timeout: 15000 });
   const { width, height } = await el.getSize();
   console.log(`  tap-target ${id}: ${width}x${height}px (min ${minTapPx}px)`);
   assert.ok(width >= minTapPx, `${id} width ${width}px < ${minTapPx}px`);
@@ -40,9 +40,8 @@ async function assertTapTarget(id) {
 
 describe('Meteograph — accessibility (black-box)', () => {
   before(() => {
-    const density = (driver.capabilities || {}).deviceScreenDensity;
-    if (!density) throw new Error('deviceScreenDensity capability missing — cannot compute 48dp');
-    minTapPx = 48 * (density / 160);
+    if (!driver.density) throw new Error('Screen density unknown — cannot compute 48dp');
+    minTapPx = 48 * (driver.density / 160);
   });
 
   describe('home screen', () => {
@@ -58,8 +57,8 @@ describe('Meteograph — accessibility (black-box)', () => {
     });
 
     it('chart images are labeled (native content-desc)', async () => {
-      const hourly = await driver.count('new UiSelector().descriptionContains("48-hour")');
-      const weekly = await driver.count('new UiSelector().descriptionContains("7-day")');
+      const hourly = await driver.count({ descriptionContains: '48-hour' });
+      const weekly = await driver.count({ descriptionContains: '7-day' });
       console.log(`  charts: hourly=${hourly} weekly=${weekly}`);
       assert.ok(hourly >= 1, 'no 48-hour chart label');
       assert.ok(weekly >= 1, 'no 7-day chart label');
