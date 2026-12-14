@@ -16,6 +16,8 @@ const byId = (id) => driver.$({ resourceId: id });
 const READY = 60000;
 // How long a presence check retries before failing; at least one UI dump always runs.
 const CHECK = 2000;
+// The charts render natively after the rest of the home screen; allow for that.
+const CHARTS = 15000;
 
 describe('Meteograph — home happy path', () => {
   it('launches to the home screen', async () => {
@@ -24,8 +26,8 @@ describe('Meteograph — home happy path', () => {
 
     // Both meteogram charts render — located by their stable resource-ids
     // (locale-independent, unlike the content-desc label).
-    await byId(ids.homeHourlyChart).waitForDisplayed({ timeout: CHECK });
-    await byId(ids.homeWeeklyChart).waitForDisplayed({ timeout: CHECK });
+    await byId(ids.homeHourlyChart).waitForDisplayed({ timeout: CHARTS });
+    await byId(ids.homeWeeklyChart).waitForDisplayed({ timeout: CHARTS });
   });
 
   it('opens the location picker from the location selector', async () => {

@@ -50,7 +50,9 @@ weather is fetched once per run.
   non-empty on-screen area.
 - **Speed:** a dump takes ~2 s, so the last one is reused until the next tap or
   back; a wait that misses re-dumps on every poll. Reads between two actions
-  (labels, sizes, `selected`) cost no extra dump.
+  (labels, sizes, `selected`, counts) cost no extra dump, but they see the screen
+  as of that dump: wait for anything that renders later (e.g. the charts, drawn
+  natively after the controls) instead of reading it right away.
 - **Charts** are plain Flutter `Image` widgets (PNG rasterized natively), so a
   normal `Semantics` reaches them: they carry both a `resource-id`
   (`homeHourlyChart` / `homeWeeklyChart`) and a localized `content-desc` label
