@@ -2,25 +2,30 @@
 // Pure black-box (Appium + UiAutomator2) against the installed apk — no Flutter.
 // Assertions target launch-stable chrome (located by resource-id), never weather
 // values or chart content.
+const { describe, it } = require('node:test');
+const assert = require('node:assert/strict');
+const { driver } = require('../driver');
 const ids = require('../a11y_ids');
 
-const byId = (id) => $(`android=new UiSelector().resourceId("${id}")`);
+const byId = (id) => driver.$(`new UiSelector().resourceId("${id}")`);
 
 // The home (success) screen only renders once weather has loaded. On a cold CI
 // emulator with no cached data that means waiting out location resolution (up to
 // a 15s fallback timeout) plus the fetch + first render — so allow generous time
 // and ALWAYS wait for an element before acting on it.
 const READY = 60000;
+// How long a presence check retries before failing (WebdriverIO's expect default).
+const CHECK = 2000;
 
 describe('Meteograph — home happy path', () => {
   it('launches to the home screen', async () => {
     await byId(ids.homeThemeButton).waitForDisplayed({ timeout: READY });
-    await expect(byId(ids.homeLocationSelector)).toBeDisplayed();
+    await byId(ids.homeLocationSelector).waitForDisplayed({ timeout: CHECK });
 
     // Both meteogram charts render — located by their stable resource-ids
     // (locale-independent, unlike the content-desc label).
-    await expect(byId(ids.homeHourlyChart)).toBeDisplayed();
-    await expect(byId(ids.homeWeeklyChart)).toBeDisplayed();
+    await byId(ids.homeHourlyChart).waitForDisplayed({ timeout: CHECK });
+    await byId(ids.homeWeeklyChart).waitForDisplayed({ timeout: CHECK });
   });
 
   it('opens the location picker from the location selector', async () => {
@@ -28,7 +33,7 @@ describe('Meteograph — home happy path', () => {
     await selector.waitForDisplayed({ timeout: READY });
     await selector.click();
     await byId(ids.locationSearchField).waitForDisplayed({ timeout: 15000 });
-    await expect(byId(ids.locationGpsTile)).toBeExisting();
+    await byId(ids.locationGpsTile).waitForExist({ timeout: CHECK });
     await driver.back(); // dismiss the sheet
   });
 
@@ -37,8 +42,8 @@ describe('Meteograph — home happy path', () => {
     await themeBtn.waitForDisplayed({ timeout: READY });
     await themeBtn.click();
     await byId(ids.themeOptionLight).waitForDisplayed({ timeout: 15000 });
-    await expect(byId(ids.themeOptionSystem)).toBeExisting();
-    await expect(byId(ids.themeOptionDark)).toBeExisting();
+    await byId(ids.themeOptionSystem).waitForExist({ timeout: CHECK });
+    await byId(ids.themeOptionDark).waitForExist({ timeout: CHECK });
     await driver.back(); // dismiss the sheet
   });
 
@@ -52,7 +57,7 @@ describe('Meteograph — home happy path', () => {
     };
 
     // Switch to Dark (tapping an option closes the sheet and re-themes the app —
-    // the afterCommand hook screenshots the result, giving visual proof too).
+    // the per-action screenshot captures the result, giving visual proof too).
     await openPicker();
     await byId(ids.themeOptionDark).click();
 
@@ -60,16 +65,16 @@ describe('Meteograph — home happy path', () => {
     await openPicker();
     console.log('after Dark -> dark:', await selectedOf(ids.themeOptionDark),
       'light:', await selectedOf(ids.themeOptionLight));
-    expect(await selectedOf(ids.themeOptionDark)).toBe('true');
-    expect(await selectedOf(ids.themeOptionLight)).toBe('false');
+    assert.equal(await selectedOf(ids.themeOptionDark), 'true');
+    assert.equal(await selectedOf(ids.themeOptionLight), 'false');
 
     // Switch to Light and confirm the selection moved.
     await byId(ids.themeOptionLight).click();
     await openPicker();
     console.log('after Light -> light:', await selectedOf(ids.themeOptionLight),
       'dark:', await selectedOf(ids.themeOptionDark));
-    expect(await selectedOf(ids.themeOptionLight)).toBe('true');
-    expect(await selectedOf(ids.themeOptionDark)).toBe('false');
+    assert.equal(await selectedOf(ids.themeOptionLight), 'true');
+    assert.equal(await selectedOf(ids.themeOptionDark), 'false');
 
     await driver.back(); // dismiss the sheet
   });

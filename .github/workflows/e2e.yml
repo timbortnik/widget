@@ -51,8 +51,8 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
-          # WebdriverIO 10 engines: >=22.23.4 on the 22 line (Appium 4: >=22.22.2).
-          node-version: '^22.23.4'
+          # Appium 4 engines: ^22.22.2 || ^24.15.0 || >=26 (the only npm dependency).
+          node-version: '^22.22.2'
           cache: 'npm'
           cache-dependency-path: e2e/package-lock.json
       - name: Install E2E dependencies

@@ -8,9 +8,12 @@
 // Exemptions: the two attribution links (open-meteo / github) are inline text
 // links, which WCAG 2.5.8 explicitly excludes from the target-size minimum, so
 // they are checked for a label but not for size.
+const { describe, it, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const { driver } = require('../driver');
 const ids = require('../a11y_ids');
 
-const byId = (id) => $(`android=new UiSelector().resourceId("${id}")`);
+const byId = (id) => driver.$(`new UiSelector().resourceId("${id}")`);
 
 // Cold CI emulator: the success screen only appears after weather loads (location
 // has a ~15s fallback timeout + fetch + render), so wait generously.
@@ -19,21 +22,20 @@ const READY = 60000;
 let minTapPx;
 
 async function assertLabeled(id) {
-  const el = await byId(id);
+  const el = byId(id);
   await el.waitForExist({ timeout: 15000 });
   const cd = await el.getAttribute('content-desc');
   console.log(`  labeled? ${id}: content-desc="${cd}"`);
-  expect(cd).not.toBe('');
-  expect(cd).not.toBe(null);
+  assert.ok(cd, `${id} has no content-desc`); // fails on null and ''
 }
 
 async function assertTapTarget(id) {
-  const el = await byId(id);
+  const el = byId(id);
   await el.waitForExist({ timeout: 15000 });
   const { width, height } = await el.getSize();
   console.log(`  tap-target ${id}: ${width}x${height}px (min ${minTapPx}px)`);
-  expect(width).toBeGreaterThanOrEqual(minTapPx);
-  expect(height).toBeGreaterThanOrEqual(minTapPx);
+  assert.ok(width >= minTapPx, `${id} width ${width}px < ${minTapPx}px`);
+  assert.ok(height >= minTapPx, `${id} height ${height}px < ${minTapPx}px`);
 }
 
 describe('Meteograph — accessibility (black-box)', () => {
@@ -56,11 +58,11 @@ describe('Meteograph — accessibility (black-box)', () => {
     });
 
     it('chart images are labeled (native content-desc)', async () => {
-      const hourly = await $$('android=new UiSelector().descriptionContains("48-hour")');
-      const weekly = await $$('android=new UiSelector().descriptionContains("7-day")');
-      console.log(`  charts: hourly=${hourly.length} weekly=${weekly.length}`);
-      expect(hourly.length).toBeGreaterThanOrEqual(1);
-      expect(weekly.length).toBeGreaterThanOrEqual(1);
+      const hourly = await driver.count('new UiSelector().descriptionContains("48-hour")');
+      const weekly = await driver.count('new UiSelector().descriptionContains("7-day")');
+      console.log(`  charts: hourly=${hourly} weekly=${weekly}`);
+      assert.ok(hourly >= 1, 'no 48-hour chart label');
+      assert.ok(weekly >= 1, 'no 7-day chart label');
     });
 
     it('control tap targets are >= 48dp', async () => {

@@ -18,9 +18,9 @@ exclude_paths:
   # .replace(/[^a-z0-9]+/gi, '_') first, so "../" cannot survive. Five-plus
   # rules across three tools fire on this one file; excluding it beats
   # disabling each of those patterns repo-wide.
-  - "e2e/wdio.conf.js"
-  # Black-box Appium specs. ESLint flags WebdriverIO's runtime-injected globals
-  # (driver, browser) as undefined and its CommonJS requires as misplaced. Same
+  - "e2e/driver.js"
+  # Black-box Appium specs and their entry point (e2e.js). ESLint flags their
+  # CommonJS requires as misplaced. Same
   # reasoning as the detekt exclusion below: these are test sources, and a typo'd
   # global throws and fails the spec in CI anyway. Scoped to specs/ on purpose —
   # e2e/package.json and package-lock.json stay in scope so Codacy keeps scanning
@@ -32,6 +32,7 @@ exclude_paths:
   # the lockfile out of dependency scanning too, and one cosmetic line-count
   # finding is a far cheaper price than a silently blinded CVE scanner.
   - "e2e/specs/**"
+  - "e2e/e2e.js"
 
 engines:
   # detekt's complexity thresholds are written for production code and misfire on
@@ -42,3 +43,10 @@ engines:
   detekt:
     exclude_paths:
       - "android/app/src/test/**"
+
+  # PMD's JavaScript parser predates modern syntax: in e2e/webdriver.js it reported a
+  # `try`, a destructuring assignment and a `{ width, height }` shorthand return as
+  # "Unnecessary block". ESLint covers the e2e JavaScript.
+  pmd:
+    exclude_paths:
+      - "e2e/**"
