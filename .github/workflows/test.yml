@@ -54,14 +54,18 @@ jobs:
           flutter-version: '3.47.9'
           cache: true
 
+      # Own key prefix, not shared with codeql-default.yml: with a shared key the compile-only
+      # CodeQL job saved first, this job got an exact hit and never saved, so unit-test-only
+      # jars (Robolectric runtime) were re-downloaded from Maven Central every run (HTTP 429s).
       - name: Cache Gradle dependencies
         uses: actions/cache@v6
         with:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-test-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: |
+            ${{ runner.os }}-gradle-test-
             ${{ runner.os }}-gradle-
 
       # Robolectric downloads one android-all-instrumented jar per test SDK
