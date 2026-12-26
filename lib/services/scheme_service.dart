@@ -40,10 +40,10 @@ enum ChartScheme {
             (40.0, Color(0xFFF2708A)),
           ]
         : const [
-            (-20.0, Color(0xFF3B3A8F)),
-            (0.0, Color(0xFF1A6684)),
-            (20.0, Color(0xFF52586A)),
-            (40.0, Color(0xFFB8305F)),
+            (-20.0, Color(0xFF2B2A7A)),
+            (0.0, Color(0xFF0E4F69)),
+            (20.0, Color(0xFF333A4D)),
+            (40.0, Color(0xFFA31F4D)),
           ];
   }
 
@@ -70,7 +70,7 @@ enum ChartScheme {
     if (this != thermal) return null;
     return isDark
         ? const [(-20.0, Color(0xFF1D0C0C)), (20.0, Color(0xFF111111)), (40.0, Color(0xFF0B111E))]
-        : const [(-20.0, Color(0xFFEFE7EA)), (20.0, Color(0xFFE9E9E9)), (40.0, Color(0xFFE4EAEF))];
+        : const [(-20.0, Color(0xFFFAF3F5)), (20.0, Color(0xFFF6F6F7)), (40.0, Color(0xFFF0F6FA))];
   }
 
   /// Card ground for the current [celsius]; null keeps the fixed card colour.
@@ -96,7 +96,7 @@ enum ChartScheme {
   /// one colour. Mirrors `snowBar` in `ChartSchemes.kt`.
   Color? snowColor({required bool isDark}) {
     if (this != thermal) return null;
-    return isDark ? const Color(0xFFEEF3F7) : const Color(0xFF7A8AA0);
+    return isDark ? const Color(0xFFEEF3F7) : const Color(0xFF64788F);
   }
 
   /// Colours for the weather card (background, big temperature, legend),
@@ -113,11 +113,11 @@ enum ChartScheme {
         return base;
       case thermal:
         return base.copyWith(
-          cardBackground: isDark ? const Color(0xFF2A1D2E) : const Color(0xFFE7E9F4),
-          temperatureLine: isDark ? const Color(0xFF8FC9E0) : const Color(0xFF1A6684),
+          cardBackground: isDark ? const Color(0xFF2A1D2E) : const Color(0xFFF6F6F7),
+          temperatureLine: isDark ? const Color(0xFF8FC9E0) : const Color(0xFF0E4F69),
           primaryText: isDark ? const Color(0xFFECEFF4) : const Color(0xFF2E3440),
           daylightIcon: isDark ? const Color(0xFFE09060) : const Color(0xFFD9864F),
-          precipitationBar: isDark ? const Color(0xFF5B8DEF) : const Color(0xFF2F5FC0),
+          precipitationBar: isDark ? const Color(0xFF5B8DEF) : const Color(0xFF1F4FB0),
         );
       case highContrast:
         const white = Color(0xFFFFFFFF);

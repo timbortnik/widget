@@ -51,25 +51,25 @@ object ChartSchemes {
 
     // Lit by a low apricot sun. In both modes the ground is a near-neutral
     // stage for the data hues that only leans warm or cool against the
-    // temperature: a light grey by day, a near-black night in dark. Apricot, not
+    // temperature: an off-white by day, a near-black night in dark. Apricot, not
     // gold: gold read as mustard/ochre. The "now" marker matches the time
     // labels, so it reads as part of the time axis rather than as a series.
     // Precipitation splits by phase (from the forecast's own snowfall):
     // snow white, rain blue — a deeper cobalt/royal than the ice-blue line
     // it sits under near 0°C. In light the ground is too pale for white
-    // snow (1.2:1), so snow is a soft blue-grey — still lighter than the
+    // snow (1.1:1), so snow is a soft blue-grey — still lighter than the
     // rain, so in both modes snow reads as the lighter, softer phase.
     val thermalLight = SvgChartColors(
-        temperatureLine = SvgColor(0x1A, 0x66, 0x84),      // Steel-teal: opposite the apricot sun
-        temperatureGradientStart = SvgColor(0x1A, 0x66, 0x84, 0x1A),  // 10% opacity
-        temperatureGradientEnd = SvgColor(0x1A, 0x66, 0x84, 0x00),
-        precipitationBar = SvgColor(0x2F, 0x5F, 0xC0),          // Rain
+        temperatureLine = SvgColor(0x0E, 0x4F, 0x69),      // Steel-teal: opposite the apricot sun
+        temperatureGradientStart = SvgColor(0x0E, 0x4F, 0x69, 0x1A),  // 10% opacity
+        temperatureGradientEnd = SvgColor(0x0E, 0x4F, 0x69, 0x00),
+        precipitationBar = SvgColor(0x1F, 0x4F, 0xB0),          // Rain
         daylightBar = SvgColor(0xD9, 0x86, 0x4F),
-        nowIndicator = SvgColor(0x3B, 0x42, 0x52),      // Same as the time labels
-        timeLabel = SvgColor(0x3B, 0x42, 0x52),
-        cardBackground = SvgColor(0xE7, 0xE9, 0xF4),
+        nowIndicator = SvgColor(0x2A, 0x30, 0x40),      // Same as the time labels
+        timeLabel = SvgColor(0x2A, 0x30, 0x40),
+        cardBackground = SvgColor(0xF6, 0xF6, 0xF7),
         primaryText = SvgColor(0x2E, 0x34, 0x40),
-        outlineColor = SvgColor(0xE7, 0xE9, 0xF4),      // Halo matches the ground
+        outlineColor = SvgColor(0xF6, 0xF6, 0xF7),      // Halo matches the ground
         outlineOpacity = 0.8,
         outlineWidth = 1.5,
         // Temperature colour-coded on an absolute °C scale, stops every 20°
@@ -79,8 +79,10 @@ object ChartSchemes {
         // Crimson leaning slightly magenta, so hot afternoon peaks stay clear
         // of the amber sun bars they cross (60° apart on the wheel at 40°C)
         // while warm days (25–32°C) still read as warm rose, not mauve.
+        // Every stop is dark enough to hold 4.5:1 on the widget, whose 80% alpha
+        // lets the wallpaper dilute both the line and the ground.
         // Clamped beyond both ends.
-        snowBar = SvgColor(0x7A, 0x8A, 0xA0),
+        snowBar = SvgColor(0x64, 0x78, 0x8F),
         // The sun follows the temperature too: apricot low sun when cold,
         // vivid amber in heat (Default's light sun; a yellow dark enough to
         // show on this ground would read as mustard).
@@ -89,20 +91,19 @@ object ChartSchemes {
             40.0 to SvgColor(0xFF, 0x8F, 0x00)
         ),
         // The ground leans against the temperature, gently enough to stay
-        // a tint (chroma ~3.5): warm off-white when freezing, neutral grey at
-        // 20°C (where the line is neutral too), a cool grey-blue in heat. All
-        // three share one lightness, so no series loses contrast and the card
-        // keeps its edge against the page.
+        // a tint (chroma under 3): warm off-white when freezing, neutral at
+        // 20°C (where the line is neutral too), a cool blue-white in heat. All
+        // three share one lightness, so no series loses contrast as it moves.
         groundScale = listOf(
-            -20.0 to SvgColor(0xEF, 0xE7, 0xEA),
-            20.0 to SvgColor(0xE9, 0xE9, 0xE9),
-            40.0 to SvgColor(0xE4, 0xEA, 0xEF)
+            -20.0 to SvgColor(0xFA, 0xF3, 0xF5),
+            20.0 to SvgColor(0xF6, 0xF6, 0xF7),
+            40.0 to SvgColor(0xF0, 0xF6, 0xFA)
         ),
         temperatureScale = listOf(
-            -20.0 to SvgColor(0x3B, 0x3A, 0x8F),
-            0.0 to SvgColor(0x1A, 0x66, 0x84),
-            20.0 to SvgColor(0x52, 0x58, 0x6A),
-            40.0 to SvgColor(0xB8, 0x30, 0x5F)
+            -20.0 to SvgColor(0x2B, 0x2A, 0x7A),
+            0.0 to SvgColor(0x0E, 0x4F, 0x69),
+            20.0 to SvgColor(0x33, 0x3A, 0x4D),
+            40.0 to SvgColor(0xA3, 0x1F, 0x4D)
         ),
         // Bars keep the default gradient: Thermal is a mood scheme, and the
         // fade is part of the chart's look.

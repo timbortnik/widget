@@ -78,11 +78,11 @@ void main() {
       // Pinned to thermalLight/thermalDark in ChartSchemes.kt (pinned there too,
       // in SvgChartGeneratorTest) — change both sides together.
       final light = ChartScheme.thermal.cardColors(MeteogramColors.light, isDark: false);
-      expect(light.cardBackground, const Color(0xFFE7E9F4));
-      expect(light.temperatureLine, const Color(0xFF1A6684));
+      expect(light.cardBackground, const Color(0xFFF6F6F7));
+      expect(light.temperatureLine, const Color(0xFF0E4F69));
       expect(light.primaryText, const Color(0xFF2E3440));
       expect(light.daylightIcon, const Color(0xFFD9864F));
-      expect(light.precipitationBar, const Color(0xFF2F5FC0));
+      expect(light.precipitationBar, const Color(0xFF1F4FB0));
 
       final dark = ChartScheme.thermal.cardColors(MeteogramColors.dark, isDark: true);
       expect(dark.cardBackground, const Color(0xFF2A1D2E));
@@ -124,22 +124,22 @@ void main() {
           .temperatureScale(isDark: isDark)!
           .map((stop) => (stop.$1, stop.$2.toARGB32()))
           .toList();
-      expect(stops(false), [(-20.0, 0xFF3B3A8F), (0.0, 0xFF1A6684), (20.0, 0xFF52586A), (40.0, 0xFFB8305F)]);
+      expect(stops(false), [(-20.0, 0xFF2B2A7A), (0.0, 0xFF0E4F69), (20.0, 0xFF333A4D), (40.0, 0xFFA31F4D)]);
       expect(stops(true), [(-20.0, 0xFFB8A8F0), (0.0, 0xFF8FC9E0), (20.0, 0xFFD8D4DC), (40.0, 0xFFF2708A)]);
     });
 
     test('thermal temperature colour interpolates and clamps like the chart', () {
       int at(double celsius) =>
           ChartScheme.thermal.temperatureColor(celsius, isDark: false)!.toARGB32();
-      expect(at(0), 0xFF1A6684);
-      expect(at(10), 0xFF365F77); // Same midpoint SvgChartColors.temperatureColorAt gives
-      expect(at(-66), 0xFF3B3A8F);
-      expect(at(45), 0xFFB8305F);
+      expect(at(0), 0xFF0E4F69);
+      expect(at(10), 0xFF21455B); // Same midpoint SvgChartColors.temperatureColorAt gives
+      expect(at(-66), 0xFF2B2A7A);
+      expect(at(45), 0xFFA31F4D);
     });
 
     test('only thermal splits precipitation with a snow colour', () {
       // Pinned to snowBar in ChartSchemes.kt (pinned there too).
-      expect(ChartScheme.thermal.snowColor(isDark: false), const Color(0xFF7A8AA0));
+      expect(ChartScheme.thermal.snowColor(isDark: false), const Color(0xFF64788F));
       expect(ChartScheme.thermal.snowColor(isDark: true), const Color(0xFFEEF3F7));
       for (final scheme in [ChartScheme.defaultScheme, ChartScheme.highContrast]) {
         expect(scheme.snowColor(isDark: false), isNull, reason: '$scheme');
@@ -189,7 +189,7 @@ void main() {
           .groundScale(isDark: false)!
           .map((stop) => (stop.$1, stop.$2.toARGB32()))
           .toList();
-      expect(light, [(-20.0, 0xFFEFE7EA), (20.0, 0xFFE9E9E9), (40.0, 0xFFE4EAEF)]);
+      expect(light, [(-20.0, 0xFFFAF3F5), (20.0, 0xFFF6F6F7), (40.0, 0xFFF0F6FA)]);
     });
 
     test('thermal dark ground interpolates and clamps like the chart', () {
