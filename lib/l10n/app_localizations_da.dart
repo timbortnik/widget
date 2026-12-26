@@ -162,7 +162,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get colorScheme => 'Farveskema';
 
   @override
-  String get colorSchemeDefault => 'Standard';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Termisk';

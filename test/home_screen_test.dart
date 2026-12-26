@@ -544,7 +544,7 @@ void main() {
         );
 
     Widget appWith({
-      ChartScheme scheme = ChartScheme.defaultScheme,
+      ChartScheme scheme = ChartScheme.materialYou,
       ValueChanged<ChartScheme>? onChanged,
       ThemeMode themeMode = ThemeMode.system,
     }) {
@@ -632,8 +632,8 @@ void main() {
       expect(cardColor(tester),
           ChartScheme.thermal.groundColor(double.parse(mockTemperature), isDark: false));
       // A mild reading sits at the neutral middle, not at either tinted end.
-      expect(cardColor(tester), isNot(const Color(0xFFEFE7EA)));
-      expect(cardColor(tester), isNot(const Color(0xFFE4EAEF)));
+      expect(cardColor(tester), isNot(const Color(0xFFFAF3F5)));
+      expect(cardColor(tester), isNot(const Color(0xFFF0F6FA)));
     });
 
     testWidgets('thermal tints the current reading by its value', (tester) async {
@@ -662,17 +662,17 @@ void main() {
     });
 
     testWidgets('default legend shows a single precipitation icon', (tester) async {
-      await pumpWithWeather(tester, ChartScheme.defaultScheme);
+      await pumpWithWeather(tester, ChartScheme.materialYou);
 
       expect(find.byIcon(Icons.ac_unit), findsNothing);
       expect(find.byIcon(Icons.water_drop_outlined), findsOneWidget);
     });
 
     testWidgets('the default scheme keeps the Material You card', (tester) async {
-      await pumpWithWeather(tester, ChartScheme.defaultScheme);
+      await pumpWithWeather(tester, ChartScheme.materialYou);
 
       expect(cardColor(tester), isNot(const Color(0xFFFFFFFF)));
-      expect(cardColor(tester), isNot(const Color(0xFFE7E9F4)));
+      expect(cardColor(tester), isNot(const Color(0xFFF6F6F7)));
     });
 
     testWidgets('picker marks only the active scheme as selected', (tester) async {

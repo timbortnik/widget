@@ -162,7 +162,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get colorScheme => 'Цветова схема';
 
   @override
-  String get colorSchemeDefault => 'По подразбиране';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Термална';

@@ -162,7 +162,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get colorScheme => 'Värimaailma';
 
   @override
-  String get colorSchemeDefault => 'Oletus';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Terminen';

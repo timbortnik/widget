@@ -107,17 +107,18 @@ class SvgChartGeneratorTest {
     // ==================== ChartSchemes Tests ====================
 
     @Test
-    fun `ChartSchemes palette returns null for the default scheme`() {
+    fun `ChartSchemes palette returns null for Material You`() {
         // Null keeps the caller on the existing Material You path.
-        assertNull(ChartSchemes.palette(ChartSchemes.DEFAULT, isLight = true))
-        assertNull(ChartSchemes.palette(ChartSchemes.DEFAULT, isLight = false))
+        assertNull(ChartSchemes.palette(ChartSchemes.MATERIAL_YOU, isLight = true))
+        assertNull(ChartSchemes.palette(ChartSchemes.MATERIAL_YOU, isLight = false))
     }
 
     @Test
-    fun `ChartSchemes palette returns null for unknown or absent ids`() {
-        assertNull(ChartSchemes.palette(null, isLight = true))
-        assertNull(ChartSchemes.palette("", isLight = true))
-        assertNull(ChartSchemes.palette("scheme-from-a-newer-version", isLight = true))
+    fun `ChartSchemes palette falls back to Thermal for unknown or absent ids`() {
+        for (id in listOf(null, "", "scheme-from-a-newer-version")) {
+            assertEquals("id '$id'", ChartSchemes.thermalLight, ChartSchemes.palette(id, isLight = true))
+            assertEquals("id '$id'", ChartSchemes.thermalDark, ChartSchemes.palette(id, isLight = false))
+        }
     }
 
     @Test
@@ -132,7 +133,7 @@ class SvgChartGeneratorTest {
     fun `ChartSchemes ids lists every scheme the picker offers`() {
         assertEquals(listOf("default", "thermal", "contrast"), ChartSchemes.ids)
         // Every non-default id must resolve, or the picker offers a dead option.
-        for (id in ChartSchemes.ids - ChartSchemes.DEFAULT) {
+        for (id in ChartSchemes.ids - ChartSchemes.MATERIAL_YOU) {
             assertNotNull("scheme '$id' has no light palette", ChartSchemes.palette(id, isLight = true))
             assertNotNull("scheme '$id' has no dark palette", ChartSchemes.palette(id, isLight = false))
         }
@@ -245,12 +246,12 @@ class SvgChartGeneratorTest {
     fun `ChartSchemes thermal colours match the Dart card mirror`() {
         // ChartScheme.cardColors (scheme_service.dart) repeats these; pinned there too.
         val light = ChartSchemes.thermalLight
-        assertEquals("#e7e9f4", light.cardBackground.toHex())
-        assertEquals("#1a6684", light.temperatureLine.toHex())
+        assertEquals("#f6f6f7", light.cardBackground.toHex())
+        assertEquals("#0e4f69", light.temperatureLine.toHex())
         assertEquals("#2e3440", light.primaryText.toHex())
         assertEquals("#d9864f", light.daylightBar.toHex())
-        assertEquals("#2f5fc0", light.precipitationBar.toHex())
-        assertEquals("#7a8aa0", light.snowBar?.toHex())
+        assertEquals("#1f4fb0", light.precipitationBar.toHex())
+        assertEquals("#64788f", light.snowBar?.toHex())
 
         val dark = ChartSchemes.thermalDark
         assertEquals("#2a1d2e", dark.cardBackground.toHex())
@@ -658,12 +659,12 @@ class SvgChartGeneratorTest {
     @Test
     fun `temperatureColorAt follows the scale and clamps at both ends`() {
         val light = ChartSchemes.thermalLight
-        assertEquals("#1a6684", light.temperatureColorAt(0.0).toHex())
-        assertEquals("#b8305f", light.temperatureColorAt(40.0).toHex())
+        assertEquals("#0e4f69", light.temperatureColorAt(0.0).toHex())
+        assertEquals("#a31f4d", light.temperatureColorAt(40.0).toHex())
         // Halfway between the 0°C and 20°C stops, mixed per channel.
-        assertEquals("#365f77", light.temperatureColorAt(10.0).toHex())
-        assertEquals("#3b3a8f", light.temperatureColorAt(-66.0).toHex())
-        assertEquals("#b8305f", light.temperatureColorAt(45.0).toHex())
+        assertEquals("#21455b", light.temperatureColorAt(10.0).toHex())
+        assertEquals("#2b2a7a", light.temperatureColorAt(-66.0).toHex())
+        assertEquals("#a31f4d", light.temperatureColorAt(45.0).toHex())
     }
 
     @Test
@@ -723,7 +724,7 @@ class SvgChartGeneratorTest {
         // the big reading in the card header matches the line; pinned there too.
         fun stops(colors: SvgChartColors) = colors.temperatureScale!!.map { (t, c) -> t to c.toHex() }
         assertEquals(
-            listOf(-20.0 to "#3b3a8f", 0.0 to "#1a6684", 20.0 to "#52586a", 40.0 to "#b8305f"),
+            listOf(-20.0 to "#2b2a7a", 0.0 to "#0e4f69", 20.0 to "#333a4d", 40.0 to "#a31f4d"),
             stops(ChartSchemes.thermalLight)
         )
         assertEquals(
@@ -785,9 +786,9 @@ class SvgChartGeneratorTest {
     @Test
     fun `atTemperature moves the ground and its halo along the scale`() {
         val light = ChartSchemes.thermalLight
-        assertEquals("#e4eaef", light.atTemperature(45.0).cardBackground.toHex())
-        assertEquals("#efe7ea", light.atTemperature(-30.0).outlineColor.toHex())
-        assertEquals("#e9e9e9", light.atTemperature(20.0).cardBackground.toHex())
+        assertEquals("#f0f6fa", light.atTemperature(45.0).cardBackground.toHex())
+        assertEquals("#faf3f5", light.atTemperature(-30.0).outlineColor.toHex())
+        assertEquals("#f6f6f7", light.atTemperature(20.0).cardBackground.toHex())
         val dark = ChartSchemes.thermalDark
         for ((celsius, hex) in listOf(-20.0 to "#1d0c0c", -10.0 to "#1a0d0d", 20.0 to "#111111", 40.0 to "#0b111e", -66.0 to "#1d0c0c")) {
             val resolved = dark.atTemperature(celsius)
@@ -824,7 +825,7 @@ class SvgChartGeneratorTest {
         // ChartScheme.groundScale (scheme_service.dart) repeats these so the
         // in-app card matches the painted ground; pinned there too.
         assertEquals(
-            listOf(-20.0 to "#efe7ea", 20.0 to "#e9e9e9", 40.0 to "#e4eaef"),
+            listOf(-20.0 to "#faf3f5", 20.0 to "#f6f6f7", 40.0 to "#f0f6fa"),
             ChartSchemes.thermalLight.groundScale!!.map { (t, c) -> t to c.toHex() }
         )
         assertEquals(

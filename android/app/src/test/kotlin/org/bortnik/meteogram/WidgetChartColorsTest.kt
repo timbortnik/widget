@@ -37,16 +37,17 @@ class WidgetChartColorsTest {
     }
 
     @Test
-    fun `absent scheme falls back to the built-in presets`() {
-        // Robolectric reports no Material You colours, so the base presets are
-        // what the default path yields here.
-        assertEquals(SvgChartColors.light, WidgetChartColors.get(context, isLight = true))
-        assertEquals(SvgChartColors.dark, WidgetChartColors.get(context, isLight = false))
+    fun `absent scheme falls back to Thermal`() {
+        // New installs, and users who never opened the scheme picker.
+        assertEquals(ChartSchemes.thermalLight, WidgetChartColors.get(context, isLight = true))
+        assertEquals(ChartSchemes.thermalDark, WidgetChartColors.get(context, isLight = false))
     }
 
     @Test
-    fun `default scheme leaves the Material You path in place`() {
-        setScheme(ChartSchemes.DEFAULT)
+    fun `Material You scheme keeps the dynamic path`() {
+        // Robolectric reports no Material You colours, so that path yields the
+        // base presets here. The literal pins what older versions saved.
+        setScheme("default")
 
         assertEquals(SvgChartColors.light, WidgetChartColors.get(context, isLight = true))
         assertEquals(SvgChartColors.dark, WidgetChartColors.get(context, isLight = false))
@@ -72,7 +73,7 @@ class WidgetChartColorsTest {
     fun `unknown scheme id falls back instead of failing`() {
         setScheme("scheme-from-a-newer-version")
 
-        assertEquals(SvgChartColors.light, WidgetChartColors.get(context, isLight = true))
+        assertEquals(ChartSchemes.thermalLight, WidgetChartColors.get(context, isLight = true))
     }
 
     @Test
@@ -90,18 +91,18 @@ class WidgetChartColorsTest {
 
     @Test
     @Config(sdk = [Build.VERSION_CODES.R])
-    fun `default scheme below Android 12 uses the built-in presets`() {
-        setScheme(ChartSchemes.DEFAULT)
+    fun `Material You scheme below Android 12 uses the built-in presets`() {
+        setScheme(ChartSchemes.MATERIAL_YOU)
         assertEquals(SvgChartColors.light, WidgetChartColors.get(context, isLight = true))
         assertEquals(SvgChartColors.dark, WidgetChartColors.get(context, isLight = false))
     }
 
     @Test
-    fun `switching back to default restores the presets`() {
+    fun `switching to Material You restores the presets`() {
         setScheme(ChartSchemes.CONTRAST)
         assertNotEquals(SvgChartColors.light, WidgetChartColors.get(context, isLight = true))
 
-        setScheme(ChartSchemes.DEFAULT)
+        setScheme(ChartSchemes.MATERIAL_YOU)
         assertEquals(SvgChartColors.light, WidgetChartColors.get(context, isLight = true))
     }
 }

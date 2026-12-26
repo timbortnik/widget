@@ -163,7 +163,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get colorScheme => 'ਰੰਗ ਸਕੀਮ';
 
   @override
-  String get colorSchemeDefault => 'ਮੂਲ';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'ਥਰਮਲ';

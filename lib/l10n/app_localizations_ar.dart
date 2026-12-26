@@ -162,7 +162,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get colorScheme => 'نظام الألوان';
 
   @override
-  String get colorSchemeDefault => 'افتراضي';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'حراري';

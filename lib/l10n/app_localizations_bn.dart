@@ -163,7 +163,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get colorScheme => 'রঙের স্কিম';
 
   @override
-  String get colorSchemeDefault => 'ডিফল্ট';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'থার্মাল';

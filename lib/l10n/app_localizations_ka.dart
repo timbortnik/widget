@@ -162,7 +162,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get colorScheme => 'ფერთა სქემა';
 
   @override
-  String get colorSchemeDefault => 'ნაგულისხმევი';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'თერმული';

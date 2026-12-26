@@ -163,7 +163,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get colorScheme => 'Bảng màu';
 
   @override
-  String get colorSchemeDefault => 'Mặc định';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Nhiệt';

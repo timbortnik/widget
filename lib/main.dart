@@ -73,7 +73,7 @@ class MeteogramApp extends StatefulWidget {
     super.key,
     this.materialYouColors,
     this.initialThemeMode = ThemeMode.system,
-    this.initialColorScheme = ChartScheme.defaultScheme,
+    this.initialColorScheme = ChartScheme.fallback,
   });
 
   @override

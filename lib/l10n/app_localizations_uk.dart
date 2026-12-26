@@ -163,7 +163,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get colorScheme => 'Колірна схема';
 
   @override
-  String get colorSchemeDefault => 'Стандартна';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Термальна';

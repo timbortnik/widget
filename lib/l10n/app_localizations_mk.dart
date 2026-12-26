@@ -164,7 +164,7 @@ class AppLocalizationsMk extends AppLocalizations {
   String get colorScheme => 'Шема на бои';
 
   @override
-  String get colorSchemeDefault => 'Стандардно';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Термална';

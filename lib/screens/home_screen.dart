@@ -64,7 +64,7 @@ class HomeScreen extends StatefulWidget {
     this.materialYouColors,
     this.themeMode = ThemeMode.system,
     this.onThemeModeChanged,
-    this.colorScheme = ChartScheme.defaultScheme,
+    this.colorScheme = ChartScheme.fallback,
     this.onColorSchemeChanged,
   });
 
@@ -1194,9 +1194,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 const Divider(height: 1),
                 header(l10n.colorScheme),
                 schemeTile(
-                    ChartScheme.defaultScheme,
+                    ChartScheme.materialYou,
                     Icons.auto_awesome_outlined,
-                    l10n.colorSchemeDefault,
+                    l10n.colorSchemeMaterialYou,
                     A11yIds.schemeOptionDefault),
                 schemeTile(ChartScheme.thermal, Icons.thermostat_outlined,
                     l10n.colorSchemeThermal, A11yIds.schemeOptionThermal),

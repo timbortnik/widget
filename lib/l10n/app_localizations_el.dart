@@ -163,7 +163,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get colorScheme => 'Χρωματικός συνδυασμός';
 
   @override
-  String get colorSchemeDefault => 'Προεπιλογή';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Θερμικό';

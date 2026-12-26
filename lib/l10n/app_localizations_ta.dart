@@ -163,7 +163,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get colorScheme => 'வண்ணத் திட்டம்';
 
   @override
-  String get colorSchemeDefault => 'இயல்பு';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'வெப்ப';

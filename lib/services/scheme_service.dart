@@ -13,16 +13,21 @@ import 'widget_store.dart';
 /// [id] is the wire value shared with Kotlin; it must stay in sync with
 /// `ChartSchemes` (`ChartSchemes.kt`), which resolves it during rendering.
 enum ChartScheme {
-  /// Material You on Android 12+, built-in presets below it.
-  defaultScheme('default'),
+  /// Material You on Android 12+, built-in presets below it. Stored as
+  /// 'default' because it was the default when users first saved it.
+  materialYou('default'),
 
-  /// Polar day and dusk: low apricot sun, ice-blue cold, snow.
+  /// Colours follow the temperature.
   thermal('thermal'),
 
   /// Maximum-contrast palette: pure black/white grounds, widened strokes.
   highContrast('contrast');
 
   const ChartScheme(this.id);
+
+  /// Used when no (or an unknown) scheme is stored: new installs, and users
+  /// who never picked one. Mirrors `ChartSchemes.palette` in Kotlin.
+  static const ChartScheme fallback = thermal;
 
   /// Value persisted in the shared store and read by the native renderer.
   final String id;
@@ -40,10 +45,10 @@ enum ChartScheme {
             (40.0, Color(0xFFF2708A)),
           ]
         : const [
-            (-20.0, Color(0xFF3B3A8F)),
-            (0.0, Color(0xFF1A6684)),
-            (20.0, Color(0xFF52586A)),
-            (40.0, Color(0xFFB8305F)),
+            (-20.0, Color(0xFF2B2A7A)),
+            (0.0, Color(0xFF0E4F69)),
+            (20.0, Color(0xFF333A4D)),
+            (40.0, Color(0xFFA31F4D)),
           ];
   }
 
@@ -70,7 +75,7 @@ enum ChartScheme {
     if (this != thermal) return null;
     return isDark
         ? const [(-20.0, Color(0xFF1D0C0C)), (20.0, Color(0xFF111111)), (40.0, Color(0xFF0B111E))]
-        : const [(-20.0, Color(0xFFEFE7EA)), (20.0, Color(0xFFE9E9E9)), (40.0, Color(0xFFE4EAEF))];
+        : const [(-20.0, Color(0xFFFAF3F5)), (20.0, Color(0xFFF6F6F7)), (40.0, Color(0xFFF0F6FA))];
   }
 
   /// Card ground for the current [celsius]; null keeps the fixed card colour.
@@ -96,28 +101,28 @@ enum ChartScheme {
   /// one colour. Mirrors `snowBar` in `ChartSchemes.kt`.
   Color? snowColor({required bool isDark}) {
     if (this != thermal) return null;
-    return isDark ? const Color(0xFFEEF3F7) : const Color(0xFF7A8AA0);
+    return isDark ? const Color(0xFFEEF3F7) : const Color(0xFF64788F);
   }
 
   /// Colours for the weather card (background, big temperature, legend),
   /// derived from the Material You [base].
   ///
-  /// [defaultScheme] keeps them. The fixed schemes are tuned for their own
+  /// [materialYou] keeps them. The fixed schemes are tuned for their own
   /// ground and paint it into the chart, so the card must match, and the
   /// header must echo the chart — temperature like the line, legend icons in
   /// the bar colours. Mirrors the palettes in `ChartSchemes.kt`; the two must
   /// change together.
   MeteogramColors cardColors(MeteogramColors base, {required bool isDark}) {
     switch (this) {
-      case defaultScheme:
+      case materialYou:
         return base;
       case thermal:
         return base.copyWith(
-          cardBackground: isDark ? const Color(0xFF2A1D2E) : const Color(0xFFE7E9F4),
-          temperatureLine: isDark ? const Color(0xFF8FC9E0) : const Color(0xFF1A6684),
+          cardBackground: isDark ? const Color(0xFF2A1D2E) : const Color(0xFFF6F6F7),
+          temperatureLine: isDark ? const Color(0xFF8FC9E0) : const Color(0xFF0E4F69),
           primaryText: isDark ? const Color(0xFFECEFF4) : const Color(0xFF2E3440),
           daylightIcon: isDark ? const Color(0xFFE09060) : const Color(0xFFD9864F),
-          precipitationBar: isDark ? const Color(0xFF5B8DEF) : const Color(0xFF2F5FC0),
+          precipitationBar: isDark ? const Color(0xFF5B8DEF) : const Color(0xFF1F4FB0),
         );
       case highContrast:
         const white = Color(0xFFFFFFFF);
@@ -142,7 +147,7 @@ class SchemeService {
   /// Storage key holding the serialized [ChartScheme].
   static const String _prefKey = 'color_scheme';
 
-  /// Loads the saved scheme, defaulting to [ChartScheme.defaultScheme].
+  /// Loads the saved scheme, defaulting to [ChartScheme.fallback].
   Future<ChartScheme> load() async {
     return fromId(await WidgetStore.getWidgetData<String>(_prefKey));
   }
@@ -152,12 +157,12 @@ class SchemeService {
     await WidgetStore.saveWidgetData<String>(_prefKey, scheme.id);
   }
 
-  /// Maps a stored id back to a scheme, falling back to the default for null
+  /// Maps a stored id back to a scheme, falling back to [ChartScheme.fallback] for null
   /// or unrecognized values (e.g. a pref written by a newer version).
   static ChartScheme fromId(String? id) {
     for (final scheme in ChartScheme.values) {
       if (scheme.id == id) return scheme;
     }
-    return ChartScheme.defaultScheme;
+    return ChartScheme.fallback;
   }
 }

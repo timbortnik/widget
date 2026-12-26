@@ -162,7 +162,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get colorScheme => 'Barevné schéma';
 
   @override
-  String get colorSchemeDefault => 'Výchozí';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Termální';

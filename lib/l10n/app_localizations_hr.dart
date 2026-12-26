@@ -163,7 +163,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get colorScheme => 'Shema boja';
 
   @override
-  String get colorSchemeDefault => 'Zadano';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Termalna';

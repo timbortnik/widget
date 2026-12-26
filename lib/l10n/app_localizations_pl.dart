@@ -162,7 +162,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get colorScheme => 'Schemat kolorów';
 
   @override
-  String get colorSchemeDefault => 'Domyślny';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Termiczny';

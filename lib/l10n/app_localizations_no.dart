@@ -161,7 +161,7 @@ class AppLocalizationsNo extends AppLocalizations {
   String get colorScheme => 'Fargeskjema';
 
   @override
-  String get colorSchemeDefault => 'Standard';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Termisk';

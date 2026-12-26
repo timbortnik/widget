@@ -158,7 +158,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get colorScheme => '配色方案';
 
   @override
-  String get colorSchemeDefault => '默认';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => '温感';

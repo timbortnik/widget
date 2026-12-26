@@ -162,7 +162,7 @@ class AppLocalizationsJv extends AppLocalizations {
   String get colorScheme => 'Skema warna';
 
   @override
-  String get colorSchemeDefault => 'Gawan';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Termal';

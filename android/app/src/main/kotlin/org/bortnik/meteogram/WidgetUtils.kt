@@ -39,7 +39,7 @@ object WidgetUtils {
     const val KEY_THEME_MODE = "theme_mode"
 
     // Chart colour scheme, mirrored from Dart so the widget matches the app.
-    // Values: see ChartSchemes.ids (absent == "default", i.e. Material You).
+    // Values: see ChartSchemes.ids (absent == Thermal).
     const val KEY_COLOR_SCHEME = "color_scheme"
 
     /**
