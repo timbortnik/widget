@@ -670,6 +670,23 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
 
     final currentTemp = _currentTemperatureCelsius!;
+    final cardDecoration = BoxDecoration(
+      // Matches the chart's painted ground, which shifts with the current
+      // temperature in some schemes.
+      color: widget.colorScheme.groundColor(
+            currentTemp,
+            isDark: Theme.of(context).brightness == Brightness.dark,
+          ) ??
+          cardColors.cardBackground,
+      borderRadius: BorderRadius.circular(20),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withAlpha(15),
+          blurRadius: 20,
+          offset: const Offset(0, 4),
+        ),
+      ],
+    );
 
     return RefreshIndicator(
       onRefresh: () => _loadWeather(userTriggered: true),
@@ -762,7 +779,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               ],
 
               if (_widgetPlacement != WidgetPlacement.placed) ...[
-                _buildAddWidgetCard(l10n, colors),
+                _buildAddWidgetCard(l10n, cardColors, cardDecoration),
                 const SizedBox(height: 16),
               ],
 
@@ -775,23 +792,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     ? BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.95)
                     : null,
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    // Matches the chart's painted ground, which shifts
-                    // with the current temperature in some schemes.
-                    color: widget.colorScheme.groundColor(
-                          currentTemp,
-                          isDark: Theme.of(context).brightness == Brightness.dark,
-                        ) ??
-                        cardColors.cardBackground,
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withAlpha(15),
-                        blurRadius: 20,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
+                  decoration: cardDecoration,
                   child: Column(
                     children: [
                       // Temperature row with legend
@@ -977,35 +978,33 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   /// Shown while no widget is on the home screen: the widget is what the app
   /// is for, and nothing else here says that it exists.
-  Widget _buildAddWidgetCard(AppLocalizations l10n, MeteogramColors colors) {
+  Widget _buildAddWidgetCard(
+    AppLocalizations l10n,
+    MeteogramColors colors,
+    BoxDecoration decoration,
+  ) {
     final canPin = _widgetPlacement == WidgetPlacement.canPin;
+    final buttonStyle = OutlinedButton.styleFrom(
+      foregroundColor: colors.primaryText,
+      side: BorderSide(color: colors.secondaryText),
+    );
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-      decoration: BoxDecoration(
-        color: colors.cardBackground,
-        borderRadius: BorderRadius.circular(20),
-      ),
+      // The buttons' 48dp tap targets add 4dp around what is drawn.
+      padding: EdgeInsets.fromLTRB(16, 16, 16, canPin ? 12 : 16),
+      decoration: decoration,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Icon(Icons.add_to_home_screen, size: 20, color: colors.primaryText),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  l10n.addWidgetPrompt,
-                  style: TextStyle(
-                    color: colors.primaryText,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-            ],
+          Text(
+            l10n.addWidgetPrompt,
+            style: TextStyle(
+              color: colors.primaryText,
+              fontSize: 15,
+              fontWeight: FontWeight.w500,
+            ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 8),
           if (canPin)
             Wrap(
               spacing: 8,
@@ -1013,6 +1012,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 _identified(
                   A11yIds.homeAddHourlyWidgetButton,
                   OutlinedButton(
+                    style: buttonStyle,
                     onPressed: () => _addWidget(weekly: false),
                     child: Text(l10n.addWidgetHourly),
                   ),
@@ -1021,6 +1021,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 _identified(
                   A11yIds.homeAddWeeklyWidgetButton,
                   OutlinedButton(
+                    style: buttonStyle,
                     onPressed: () => _addWidget(weekly: true),
                     child: Text(l10n.addWidgetWeekly),
                   ),
