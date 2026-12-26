@@ -1041,6 +1041,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       isScrollControlled: true,
+      // Keeps the fully expanded sheet below the status bar.
+      useSafeArea: true,
       builder: (context) => _LocationPickerSheet(
         locationService: _locationService,
         currentSource: _locationSource,
@@ -1105,7 +1107,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   /// Bottom sheet to choose the in-app theme (System / Light / Dark) and the
-  /// chart colour scheme (Default / Thermal / High contrast).
+  /// chart colour scheme (Material You / Thermal / High contrast).
   void _showThemePicker() {
     final colors = MeteogramColors.of(context, nativeColors: _getNativeColorsForTheme(context));
     final l10n = AppLocalizations.of(context)!;
@@ -1116,6 +1118,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       // Two sections of options exceed the default 9/16-of-screen cap on a
       // short screen, which would push the scheme options under the fold.
       isScrollControlled: true,
+      // Keeps the sheet below the status bar when it fills a short screen.
+      useSafeArea: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -1333,7 +1337,11 @@ class _LocationPickerSheetState extends State<_LocationPickerSheet> {
       expand: false,
       builder: (context, scrollController) => ListView(
         controller: scrollController,
-        padding: EdgeInsets.zero,
+        // Lets the last city scroll clear of the navigation bar and keyboard.
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.paddingOf(context).bottom +
+              MediaQuery.viewInsetsOf(context).bottom,
+        ),
         children: [
           // Header and search
           Padding(
