@@ -89,7 +89,8 @@ background refresh (no `home_widget` receivers/services):
 
 `updatePeriodMillis="1800000"` (30 min) is the OEM-resistant system fallback.
 The API-31+ attributes (`targetCellWidth/Height`, `maxResize*`, `previewLayout`)
-are ignored on older devices. The weekly variant uses
+are ignored on older devices, where `minWidth`/`minHeight` set the default size
+instead; both describe 4×2 cells. The weekly variant uses
 `meteogram_widget_weekly_info.xml` with the same shape but its own
 `initialLayout`/`previewLayout`/`description`.
 
