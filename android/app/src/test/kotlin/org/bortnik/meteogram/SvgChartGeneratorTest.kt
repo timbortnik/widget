@@ -107,17 +107,18 @@ class SvgChartGeneratorTest {
     // ==================== ChartSchemes Tests ====================
 
     @Test
-    fun `ChartSchemes palette returns null for the default scheme`() {
+    fun `ChartSchemes palette returns null for Material You`() {
         // Null keeps the caller on the existing Material You path.
-        assertNull(ChartSchemes.palette(ChartSchemes.DEFAULT, isLight = true))
-        assertNull(ChartSchemes.palette(ChartSchemes.DEFAULT, isLight = false))
+        assertNull(ChartSchemes.palette(ChartSchemes.MATERIAL_YOU, isLight = true))
+        assertNull(ChartSchemes.palette(ChartSchemes.MATERIAL_YOU, isLight = false))
     }
 
     @Test
-    fun `ChartSchemes palette returns null for unknown or absent ids`() {
-        assertNull(ChartSchemes.palette(null, isLight = true))
-        assertNull(ChartSchemes.palette("", isLight = true))
-        assertNull(ChartSchemes.palette("scheme-from-a-newer-version", isLight = true))
+    fun `ChartSchemes palette falls back to Thermal for unknown or absent ids`() {
+        for (id in listOf(null, "", "scheme-from-a-newer-version")) {
+            assertEquals("id '$id'", ChartSchemes.thermalLight, ChartSchemes.palette(id, isLight = true))
+            assertEquals("id '$id'", ChartSchemes.thermalDark, ChartSchemes.palette(id, isLight = false))
+        }
     }
 
     @Test
@@ -132,7 +133,7 @@ class SvgChartGeneratorTest {
     fun `ChartSchemes ids lists every scheme the picker offers`() {
         assertEquals(listOf("default", "thermal", "contrast"), ChartSchemes.ids)
         // Every non-default id must resolve, or the picker offers a dead option.
-        for (id in ChartSchemes.ids - ChartSchemes.DEFAULT) {
+        for (id in ChartSchemes.ids - ChartSchemes.MATERIAL_YOU) {
             assertNotNull("scheme '$id' has no light palette", ChartSchemes.palette(id, isLight = true))
             assertNotNull("scheme '$id' has no dark palette", ChartSchemes.palette(id, isLight = false))
         }

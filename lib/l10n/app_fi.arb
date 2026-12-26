@@ -49,7 +49,7 @@
   "themeLight": "Vaalea",
   "themeDark": "Tumma",
   "colorScheme": "Värimaailma",
-  "colorSchemeDefault": "Oletus",
+  "colorSchemeMaterialYou": "Material You",
   "colorSchemeThermal": "Terminen",
   "colorSchemeHighContrast": "Suuri kontrasti",
   "deviceLocation": "Laitteen sijainti",

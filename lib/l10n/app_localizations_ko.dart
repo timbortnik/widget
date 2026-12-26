@@ -159,7 +159,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get colorScheme => '색상 구성';
 
   @override
-  String get colorSchemeDefault => '기본값';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => '서멀';

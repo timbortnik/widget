@@ -163,7 +163,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get colorScheme => 'Palette de couleurs';
 
   @override
-  String get colorSchemeDefault => 'Par défaut';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Thermique';

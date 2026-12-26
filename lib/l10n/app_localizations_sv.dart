@@ -162,7 +162,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get colorScheme => 'Färgschema';
 
   @override
-  String get colorSchemeDefault => 'Standard';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Termisk';

@@ -162,7 +162,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get colorScheme => 'Каляровая схема';
 
   @override
-  String get colorSchemeDefault => 'Стандартная';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Тэрмальная';

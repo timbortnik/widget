@@ -34,8 +34,13 @@ void main() {
   setUp(homeWidgetData.clear);
 
   group('SchemeService', () {
-    test('defaults to the Material You scheme when nothing saved', () async {
-      expect(await SchemeService().load(), ChartScheme.defaultScheme);
+    test('defaults to Thermal when nothing saved', () async {
+      expect(await SchemeService().load(), ChartScheme.thermal);
+    });
+
+    test('keeps Material You for users who picked it as "Default"', () async {
+      homeWidgetData['color_scheme'] = 'default';
+      expect(await SchemeService().load(), ChartScheme.materialYou);
     });
 
     test('round-trips each scheme', () async {
@@ -48,7 +53,7 @@ void main() {
 
     test('falls back to the default for an unknown stored value', () async {
       homeWidgetData['color_scheme'] = 'scheme-from-a-newer-version';
-      expect(await SchemeService().load(), ChartScheme.defaultScheme);
+      expect(await SchemeService().load(), ChartScheme.thermal);
     });
 
     test('persists the choice to HomeWidget storage for the widget', () async {
@@ -62,15 +67,15 @@ void main() {
     test('ids match the wire values ChartSchemes.kt resolves', () {
       // These strings are the contract with the native renderer; changing one
       // silently drops the user back to the default scheme.
-      expect(ChartScheme.defaultScheme.id, 'default');
+      expect(ChartScheme.materialYou.id, 'default');
       expect(ChartScheme.thermal.id, 'thermal');
       expect(ChartScheme.highContrast.id, 'contrast');
     });
 
     test('only the default scheme keeps the Material You card colours', () {
-      expect(ChartScheme.defaultScheme.cardColors(MeteogramColors.light, isDark: false),
+      expect(ChartScheme.materialYou.cardColors(MeteogramColors.light, isDark: false),
           same(MeteogramColors.light));
-      expect(ChartScheme.defaultScheme.cardColors(MeteogramColors.dark, isDark: true),
+      expect(ChartScheme.materialYou.cardColors(MeteogramColors.dark, isDark: true),
           same(MeteogramColors.dark));
     });
 
@@ -111,7 +116,7 @@ void main() {
     });
 
     test('only thermal colour-codes the temperature', () {
-      for (final scheme in [ChartScheme.defaultScheme, ChartScheme.highContrast]) {
+      for (final scheme in [ChartScheme.materialYou, ChartScheme.highContrast]) {
         expect(scheme.temperatureScale(isDark: false), isNull, reason: '$scheme');
         expect(scheme.temperatureColor(20, isDark: true), isNull, reason: '$scheme');
       }
@@ -141,13 +146,13 @@ void main() {
       // Pinned to snowBar in ChartSchemes.kt (pinned there too).
       expect(ChartScheme.thermal.snowColor(isDark: false), const Color(0xFF64788F));
       expect(ChartScheme.thermal.snowColor(isDark: true), const Color(0xFFEEF3F7));
-      for (final scheme in [ChartScheme.defaultScheme, ChartScheme.highContrast]) {
+      for (final scheme in [ChartScheme.materialYou, ChartScheme.highContrast]) {
         expect(scheme.snowColor(isDark: false), isNull, reason: '$scheme');
       }
     });
 
     test('only thermal colour-codes the sun', () {
-      for (final scheme in [ChartScheme.defaultScheme, ChartScheme.highContrast]) {
+      for (final scheme in [ChartScheme.materialYou, ChartScheme.highContrast]) {
         expect(scheme.daylightScale(isDark: false), isNull, reason: '$scheme');
         expect(scheme.daylightColor(20, isDark: true), isNull, reason: '$scheme');
       }
@@ -172,7 +177,7 @@ void main() {
     });
 
     test('only thermal moves the card ground with temperature', () {
-      for (final scheme in [ChartScheme.defaultScheme, ChartScheme.highContrast]) {
+      for (final scheme in [ChartScheme.materialYou, ChartScheme.highContrast]) {
         expect(scheme.groundScale(isDark: true), isNull, reason: '$scheme');
         expect(scheme.groundColor(0, isDark: true), isNull, reason: '$scheme');
       }

@@ -164,7 +164,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get colorScheme => 'Esquema de cores';
 
   @override
-  String get colorSchemeDefault => 'Padrão';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Térmico';

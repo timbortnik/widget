@@ -161,7 +161,7 @@ class AppLocalizationsIs extends AppLocalizations {
   String get colorScheme => 'Litastef';
 
   @override
-  String get colorSchemeDefault => 'Sjálfgefið';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Hita';

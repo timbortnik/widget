@@ -163,7 +163,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get colorScheme => 'Farebná schéma';
 
   @override
-  String get colorSchemeDefault => 'Predvolené';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Termálne';

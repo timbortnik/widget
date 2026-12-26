@@ -159,7 +159,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get colorScheme => 'カラースキーム';
 
   @override
-  String get colorSchemeDefault => 'デフォルト';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'サーマル';

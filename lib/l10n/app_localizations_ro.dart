@@ -163,7 +163,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get colorScheme => 'Schemă de culori';
 
   @override
-  String get colorSchemeDefault => 'Implicit';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Termic';

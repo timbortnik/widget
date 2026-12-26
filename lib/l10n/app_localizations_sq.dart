@@ -163,7 +163,7 @@ class AppLocalizationsSq extends AppLocalizations {
   String get colorScheme => 'Skema e ngjyrave';
 
   @override
-  String get colorSchemeDefault => 'E parazgjedhur';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Termike';

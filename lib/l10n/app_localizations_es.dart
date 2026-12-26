@@ -164,7 +164,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get colorScheme => 'Esquema de color';
 
   @override
-  String get colorSchemeDefault => 'Predeterminado';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Térmico';

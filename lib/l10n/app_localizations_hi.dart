@@ -162,7 +162,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get colorScheme => 'रंग योजना';
 
   @override
-  String get colorSchemeDefault => 'डिफ़ॉल्ट';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'थर्मल';

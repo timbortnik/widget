@@ -1,13 +1,13 @@
 package org.bortnik.meteogram
 
 /**
- * Fixed chart palettes the user can pick instead of the Material You default.
+ * Chart colour schemes: fixed palettes, plus Material You as an option.
  *
  * A scheme is orthogonal to light/dark: each one defines both variants, so
  * picking a scheme never overrides the user's theme choice.
  *
  * These palettes cover the meteogram. App chrome (surfaces, text, accents)
- * stays on Material You under [DEFAULT]; the fixed schemes are tuned for a
+ * stays on Material You under [MATERIAL_YOU]; the fixed schemes are tuned for a
  * specific ground, so they paint it into the chart itself (reaching the
  * widget) and the in-app card follows suit — the Dart side mirrors the card
  * colours in `ChartScheme.cardColors`.
@@ -21,31 +21,34 @@ package org.bortnik.meteogram
  * lightness (bright snow, dim sun) instead.
  */
 object ChartSchemes {
-    /** Material You on Android 12+, built-in presets below it. The default. */
-    const val DEFAULT = "default"
+    /**
+     * Material You on Android 12+, built-in presets below it. Stored as
+     * "default" because it was the default when users first saved it.
+     */
+    const val MATERIAL_YOU = "default"
 
-    /** Polar day and dusk: low apricot sun, ice-blue cold, snow. */
+    /** Colours follow the temperature. Used when no scheme was ever picked. */
     const val THERMAL = "thermal"
 
     /** Maximum-contrast palette: pure black/white grounds, widened strokes. */
     const val CONTRAST = "contrast"
 
     /** All valid scheme ids, in the order the picker lists them. */
-    val ids = listOf(DEFAULT, THERMAL, CONTRAST)
+    val ids = listOf(MATERIAL_YOU, THERMAL, CONTRAST)
 
     /**
-     * Resolve a stored scheme id to a fixed palette, or null when the id is
-     * [DEFAULT], unknown, or absent — in which case the caller keeps the
-     * existing Material You path.
+     * Resolve a stored scheme id to a fixed palette, or null for
+     * [MATERIAL_YOU], whose colours the caller resolves. An absent or unknown
+     * id means [THERMAL]; mirrors `ChartScheme.fallback` in Dart.
      */
     // Block body rather than `= when (...)` on purpose: Codacy's Lizard cannot
     // parse Kotlin expression bodies and keeps consuming to the end of the
     // enclosing object, reporting this 5-line dispatch as a 66-line function.
     fun palette(id: String?, isLight: Boolean): SvgChartColors? {
         return when (id) {
-            THERMAL -> if (isLight) thermalLight else thermalDark
+            MATERIAL_YOU -> null
             CONTRAST -> if (isLight) contrastLight else contrastDark
-            else -> null
+            else -> if (isLight) thermalLight else thermalDark
         }
     }
 

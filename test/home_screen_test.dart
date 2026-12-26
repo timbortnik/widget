@@ -544,7 +544,7 @@ void main() {
         );
 
     Widget appWith({
-      ChartScheme scheme = ChartScheme.defaultScheme,
+      ChartScheme scheme = ChartScheme.materialYou,
       ValueChanged<ChartScheme>? onChanged,
       ThemeMode themeMode = ThemeMode.system,
     }) {
@@ -662,14 +662,14 @@ void main() {
     });
 
     testWidgets('default legend shows a single precipitation icon', (tester) async {
-      await pumpWithWeather(tester, ChartScheme.defaultScheme);
+      await pumpWithWeather(tester, ChartScheme.materialYou);
 
       expect(find.byIcon(Icons.ac_unit), findsNothing);
       expect(find.byIcon(Icons.water_drop_outlined), findsOneWidget);
     });
 
     testWidgets('the default scheme keeps the Material You card', (tester) async {
-      await pumpWithWeather(tester, ChartScheme.defaultScheme);
+      await pumpWithWeather(tester, ChartScheme.materialYou);
 
       expect(cardColor(tester), isNot(const Color(0xFFFFFFFF)));
       expect(cardColor(tester), isNot(const Color(0xFFF6F6F7)));

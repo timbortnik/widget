@@ -163,7 +163,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get colorScheme => 'Renk şeması';
 
   @override
-  String get colorSchemeDefault => 'Varsayılan';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Termal';

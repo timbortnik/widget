@@ -163,7 +163,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get colorScheme => 'Kleurenschema';
 
   @override
-  String get colorSchemeDefault => 'Standaard';
+  String get colorSchemeMaterialYou => 'Material You';
 
   @override
   String get colorSchemeThermal => 'Thermisch';

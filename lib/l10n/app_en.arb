@@ -271,9 +271,9 @@
     "description": "Title for the chart colour scheme chooser"
   },
 
-  "colorSchemeDefault": "Default",
-  "@colorSchemeDefault": {
-    "description": "Colour scheme option using Material You dynamic colours"
+  "colorSchemeMaterialYou": "Material You",
+  "@colorSchemeMaterialYou": {
+    "description": "Colour scheme option using Material You dynamic colours. Google brand name: do not translate"
   },
 
   "colorSchemeThermal": "Thermal",

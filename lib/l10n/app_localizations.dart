@@ -436,11 +436,11 @@ abstract class AppLocalizations {
   /// **'Color scheme'**
   String get colorScheme;
 
-  /// Colour scheme option using Material You dynamic colours
+  /// Colour scheme option using Material You dynamic colours. Google brand name: do not translate
   ///
   /// In en, this message translates to:
-  /// **'Default'**
-  String get colorSchemeDefault;
+  /// **'Material You'**
+  String get colorSchemeMaterialYou;
 
   /// Colour scheme option whose chart colours follow the temperature
   ///
