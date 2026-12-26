@@ -23,7 +23,7 @@ void main() async {
   // Load the persisted in-app theme preference (defaults to system)
   final themeMode = await ThemeService().load();
 
-  // Load the persisted chart colour scheme (defaults to Material You)
+  // Load the persisted chart colour scheme (defaults to Thermal)
   final colorScheme = await SchemeService().load();
 
   // Match the system bar icon brightness to the effective theme

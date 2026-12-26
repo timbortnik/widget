@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -425,6 +427,94 @@ void main() {
       // Should have search field
       expect(find.byType(TextField), findsOneWidget);
       expect(find.text('Search city...'), findsOneWidget);
+    });
+  });
+
+  group('HomeScreen sheets and system bars', () {
+    const statusBar = 40.0;
+    const navigationBar = 48.0;
+
+    Finder byA11yId(String id) => find.byWidgetPredicate(
+          (widget) => widget is Semantics && widget.properties.identifier == id,
+        );
+
+    /// Opens the sheet behind [buttonId] on a [size] screen drawn edge-to-edge.
+    Future<void> openSheet(WidgetTester tester, Size size, String buttonId) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = size;
+      tester.view.padding =
+          const FakeViewPadding(top: statusBar, bottom: navigationBar);
+      tester.view.viewPadding =
+          const FakeViewPadding(top: statusBar, bottom: navigationBar);
+      addTearDown(tester.view.reset);
+
+      homeWidgetData['last_weather_update'] = mockTimestamp;
+      homeWidgetData['current_temperature_celsius'] = mockTemperature;
+      homeWidgetData['cached_city_name'] = mockCityName;
+      homeWidgetData['cached_location_source'] = mockLocationSource;
+      homeWidgetData['recent_cities'] = jsonEncode([
+        for (var i = 0; i < 5; i++)
+          {'name': 'City $i', 'country': 'X', 'latitude': i, 'longitude': i},
+      ]);
+
+      await tester.pumpWidget(createTestApp());
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(byA11yId(buttonId));
+      await tester.pumpAndSettle();
+    }
+
+    /// Expands the location picker and scrolls its list to the end.
+    Future<void> scrollToEnd(WidgetTester tester) async {
+      final list = find.descendant(
+        of: find.byType(DraggableScrollableSheet),
+        matching: find.byType(ListView),
+      );
+      for (var i = 0; i < 3; i++) {
+        await tester.drag(list, const Offset(0, -400));
+        await tester.pumpAndSettle();
+      }
+    }
+
+    testWidgets('location picker title stays below the status bar', (tester) async {
+      await openSheet(tester, const Size(600, 800), A11yIds.homeLocationSelector);
+      await scrollToEnd(tester);
+
+      expect(tester.getTopLeft(find.byType(DraggableScrollableSheet)).dy,
+          greaterThanOrEqualTo(statusBar));
+      expect(tester.getTopLeft(find.text('Select Location')).dy,
+          greaterThanOrEqualTo(statusBar));
+    });
+
+    testWidgets('last city scrolls clear of the navigation bar', (tester) async {
+      await openSheet(tester, const Size(600, 500), A11yIds.homeLocationSelector);
+      await scrollToEnd(tester);
+
+      expect(tester.getBottomLeft(find.widgetWithText(ListTile, 'City 4')).dy,
+          lessThanOrEqualTo(500 - navigationBar));
+    });
+
+    testWidgets('last city scrolls clear of the keyboard', (tester) async {
+      const keyboard = 300.0;
+      await openSheet(tester, const Size(600, 800), A11yIds.homeLocationSelector);
+      // Android reports the navigation bar as covered while the keyboard is up.
+      tester.view.viewInsets = const FakeViewPadding(bottom: keyboard);
+      tester.view.padding = const FakeViewPadding(top: statusBar);
+      await tester.pumpAndSettle();
+      await scrollToEnd(tester);
+
+      expect(tester.getBottomLeft(find.widgetWithText(ListTile, 'City 4')).dy,
+          lessThanOrEqualTo(800 - keyboard));
+    });
+
+    testWidgets('theme picker stays below the status bar on a short screen',
+        (tester) async {
+      await openSheet(tester, const Size(800, 400), A11yIds.homeThemeButton);
+
+      expect(tester.getTopLeft(find.text('Theme')).dy,
+          greaterThanOrEqualTo(statusBar));
+      expect(tester.getTopLeft(find.byType(BottomSheet)).dy,
+          greaterThanOrEqualTo(statusBar));
     });
   });
 
