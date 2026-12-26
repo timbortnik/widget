@@ -983,59 +983,83 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     MeteogramColors colors,
     BoxDecoration decoration,
   ) {
-    final canPin = _widgetPlacement == WidgetPlacement.canPin;
-    final buttonStyle = OutlinedButton.styleFrom(
-      foregroundColor: colors.primaryText,
-      side: BorderSide(color: colors.secondaryText),
+    final prompt = Text(
+      l10n.addWidgetPrompt,
+      style: TextStyle(
+        color: colors.primaryText,
+        fontSize: 15,
+        fontWeight: FontWeight.w500,
+      ),
     );
-    return Container(
-      width: double.infinity,
-      // The buttons' 48dp tap targets add 4dp around what is drawn.
-      padding: EdgeInsets.fromLTRB(16, 16, 16, canPin ? 12 : 16),
-      decoration: decoration,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.addWidgetPrompt,
-            style: TextStyle(
-              color: colors.primaryText,
-              fontSize: 15,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          const SizedBox(height: 8),
-          if (canPin)
-            Wrap(
-              spacing: 8,
-              children: [
-                _identified(
-                  A11yIds.homeAddHourlyWidgetButton,
-                  OutlinedButton(
-                    style: buttonStyle,
-                    onPressed: () => _addWidget(weekly: false),
-                    child: Text(l10n.addWidgetHourly),
-                  ),
-                  button: true,
-                ),
-                _identified(
-                  A11yIds.homeAddWeeklyWidgetButton,
-                  OutlinedButton(
-                    style: buttonStyle,
-                    onPressed: () => _addWidget(weekly: true),
-                    child: Text(l10n.addWidgetWeekly),
-                  ),
-                  button: true,
-                ),
-              ],
-            )
-          else
+
+    if (_widgetPlacement != WidgetPlacement.canPin) {
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: decoration,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            prompt,
+            const SizedBox(height: 8),
             Text(
               l10n.addWidgetManual,
               style: TextStyle(color: colors.secondaryText, fontSize: 13),
             ),
-        ],
-      ),
+          ],
+        ),
+      );
+    }
+
+    final buttonStyle = OutlinedButton.styleFrom(
+      foregroundColor: colors.primaryText,
+      side: BorderSide(color: colors.secondaryText),
+    );
+    final buttons = Wrap(
+      spacing: 8,
+      children: [
+        _identified(
+          A11yIds.homeAddHourlyWidgetButton,
+          OutlinedButton(
+            style: buttonStyle,
+            onPressed: () => _addWidget(weekly: false),
+            child: Text(l10n.addWidgetHourly),
+          ),
+          button: true,
+        ),
+        _identified(
+          A11yIds.homeAddWeeklyWidgetButton,
+          OutlinedButton(
+            style: buttonStyle,
+            onPressed: () => _addWidget(weekly: true),
+            child: Text(l10n.addWidgetWeekly),
+          ),
+          button: true,
+        ),
+      ],
+    );
+
+    // The buttons' 48dp tap targets add 4dp above and below what is drawn.
+    // One row in landscape, where height is short and the charts need it.
+    final landscape = MediaQuery.orientationOf(context) == Orientation.landscape;
+    return Container(
+      width: double.infinity,
+      padding: landscape
+          ? const EdgeInsets.symmetric(horizontal: 16, vertical: 8)
+          : const EdgeInsets.fromLTRB(16, 16, 16, 12),
+      decoration: decoration,
+      child: landscape
+          ? Row(
+              children: [
+                Expanded(child: prompt),
+                const SizedBox(width: 16),
+                buttons,
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [prompt, const SizedBox(height: 8), buttons],
+            ),
     );
   }
 

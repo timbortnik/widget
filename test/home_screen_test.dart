@@ -571,6 +571,24 @@ void main() {
       expect(find.text(prompt), findsOneWidget);
     });
 
+    for (final (name, size, oneRow) in const [
+      ('landscape puts the buttons beside the prompt', Size(1000, 500), true),
+      ('portrait puts the buttons below the prompt', Size(600, 1000), false),
+    ]) {
+      testWidgets(name, (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = size;
+        addTearDown(tester.view.reset);
+        mockPlacement = 'canPin';
+        await pumpHome(tester);
+
+        final promptBox = tester.getRect(find.text(prompt));
+        final buttonBox = tester.getRect(find.widgetWithText(OutlinedButton, '48 hours'));
+        expect(buttonBox.left >= promptBox.right, oneRow);
+        expect(buttonBox.top >= promptBox.bottom, !oneRow);
+      });
+    }
+
     testWidgets('goes away on return once a widget is placed', (tester) async {
       mockPlacement = 'canPin';
       await pumpHome(tester);
