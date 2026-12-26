@@ -163,6 +163,7 @@ Dart talks to Kotlin over a single channel. Relevant methods (see
 | `isWidgetBackgroundRestricted` | `WidgetUtils.isWidgetBackgroundRestricted`: battery usage "Restricted" with a widget placed (drives the home-screen notice) |
 | `getWidgetPlacement` | `WidgetUtils.widgetPlacement`: `placed`, `canPin` or `manual` (drives the in-app "add the forecast" card, re-checked on every resume) |
 | `requestPinWidget` | `WidgetUtils.requestPinWidget(weekly)`: opens the launcher's "add widget" dialog; `false` if the launcher doesn't support it |
+| `goHome` | Switches to the home screen, right after the user accepts that dialog |
 
 ### WidgetStore (`lib/services/widget_store.dart`)
 

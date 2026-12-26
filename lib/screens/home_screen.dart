@@ -93,6 +93,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   // Assumed placed until the native side says otherwise, so the offer to add
   // a widget never flashes up for someone who has one.
   WidgetPlacement _widgetPlacement = WidgetPlacement.placed;
+  // The launcher's "add widget" dialog is open over the app.
+  bool _addingWidget = false;
 
   // Cached SVG strings for in-app chart display, keyed by chart mode.
   final Map<String, _ChartCacheEntry> _chartCache = {
@@ -245,6 +247,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       // ...or from adding or removing a widget
       _checkWidgetPlacement();
     } else if (state == AppLifecycleState.paused) {
+      // The dialog leaves the app visible, so the user has gone elsewhere, e.g.
+      // to the home screen to place the widget by hand. Don't send them there
+      // again when they come back.
+      _addingWidget = false;
       // App going to background - update widget with fresh chart
       _updateWidgetOnBackground();
     }
@@ -258,19 +264,31 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
   }
 
-  /// Re-read whether a widget is on the home screen.
+  /// Re-read whether a widget is on the home screen. If the user has just added
+  /// one through the dialog, take them there to see it.
   Future<void> _checkWidgetPlacement() async {
+    final adding = _addingWidget;
+    _addingWidget = false;
     final placement = await _widgetService.getPlacement();
-    if (mounted && placement != _widgetPlacement) {
-      setState(() => _widgetPlacement = placement);
+    if (!mounted || placement == _widgetPlacement) return;
+    setState(() => _widgetPlacement = placement);
+
+    if (adding && placement == WidgetPlacement.placed) {
+      // Let the card be seen to go first, so the switch doesn't look like a crash.
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+        await _widgetService.goHome();
+      }
     }
   }
 
   /// Open the launcher's "add widget" dialog, or fall back to telling the user
   /// how to add the widget when the launcher turns the request down.
   Future<void> _addWidget({required bool weekly}) async {
+    _addingWidget = true;
     final requested = await _widgetService.requestPin(weekly: weekly);
     if (mounted && !requested) {
+      _addingWidget = false;
       setState(() => _widgetPlacement = WidgetPlacement.manual);
     }
   }

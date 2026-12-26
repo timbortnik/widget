@@ -71,6 +71,17 @@ class WidgetService {
     }
   }
 
+  /// Switch from the app to the home screen.
+  Future<void> goHome() async {
+    try {
+      await _channel.invokeMethod<void>('goHome');
+    } on PlatformException catch (e) {
+      debugPrint('goHome failed: ${e.message}');
+    } on MissingPluginException {
+      // Staying in the app is fine.
+    }
+  }
+
   /// Trigger a native widget update for all provider variants.
   /// The native code will generate SVGs from cached weather data.
   Future<void> triggerWidgetUpdate() async {
