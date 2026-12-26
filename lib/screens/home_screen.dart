@@ -1020,7 +1020,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 ),
                 _identified(
                   A11yIds.homeAddWeeklyWidgetButton,
-                  OutlinedButton(
+                  FilledButton(
                     onPressed: () => _addWidget(weekly: true),
                     child: Text(l10n.addWidgetWeekly),
                   ),
