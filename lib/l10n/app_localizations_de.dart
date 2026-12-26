@@ -176,4 +176,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get recentLocations => 'Zuletzt verwendet';
+
+  @override
+  String get addWidgetPrompt => 'Vorhersage zum Startbildschirm hinzufügen';
+
+  @override
+  String get addWidgetHourly => '48 Stunden';
+
+  @override
+  String get addWidgetWeekly => '7 Tage';
+
+  @override
+  String get addWidgetManual =>
+      'Eine freie Stelle auf dem Startbildschirm gedrückt halten, auf „Widgets“ tippen und Meteograph auswählen.';
 }

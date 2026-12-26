@@ -10,6 +10,8 @@ module.exports = {
   homeOpenMeteoLink: 'home_open_meteo_link',
   homeGithubLink: 'home_github_link',
   homeBackgroundSettingsButton: 'home_background_settings_button',
+  homeAddHourlyWidgetButton: 'home_add_hourly_widget_button',
+  homeAddWeeklyWidgetButton: 'home_add_weekly_widget_button',
   // Charts are plain Flutter Image widgets, so a normal Semantics reaches them:
   // they carry both a resource-id (below) and a localized content-desc label.
   homeHourlyChart: 'home_hourly_chart',

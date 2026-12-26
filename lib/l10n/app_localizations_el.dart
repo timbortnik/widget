@@ -176,4 +176,17 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get recentLocations => 'Πρόσφατα';
+
+  @override
+  String get addWidgetPrompt => 'Προσθέστε την πρόγνωση στην αρχική οθόνη';
+
+  @override
+  String get addWidgetHourly => '48 ώρες';
+
+  @override
+  String get addWidgetWeekly => '7 ημέρες';
+
+  @override
+  String get addWidgetManual =>
+      'Πατήστε παρατεταμένα ένα κενό σημείο στην αρχική οθόνη, πατήστε «Γραφικά στοιχεία» και επιλέξτε Meteograph.';
 }

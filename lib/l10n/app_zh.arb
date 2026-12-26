@@ -53,5 +53,9 @@
   "colorSchemeThermal": "温感",
   "colorSchemeHighContrast": "高对比度",
   "deviceLocation": "设备位置",
-  "recentLocations": "最近"
+  "recentLocations": "最近",
+  "addWidgetPrompt": "将天气预报添加到主屏幕",
+  "addWidgetHourly": "48 小时",
+  "addWidgetWeekly": "7 天",
+  "addWidgetManual": "长按主屏幕空白处，点按“小部件”，然后选择 Meteograph。"
 }

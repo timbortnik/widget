@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Termisk",
   "colorSchemeHighContrast": "Høj kontrast",
   "deviceLocation": "Enhedens placering",
-  "recentLocations": "Seneste"
+  "recentLocations": "Seneste",
+  "addWidgetPrompt": "Føj vejrudsigten til din startskærm",
+  "addWidgetHourly": "48 timer",
+  "addWidgetWeekly": "7 dage",
+  "addWidgetManual": "Hold fingeren på et tomt sted på startskærmen, tryk på Widgets, og vælg Meteograph."
 }

@@ -172,4 +172,17 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get recentLocations => '最近';
+
+  @override
+  String get addWidgetPrompt => '天気予報をホーム画面に追加';
+
+  @override
+  String get addWidgetHourly => '48時間';
+
+  @override
+  String get addWidgetWeekly => '7日間';
+
+  @override
+  String get addWidgetManual =>
+      'ホーム画面の空いている場所を長押しし、「ウィジェット」をタップして Meteograph を選んでください。';
 }

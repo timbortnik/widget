@@ -153,6 +153,20 @@ class Device {
     await this.onAction('back');
   }
 
+  // Swipes half a screen: 'down' brings content from below into view, 'up' the reverse.
+  async scroll(direction) {
+    this.snapshot = null;
+    const size = await adb(['shell', 'wm', 'size']);
+    const match = /Override size: (\d+)x(\d+)/.exec(size) || /Physical size: (\d+)x(\d+)/.exec(size);
+    if (!match) throw new Error(`Cannot read screen size from "wm size":\n${size}`);
+    const x = Math.round(Number(match[1]) / 2);
+    const low = Math.round(Number(match[2]) * 0.75);
+    const high = Math.round(Number(match[2]) * 0.25);
+    const [from, to] = direction === 'down' ? [low, high] : [high, low];
+    await adb(['shell', 'input', 'swipe', x, from, x, to, 300].map(String));
+    await this.onAction(`scroll_${direction}`);
+  }
+
   // PNG bytes of the current screen.
   async screenshot() {
     return adb(['exec-out', 'screencap', '-p'], { binary: true });

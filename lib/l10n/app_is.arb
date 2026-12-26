@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Hita",
   "colorSchemeHighContrast": "Mikil birtuskil",
   "deviceLocation": "Staðsetning tækis",
-  "recentLocations": "Nýlegt"
+  "recentLocations": "Nýlegt",
+  "addWidgetPrompt": "Bættu spánni við heimaskjáinn",
+  "addWidgetHourly": "48 klst.",
+  "addWidgetWeekly": "7 dagar",
+  "addWidgetManual": "Haltu fingri á auðu svæði á heimaskjánum, ýttu á Græjur og veldu Meteograph."
 }

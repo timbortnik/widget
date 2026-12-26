@@ -176,4 +176,17 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get recentLocations => 'சமீபத்தியவை';
+
+  @override
+  String get addWidgetPrompt => 'முன்னறிவிப்பை முகப்புத் திரையில் சேர்க்கவும்';
+
+  @override
+  String get addWidgetHourly => '48 மணிநேரம்';
+
+  @override
+  String get addWidgetWeekly => '7 நாட்கள்';
+
+  @override
+  String get addWidgetManual =>
+      'முகப்புத் திரையில் காலியான இடத்தைத் தொட்டுப் பிடித்து, விட்ஜெட்கள் என்பதைத் தட்டி, Meteograph ஐத் தேர்ந்தெடுக்கவும்.';
 }

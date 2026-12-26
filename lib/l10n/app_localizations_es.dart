@@ -177,4 +177,17 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get recentLocations => 'Recientes';
+
+  @override
+  String get addWidgetPrompt => 'Añade el pronóstico a tu pantalla de inicio';
+
+  @override
+  String get addWidgetHourly => '48 horas';
+
+  @override
+  String get addWidgetWeekly => '7 días';
+
+  @override
+  String get addWidgetManual =>
+      'Mantén pulsado un espacio vacío de la pantalla de inicio, toca Widgets y elige Meteograph.';
 }

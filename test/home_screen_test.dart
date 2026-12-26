@@ -51,6 +51,12 @@ void main() {
   /// Native battery check: battery usage "Restricted" with a widget placed.
   var mockBackgroundRestricted = false;
 
+  /// Native widget placement, whether the launcher takes an "add widget"
+  /// request, and the `weekly` argument of each request made.
+  var mockPlacement = 'placed';
+  var mockPinAccepted = true;
+  final pinRequests = <bool>[];
+
   /// Setup mock method channels before each test
   setUp(() {
     // Use current timestamp to avoid triggering staleness refresh
@@ -59,6 +65,9 @@ void main() {
     mockPermission = 'granted';
     openedSettings.clear();
     mockBackgroundRestricted = false;
+    mockPlacement = 'placed';
+    mockPinAccepted = true;
+    pinRequests.clear();
     homeWidgetData = {};
 
     // Mock the native method channel: SVG generation, weather fetch, and the
@@ -113,6 +122,11 @@ void main() {
             return true;
           case 'isWidgetBackgroundRestricted':
             return mockBackgroundRestricted;
+          case 'getWidgetPlacement':
+            return mockPlacement;
+          case 'requestPinWidget':
+            pinRequests.add((methodCall.arguments as Map)['weekly'] as bool);
+            return mockPinAccepted;
           default:
             return null;
         }
@@ -515,6 +529,71 @@ void main() {
           greaterThanOrEqualTo(statusBar));
       expect(tester.getTopLeft(find.byType(BottomSheet)).dy,
           greaterThanOrEqualTo(statusBar));
+    });
+  });
+
+  group('HomeScreen add-widget card', () {
+    const prompt = 'Add the forecast to your home screen';
+    final manual = find.textContaining('Touch and hold');
+
+    Future<void> pumpHome(WidgetTester tester) async {
+      homeWidgetData['last_weather_update'] = mockTimestamp;
+      homeWidgetData['current_temperature_celsius'] = mockTemperature;
+      homeWidgetData['cached_city_name'] = mockCityName;
+      homeWidgetData['cached_location_source'] = mockLocationSource;
+
+      await tester.pumpWidget(createTestApp());
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+
+    testWidgets('is absent while a widget is placed', (tester) async {
+      await pumpHome(tester);
+      expect(find.text(prompt), findsNothing);
+    });
+
+    testWidgets('each button asks the launcher for its widget', (tester) async {
+      mockPlacement = 'canPin';
+      await pumpHome(tester);
+      expect(find.text(prompt), findsOneWidget);
+      expect(manual, findsNothing);
+
+      await tester.tap(find.text('48 hours'));
+      await tester.tap(find.text('7 days'));
+      await tester.pump();
+      expect(pinRequests, [false, true]);
+      // Requested isn't accepted: the offer stays until a widget is placed.
+      expect(find.text(prompt), findsOneWidget);
+    });
+
+    testWidgets('goes away on return once a widget is placed', (tester) async {
+      mockPlacement = 'canPin';
+      await pumpHome(tester);
+
+      mockPlacement = 'placed';
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text(prompt), findsNothing);
+    });
+
+    testWidgets('explains the manual way when the launcher cannot add it', (tester) async {
+      mockPlacement = 'manual';
+      await pumpHome(tester);
+      expect(manual, findsOneWidget);
+      expect(find.text('48 hours'), findsNothing);
+    });
+
+    testWidgets('explains the manual way when the request is turned down', (tester) async {
+      mockPlacement = 'canPin';
+      mockPinAccepted = false;
+      await pumpHome(tester);
+
+      await tester.tap(find.text('48 hours'));
+      await tester.pump();
+      await tester.pump();
+      expect(manual, findsOneWidget);
+      expect(find.text('48 hours'), findsNothing);
     });
   });
 

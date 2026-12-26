@@ -176,4 +176,17 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get recentLocations => 'Gần đây';
+
+  @override
+  String get addWidgetPrompt => 'Thêm dự báo vào màn hình chính';
+
+  @override
+  String get addWidgetHourly => '48 giờ';
+
+  @override
+  String get addWidgetWeekly => '7 ngày';
+
+  @override
+  String get addWidgetManual =>
+      'Chạm và giữ một chỗ trống trên màn hình chính, nhấn vào Tiện ích, rồi chọn Meteograph.';
 }

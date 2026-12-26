@@ -176,4 +176,17 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get recentLocations => 'সাম্প্রতিক';
+
+  @override
+  String get addWidgetPrompt => 'হোম স্ক্রিনে পূর্বাভাস যোগ করুন';
+
+  @override
+  String get addWidgetHourly => '৪৮ ঘণ্টা';
+
+  @override
+  String get addWidgetWeekly => '৭ দিন';
+
+  @override
+  String get addWidgetManual =>
+      'হোম স্ক্রিনের ফাঁকা জায়গায় টাচ করে ধরে রাখুন, উইজেট-এ ট্যাপ করুন, তারপর Meteograph বেছে নিন।';
 }

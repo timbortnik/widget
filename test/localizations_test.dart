@@ -48,6 +48,10 @@ void main() {
           'sourceCode': l10n.sourceCode,
           'weatherDataBy': l10n.weatherDataBy('Open-Meteo.com'),
           'daylightDerived': l10n.daylightDerived,
+          'addWidgetPrompt': l10n.addWidgetPrompt,
+          'addWidgetHourly': l10n.addWidgetHourly,
+          'addWidgetWeekly': l10n.addWidgetWeekly,
+          'addWidgetManual': l10n.addWidgetManual,
         };
 
         for (final entry in requiredStrings.entries) {

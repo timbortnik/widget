@@ -90,6 +90,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   // Battery usage "Restricted" with a widget placed: the widget can't refresh
   // in the background, so the home screen says so.
   bool _backgroundRestricted = false;
+  // Assumed placed until the native side says otherwise, so the offer to add
+  // a widget never flashes up for someone who has one.
+  WidgetPlacement _widgetPlacement = WidgetPlacement.placed;
 
   // Cached SVG strings for in-app chart display, keyed by chart mode.
   final Map<String, _ChartCacheEntry> _chartCache = {
@@ -117,6 +120,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     _initialize();
     _checkBackgroundRestriction();
+    _checkWidgetPlacement();
     // Start periodic refresh timer (checks staleness and hour boundaries)
     _refreshTimer = Timer.periodic(kForegroundRefreshInterval, (_) {
       _refreshIfStale();
@@ -238,6 +242,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       _checkAndSyncWidget();
       // The user may be back from system settings with the restriction lifted
       _checkBackgroundRestriction();
+      // ...or from adding or removing a widget
+      _checkWidgetPlacement();
     } else if (state == AppLifecycleState.paused) {
       // App going to background - update widget with fresh chart
       _updateWidgetOnBackground();
@@ -249,6 +255,23 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final restricted = await _widgetService.isBackgroundRestricted();
     if (mounted && restricted != _backgroundRestricted) {
       setState(() => _backgroundRestricted = restricted);
+    }
+  }
+
+  /// Re-read whether a widget is on the home screen.
+  Future<void> _checkWidgetPlacement() async {
+    final placement = await _widgetService.getPlacement();
+    if (mounted && placement != _widgetPlacement) {
+      setState(() => _widgetPlacement = placement);
+    }
+  }
+
+  /// Open the launcher's "add widget" dialog, or fall back to telling the user
+  /// how to add the widget when the launcher turns the request down.
+  Future<void> _addWidget({required bool weekly}) async {
+    final requested = await _widgetService.requestPin(weekly: weekly);
+    if (mounted && !requested) {
+      setState(() => _widgetPlacement = WidgetPlacement.manual);
     }
   }
 
@@ -720,6 +743,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 const SizedBox(height: 16),
               ],
 
+              if (_widgetPlacement != WidgetPlacement.placed) ...[
+                _buildAddWidgetCard(l10n, colors),
+                const SizedBox(height: 16),
+              ],
+
               // Unified weather card: temperature + legend + chart
               Center(
               child: Container(
@@ -926,6 +954,69 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           button: true,
         ),
       ],
+    );
+  }
+
+  /// Shown while no widget is on the home screen: the widget is what the app
+  /// is for, and nothing else here says that it exists.
+  Widget _buildAddWidgetCard(AppLocalizations l10n, MeteogramColors colors) {
+    final canPin = _widgetPlacement == WidgetPlacement.canPin;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      decoration: BoxDecoration(
+        color: colors.cardBackground,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.add_to_home_screen, size: 20, color: colors.primaryText),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  l10n.addWidgetPrompt,
+                  style: TextStyle(
+                    color: colors.primaryText,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          if (canPin)
+            Wrap(
+              spacing: 8,
+              children: [
+                _identified(
+                  A11yIds.homeAddHourlyWidgetButton,
+                  FilledButton(
+                    onPressed: () => _addWidget(weekly: false),
+                    child: Text(l10n.addWidgetHourly),
+                  ),
+                  button: true,
+                ),
+                _identified(
+                  A11yIds.homeAddWeeklyWidgetButton,
+                  OutlinedButton(
+                    onPressed: () => _addWidget(weekly: true),
+                    child: Text(l10n.addWidgetWeekly),
+                  ),
+                  button: true,
+                ),
+              ],
+            )
+          else
+            Text(
+              l10n.addWidgetManual,
+              style: TextStyle(color: colors.secondaryText, fontSize: 13),
+            ),
+        ],
+      ),
     );
   }
 

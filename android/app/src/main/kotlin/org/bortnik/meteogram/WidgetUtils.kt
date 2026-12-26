@@ -235,11 +235,38 @@ object WidgetUtils {
      */
     fun isWidgetBackgroundRestricted(context: Context): Boolean {
         val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-        if (!activityManager.isBackgroundRestricted) return false
+        return activityManager.isBackgroundRestricted && isWidgetPlaced(context)
+    }
+
+    /** Whether at least one widget, of any type, is on a home screen. */
+    fun isWidgetPlaced(context: Context): Boolean {
         val appWidgetManager = AppWidgetManager.getInstance(context)
         return WIDGET_PROVIDERS.any { providerClass ->
             appWidgetManager.getAppWidgetIds(ComponentName(context, providerClass)).isNotEmpty()
         }
+    }
+
+    /**
+     * What the app can do about a missing widget: "placed" (nothing to do), "canPin"
+     * (the launcher can add one from within the app) or "manual" (the user has to add
+     * it from the launcher). Mirrored by `WidgetPlacement` on the Dart side.
+     */
+    fun widgetPlacement(context: Context): String = when {
+        isWidgetPlaced(context) -> "placed"
+        AppWidgetManager.getInstance(context).isRequestPinAppWidgetSupported -> "canPin"
+        else -> "manual"
+    }
+
+    /**
+     * Ask the launcher to show its "add widget" dialog for the weekly or the 48-hour
+     * widget. False when the launcher doesn't support it; true says only that the
+     * dialog was requested, not that the user accepted.
+     */
+    fun requestPinWidget(context: Context, weekly: Boolean): Boolean {
+        val providerClass =
+            if (weekly) MeteogramWeeklyWidgetProvider::class.java else MeteogramWidgetProvider::class.java
+        return AppWidgetManager.getInstance(context)
+            .requestPinAppWidget(ComponentName(context, providerClass), null, null)
     }
 
     /**

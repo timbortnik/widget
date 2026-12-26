@@ -53,5 +53,9 @@
   "colorSchemeThermal": "थर्मल",
   "colorSchemeHighContrast": "उच्च कंट्रास्ट",
   "deviceLocation": "डिवाइस का स्थान",
-  "recentLocations": "हाल के"
+  "recentLocations": "हाल के",
+  "addWidgetPrompt": "पूर्वानुमान को होम स्क्रीन पर जोड़ें",
+  "addWidgetHourly": "48 घंटे",
+  "addWidgetWeekly": "7 दिन",
+  "addWidgetManual": "होम स्क्रीन की खाली जगह को दबाकर रखें, विजेट पर टैप करें, फिर Meteograph चुनें।"
 }

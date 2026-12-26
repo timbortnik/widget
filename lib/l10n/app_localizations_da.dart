@@ -175,4 +175,17 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get recentLocations => 'Seneste';
+
+  @override
+  String get addWidgetPrompt => 'Føj vejrudsigten til din startskærm';
+
+  @override
+  String get addWidgetHourly => '48 timer';
+
+  @override
+  String get addWidgetWeekly => '7 dage';
+
+  @override
+  String get addWidgetManual =>
+      'Hold fingeren på et tomt sted på startskærmen, tryk på Widgets, og vælg Meteograph.';
 }

@@ -41,4 +41,54 @@ void main() {
       expect(await WidgetService().isBackgroundRestricted(), isFalse);
     });
   });
+
+  group('WidgetService.getPlacement', () {
+    void answer(Object? Function() handler) {
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        expect(call.method, 'getWidgetPlacement');
+        return handler();
+      });
+    }
+
+    test('maps each native answer', () async {
+      for (final placement in WidgetPlacement.values) {
+        answer(() => placement.name);
+        expect(await WidgetService().getPlacement(), placement);
+      }
+    });
+
+    test('assumes placed when the answer is missing, unknown or fails', () async {
+      answer(() => null);
+      expect(await WidgetService().getPlacement(), WidgetPlacement.placed);
+      answer(() => 'something else');
+      expect(await WidgetService().getPlacement(), WidgetPlacement.placed);
+      answer(() => throw PlatformException(code: 'ERROR'));
+      expect(await WidgetService().getPlacement(), WidgetPlacement.placed);
+      messenger.setMockMethodCallHandler(channel, null);
+      expect(await WidgetService().getPlacement(), WidgetPlacement.placed);
+    });
+  });
+
+  group('WidgetService.requestPin', () {
+    test('passes the widget choice and the native answer through', () async {
+      final asked = <Object?>[];
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        expect(call.method, 'requestPinWidget');
+        final weekly = (call.arguments as Map)['weekly'];
+        asked.add(weekly);
+        return weekly;
+      });
+      expect(await WidgetService().requestPin(weekly: true), isTrue);
+      expect(await WidgetService().requestPin(weekly: false), isFalse);
+      expect(asked, [true, false]);
+    });
+
+    test('is false when the native call fails or is missing', () async {
+      messenger.setMockMethodCallHandler(
+          channel, (_) async => throw PlatformException(code: 'ERROR'));
+      expect(await WidgetService().requestPin(weekly: false), isFalse);
+      messenger.setMockMethodCallHandler(channel, null);
+      expect(await WidgetService().requestPin(weekly: false), isFalse);
+    });
+  });
 }

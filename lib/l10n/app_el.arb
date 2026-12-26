@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Θερμικό",
   "colorSchemeHighContrast": "Υψηλή αντίθεση",
   "deviceLocation": "Τοποθεσία συσκευής",
-  "recentLocations": "Πρόσφατα"
+  "recentLocations": "Πρόσφατα",
+  "addWidgetPrompt": "Προσθέστε την πρόγνωση στην αρχική οθόνη",
+  "addWidgetHourly": "48 ώρες",
+  "addWidgetWeekly": "7 ημέρες",
+  "addWidgetManual": "Πατήστε παρατεταμένα ένα κενό σημείο στην αρχική οθόνη, πατήστε «Γραφικά στοιχεία» και επιλέξτε Meteograph."
 }

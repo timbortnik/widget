@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Thermisch",
   "colorSchemeHighContrast": "Hoog contrast",
   "deviceLocation": "Apparaatlocatie",
-  "recentLocations": "Recent"
+  "recentLocations": "Recent",
+  "addWidgetPrompt": "Zet de weersverwachting op je startscherm",
+  "addWidgetHourly": "48 uur",
+  "addWidgetWeekly": "7 dagen",
+  "addWidgetManual": "Houd een lege plek op je startscherm ingedrukt, tik op Widgets en kies Meteograph."
 }

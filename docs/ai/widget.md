@@ -161,6 +161,8 @@ Dart talks to Kotlin over a single channel. Relevant methods (see
 | `isLocationServiceEnabled` / `checkLocationPermission` / `requestLocationPermission` / `getCurrentPosition` / `getLastKnownPosition` / `openLocationSettings` | Native location surface (`LocationProvider`, used by `LocationBridge`) |
 | `openAppSettings` | Opens this app's system settings page (location permission, battery usage) |
 | `isWidgetBackgroundRestricted` | `WidgetUtils.isWidgetBackgroundRestricted`: battery usage "Restricted" with a widget placed (drives the home-screen notice) |
+| `getWidgetPlacement` | `WidgetUtils.widgetPlacement`: `placed`, `canPin` or `manual` (drives the in-app "add the forecast" card, re-checked on every resume) |
+| `requestPinWidget` | `WidgetUtils.requestPinWidget(weekly)`: opens the launcher's "add widget" dialog; `false` if the launcher doesn't support it |
 
 ### WidgetStore (`lib/services/widget_store.dart`)
 
@@ -234,6 +236,9 @@ notice with a Settings button while it applies
   `isRerenderNeeded`.
 - `isWidgetBackgroundRestricted(context)` — true if battery usage is
   "Restricted" and at least one widget is placed (see above).
+- `isWidgetPlaced(context)` — true if any provider has a widget on a home screen.
+- `widgetPlacement(context)` / `requestPinWidget(context, weekly)` — offer the
+  widget from within the app while none is placed.
 
 ### "Now" indicator updates
 

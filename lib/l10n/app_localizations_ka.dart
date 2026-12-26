@@ -175,4 +175,17 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get recentLocations => 'ბოლოდროინდელი';
+
+  @override
+  String get addWidgetPrompt => 'დაამატეთ პროგნოზი მთავარ ეკრანზე';
+
+  @override
+  String get addWidgetHourly => '48 საათი';
+
+  @override
+  String get addWidgetWeekly => '7 დღე';
+
+  @override
+  String get addWidgetManual =>
+      'ხანგრძლივად შეეხეთ ცარიელ ადგილს მთავარ ეკრანზე, აირჩიეთ „ვიჯეტები“, შემდეგ Meteograph.';
 }

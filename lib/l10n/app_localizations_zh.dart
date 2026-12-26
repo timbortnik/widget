@@ -171,4 +171,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get recentLocations => '最近';
+
+  @override
+  String get addWidgetPrompt => '将天气预报添加到主屏幕';
+
+  @override
+  String get addWidgetHourly => '48 小时';
+
+  @override
+  String get addWidgetWeekly => '7 天';
+
+  @override
+  String get addWidgetManual => '长按主屏幕空白处，点按“小部件”，然后选择 Meteograph。';
 }

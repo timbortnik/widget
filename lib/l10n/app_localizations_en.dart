@@ -175,4 +175,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recentLocations => 'Recent';
+
+  @override
+  String get addWidgetPrompt => 'Add the forecast to your home screen';
+
+  @override
+  String get addWidgetHourly => '48 hours';
+
+  @override
+  String get addWidgetWeekly => '7 days';
+
+  @override
+  String get addWidgetManual =>
+      'Touch and hold an empty spot on your home screen, tap Widgets, then choose Meteograph.';
 }

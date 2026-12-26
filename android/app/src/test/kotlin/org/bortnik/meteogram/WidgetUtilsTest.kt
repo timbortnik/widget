@@ -328,4 +328,36 @@ class WidgetUtilsTest {
 
         assertTrue(WidgetUtils.isWidgetBackgroundRestricted(context))
     }
+
+    private fun setPinSupported(supported: Boolean) {
+        shadowOf(AppWidgetManager.getInstance(context)).setRequestPinAppWidgetSupported(supported)
+    }
+
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.R]) // Pinning is API 26+; the default run is older
+    fun `widgetPlacement offers pinning only when the launcher supports it`() {
+        setPinSupported(true)
+        assertEquals("canPin", WidgetUtils.widgetPlacement(context))
+
+        setPinSupported(false)
+        assertEquals("manual", WidgetUtils.widgetPlacement(context))
+    }
+
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.R]) // Pinning is API 26+; the default run is older
+    fun `widgetPlacement is placed with either widget type`() {
+        setPinSupported(true)
+        placeWidget(1, MeteogramWeeklyWidgetProvider::class.java)
+        assertEquals("placed", WidgetUtils.widgetPlacement(context))
+
+        placeWidget(2, MeteogramWidgetProvider::class.java)
+        assertEquals("placed", WidgetUtils.widgetPlacement(context))
+    }
+
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.R]) // Pinning is API 26+; the default run is older
+    fun `requestPinWidget is false when the launcher does not support it`() {
+        setPinSupported(false)
+        assertFalse(WidgetUtils.requestPinWidget(context, weekly = false))
+    }
 }

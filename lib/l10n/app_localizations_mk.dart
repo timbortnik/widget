@@ -177,4 +177,17 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get recentLocations => 'Неодамнешни';
+
+  @override
+  String get addWidgetPrompt => 'Додајте ја прогнозата на почетниот екран';
+
+  @override
+  String get addWidgetHourly => '48 часа';
+
+  @override
+  String get addWidgetWeekly => '7 дена';
+
+  @override
+  String get addWidgetManual =>
+      'Допрете и задржете празно место на почетниот екран, изберете „Виџети“, а потоа Meteograph.';
 }

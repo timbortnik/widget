@@ -175,4 +175,17 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get recentLocations => 'Последни';
+
+  @override
+  String get addWidgetPrompt => 'Добавете прогнозата на началния екран';
+
+  @override
+  String get addWidgetHourly => '48 часа';
+
+  @override
+  String get addWidgetWeekly => '7 дни';
+
+  @override
+  String get addWidgetManual =>
+      'Докоснете и задръжте празно място на началния екран, изберете „Приспособления“, след това Meteograph.';
 }

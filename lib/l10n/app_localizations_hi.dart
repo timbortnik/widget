@@ -175,4 +175,17 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get recentLocations => 'हाल के';
+
+  @override
+  String get addWidgetPrompt => 'पूर्वानुमान को होम स्क्रीन पर जोड़ें';
+
+  @override
+  String get addWidgetHourly => '48 घंटे';
+
+  @override
+  String get addWidgetWeekly => '7 दिन';
+
+  @override
+  String get addWidgetManual =>
+      'होम स्क्रीन की खाली जगह को दबाकर रखें, विजेट पर टैप करें, फिर Meteograph चुनें।';
 }

@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Termike",
   "colorSchemeHighContrast": "Kontrast i lartë",
   "deviceLocation": "Vendndodhja e pajisjes",
-  "recentLocations": "Të fundit"
+  "recentLocations": "Të fundit",
+  "addWidgetPrompt": "Shtoni parashikimin në ekranin bazë",
+  "addWidgetHourly": "48 orë",
+  "addWidgetWeekly": "7 ditë",
+  "addWidgetManual": "Prekni dhe mbani shtypur një vend bosh në ekranin bazë, trokitni te Miniaplikacionet dhe zgjidhni Meteograph."
 }

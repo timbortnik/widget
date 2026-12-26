@@ -175,4 +175,17 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get recentLocations => 'Paling anyar';
+
+  @override
+  String get addWidgetPrompt => 'Tambahake prakiraan menyang layar ngarep';
+
+  @override
+  String get addWidgetHourly => '48 jam';
+
+  @override
+  String get addWidgetWeekly => '7 dina';
+
+  @override
+  String get addWidgetManual =>
+      'Demek lan tahan papan kosong ing layar ngarep, tutul Widget, banjur pilih Meteograph.';
 }

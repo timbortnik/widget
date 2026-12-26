@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Nhiệt",
   "colorSchemeHighContrast": "Tương phản cao",
   "deviceLocation": "Vị trí thiết bị",
-  "recentLocations": "Gần đây"
+  "recentLocations": "Gần đây",
+  "addWidgetPrompt": "Thêm dự báo vào màn hình chính",
+  "addWidgetHourly": "48 giờ",
+  "addWidgetWeekly": "7 ngày",
+  "addWidgetManual": "Chạm và giữ một chỗ trống trên màn hình chính, nhấn vào Tiện ích, rồi chọn Meteograph."
 }

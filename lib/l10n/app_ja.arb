@@ -53,5 +53,9 @@
   "colorSchemeThermal": "サーマル",
   "colorSchemeHighContrast": "ハイコントラスト",
   "deviceLocation": "デバイスの位置情報",
-  "recentLocations": "最近"
+  "recentLocations": "最近",
+  "addWidgetPrompt": "天気予報をホーム画面に追加",
+  "addWidgetHourly": "48時間",
+  "addWidgetWeekly": "7日間",
+  "addWidgetManual": "ホーム画面の空いている場所を長押しし、「ウィジェット」をタップして Meteograph を選んでください。"
 }
