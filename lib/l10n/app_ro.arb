@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Termic",
   "colorSchemeHighContrast": "Contrast ridicat",
   "deviceLocation": "Locația dispozitivului",
-  "recentLocations": "Recente"
+  "recentLocations": "Recente",
+  "addWidgetPrompt": "Adăugați prognoza pe ecranul de pornire",
+  "addWidgetHourly": "48 de ore",
+  "addWidgetWeekly": "7 zile",
+  "addWidgetManual": "Atingeți lung un spațiu liber de pe ecranul de pornire, atingeți Widgeturi, apoi alegeți Meteograph."
 }

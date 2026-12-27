@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Térmico",
   "colorSchemeHighContrast": "Alto contraste",
   "deviceLocation": "Localização do dispositivo",
-  "recentLocations": "Recentes"
+  "recentLocations": "Recentes",
+  "addWidgetPrompt": "Adicione a previsão à tela inicial",
+  "addWidgetHourly": "48 horas",
+  "addWidgetWeekly": "7 dias",
+  "addWidgetManual": "Toque e mantenha pressionado um espaço vazio da tela inicial, toque em Widgets e escolha Meteograph."
 }

@@ -53,5 +53,9 @@
   "colorSchemeThermal": "თერმული",
   "colorSchemeHighContrast": "მაღალი კონტრასტი",
   "deviceLocation": "მოწყობილობის მდებარეობა",
-  "recentLocations": "ბოლოდროინდელი"
+  "recentLocations": "ბოლოდროინდელი",
+  "addWidgetPrompt": "დაამატეთ პროგნოზი მთავარ ეკრანზე",
+  "addWidgetHourly": "48 საათი",
+  "addWidgetWeekly": "7 დღე",
+  "addWidgetManual": "ხანგრძლივად შეეხეთ ცარიელ ადგილს მთავარ ეკრანზე, აირჩიეთ „ვიჯეტები“, შემდეგ Meteograph."
 }

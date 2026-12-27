@@ -175,4 +175,17 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get recentLocations => 'Nedávné';
+
+  @override
+  String get addWidgetPrompt => 'Přidejte si předpověď na plochu';
+
+  @override
+  String get addWidgetHourly => '48 hodin';
+
+  @override
+  String get addWidgetWeekly => '7 dní';
+
+  @override
+  String get addWidgetManual =>
+      'Podržte prst na prázdném místě plochy, klepněte na Widgety a vyberte Meteograph.';
 }

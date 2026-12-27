@@ -54,8 +54,9 @@ describe('Meteograph — accessibility (black-box)', () => {
     it('controls are labeled', async () => {
       await assertLabeled(ids.homeThemeButton);
       await assertLabeled(ids.homeLocationSelector);
-      await assertLabeled(ids.homeOpenMeteoLink); // inline link: labeled, size-exempt
-      await assertLabeled(ids.homeGithubLink); // inline link: labeled, size-exempt
+      // The add-widget card shows because a fresh install has no widget placed.
+      await assertLabeled(ids.homeAddHourlyWidgetButton);
+      await assertLabeled(ids.homeAddWeeklyWidgetButton);
     });
 
     it('chart images are labeled (native content-desc)', async () => {
@@ -71,6 +72,19 @@ describe('Meteograph — accessibility (black-box)', () => {
     it('control tap targets are >= 48dp', async () => {
       await assertTapTarget(ids.homeThemeButton);
       await assertTapTarget(ids.homeLocationSelector);
+      await assertTapTarget(ids.homeAddHourlyWidgetButton);
+      await assertTapTarget(ids.homeAddWeeklyWidgetButton);
+    });
+
+    // Inline links at the bottom of the page: labeled, size-exempt.
+    it('attribution links are labeled', async () => {
+      // Below the fold on a small screen. Scroll only when needed: on a page that
+      // fits, swiping back up would pull to refresh.
+      const offScreen = (await driver.count({ resourceId: ids.homeGithubLink })) === 0;
+      if (offScreen) await driver.scroll('down');
+      await assertLabeled(ids.homeOpenMeteoLink);
+      await assertLabeled(ids.homeGithubLink);
+      if (offScreen) await driver.scroll('up');
     });
   });
 

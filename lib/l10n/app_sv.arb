@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Termisk",
   "colorSchemeHighContrast": "Hög kontrast",
   "deviceLocation": "Enhetens plats",
-  "recentLocations": "Senaste"
+  "recentLocations": "Senaste",
+  "addWidgetPrompt": "Lägg till prognosen på startskärmen",
+  "addWidgetHourly": "48 timmar",
+  "addWidgetWeekly": "7 dagar",
+  "addWidgetManual": "Tryck länge på en tom yta på startskärmen, tryck på Widgetar och välj Meteograph."
 }

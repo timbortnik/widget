@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Тэрмальная",
   "colorSchemeHighContrast": "Высокая кантраснасць",
   "deviceLocation": "Месцазнаходжанне прылады",
-  "recentLocations": "Нядаўнія"
+  "recentLocations": "Нядаўнія",
+  "addWidgetPrompt": "Дадайце прагноз на галоўны экран",
+  "addWidgetHourly": "48 гадзін",
+  "addWidgetWeekly": "7 дзён",
+  "addWidgetManual": "Націсніце і ўтрымлівайце пустое месца на галоўным экране, выберыце «Віджэты», потым Meteograph."
 }

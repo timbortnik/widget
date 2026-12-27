@@ -176,4 +176,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get recentLocations => 'Son kullanılanlar';
+
+  @override
+  String get addWidgetPrompt => 'Tahmini ana ekranınıza ekleyin';
+
+  @override
+  String get addWidgetHourly => '48 saat';
+
+  @override
+  String get addWidgetWeekly => '7 gün';
+
+  @override
+  String get addWidgetManual =>
+      'Ana ekranda boş bir yere dokunup basılı tutun, Widget\'lar seçeneğine dokunun ve Meteograph\'ı seçin.';
 }

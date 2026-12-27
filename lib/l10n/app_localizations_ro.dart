@@ -176,4 +176,17 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get recentLocations => 'Recente';
+
+  @override
+  String get addWidgetPrompt => 'Adăugați prognoza pe ecranul de pornire';
+
+  @override
+  String get addWidgetHourly => '48 de ore';
+
+  @override
+  String get addWidgetWeekly => '7 zile';
+
+  @override
+  String get addWidgetManual =>
+      'Atingeți lung un spațiu liber de pe ecranul de pornire, atingeți Widgeturi, apoi alegeți Meteograph.';
 }

@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Terminen",
   "colorSchemeHighContrast": "Suuri kontrasti",
   "deviceLocation": "Laitteen sijainti",
-  "recentLocations": "Viimeisimmät"
+  "recentLocations": "Viimeisimmät",
+  "addWidgetPrompt": "Lisää ennuste aloitusnäytölle",
+  "addWidgetHourly": "48 tuntia",
+  "addWidgetWeekly": "7 päivää",
+  "addWidgetManual": "Kosketa pitkään tyhjää kohtaa aloitusnäytöllä, napauta Widgetit ja valitse Meteograph."
 }

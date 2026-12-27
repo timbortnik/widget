@@ -51,6 +51,13 @@ void main() {
   /// Native battery check: battery usage "Restricted" with a widget placed.
   var mockBackgroundRestricted = false;
 
+  /// Native widget placement, whether the launcher takes an "add widget"
+  /// request, and the `weekly` argument of each request made.
+  var mockPlacement = 'placed';
+  var mockPinAccepted = true;
+  final pinRequests = <bool>[];
+  var goHomeCalls = 0;
+
   /// Setup mock method channels before each test
   setUp(() {
     // Use current timestamp to avoid triggering staleness refresh
@@ -59,6 +66,10 @@ void main() {
     mockPermission = 'granted';
     openedSettings.clear();
     mockBackgroundRestricted = false;
+    mockPlacement = 'placed';
+    mockPinAccepted = true;
+    pinRequests.clear();
+    goHomeCalls = 0;
     homeWidgetData = {};
 
     // Mock the native method channel: SVG generation, weather fetch, and the
@@ -113,6 +124,14 @@ void main() {
             return true;
           case 'isWidgetBackgroundRestricted':
             return mockBackgroundRestricted;
+          case 'getWidgetPlacement':
+            return mockPlacement;
+          case 'requestPinWidget':
+            pinRequests.add((methodCall.arguments as Map)['weekly'] as bool);
+            return mockPinAccepted;
+          case 'goHome':
+            goHomeCalls++;
+            return null;
           default:
             return null;
         }
@@ -515,6 +534,147 @@ void main() {
           greaterThanOrEqualTo(statusBar));
       expect(tester.getTopLeft(find.byType(BottomSheet)).dy,
           greaterThanOrEqualTo(statusBar));
+    });
+  });
+
+  group('HomeScreen add-widget card', () {
+    const prompt = 'Add the forecast to your home screen';
+    final manual = find.textContaining('Touch and hold');
+
+    Future<void> pumpHome(WidgetTester tester) async {
+      homeWidgetData['last_weather_update'] = mockTimestamp;
+      homeWidgetData['current_temperature_celsius'] = mockTemperature;
+      homeWidgetData['cached_city_name'] = mockCityName;
+      homeWidgetData['cached_location_source'] = mockLocationSource;
+
+      await tester.pumpWidget(createTestApp());
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+
+    testWidgets('is absent while a widget is placed', (tester) async {
+      await pumpHome(tester);
+      expect(find.text(prompt), findsNothing);
+    });
+
+    testWidgets('each button asks the launcher for its widget', (tester) async {
+      mockPlacement = 'canPin';
+      await pumpHome(tester);
+      expect(find.text(prompt), findsOneWidget);
+      expect(manual, findsNothing);
+
+      await tester.tap(find.text('48 hours'));
+      await tester.tap(find.text('7 days'));
+      await tester.pump();
+      expect(pinRequests, [false, true]);
+      // Requested isn't accepted: the offer stays until a widget is placed.
+      expect(find.text(prompt), findsOneWidget);
+    });
+
+    for (final (name, size, oneRow) in const [
+      ('landscape puts the buttons beside the prompt', Size(1000, 500), true),
+      ('portrait puts the buttons below the prompt', Size(600, 1000), false),
+    ]) {
+      testWidgets(name, (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = size;
+        addTearDown(tester.view.reset);
+        mockPlacement = 'canPin';
+        await pumpHome(tester);
+
+        final promptBox = tester.getRect(find.text(prompt));
+        final buttonBox = tester.getRect(find.widgetWithText(OutlinedButton, '48 hours'));
+        expect(buttonBox.left >= promptBox.right, oneRow);
+        expect(buttonBox.top >= promptBox.bottom, !oneRow);
+      });
+    }
+
+    testWidgets('goes away on return once a widget is placed', (tester) async {
+      mockPlacement = 'canPin';
+      await pumpHome(tester);
+
+      mockPlacement = 'placed';
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text(prompt), findsNothing);
+      await tester.pump(const Duration(seconds: 1));
+      expect(goHomeCalls, 0, reason: 'the widget was not added through the card');
+    });
+
+    /// Taps "48 hours", then passes through [states] as the dialog closes with
+    /// the widget [placed] or not.
+    Future<void> addThroughDialog(
+      WidgetTester tester,
+      List<AppLifecycleState> states, {
+      required bool placed,
+    }) async {
+      mockPlacement = 'canPin';
+      await pumpHome(tester);
+      await tester.tap(find.text('48 hours'));
+      await tester.pump();
+
+      if (placed) mockPlacement = 'placed';
+      states.forEach(tester.binding.handleAppLifecycleStateChanged);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    const dialogClosed = [AppLifecycleState.inactive, AppLifecycleState.resumed];
+
+    testWidgets('accepting the dialog leads to the home screen', (tester) async {
+      await addThroughDialog(tester, dialogClosed, placed: true);
+      expect(find.text(prompt), findsNothing);
+      expect(goHomeCalls, 1);
+    });
+
+    testWidgets('cancelling the dialog stays in the app', (tester) async {
+      await addThroughDialog(tester, dialogClosed, placed: false);
+      expect(find.text(prompt), findsOneWidget);
+      expect(goHomeCalls, 0);
+
+      // A widget added some other way later doesn't count as this dialog's.
+      mockPlacement = 'placed';
+      dialogClosed.forEach(tester.binding.handleAppLifecycleStateChanged);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(goHomeCalls, 0);
+    });
+
+    testWidgets('coming back after placing it by hand stays in the app', (tester) async {
+      await addThroughDialog(
+        tester,
+        const [
+          AppLifecycleState.inactive,
+          AppLifecycleState.hidden,
+          AppLifecycleState.paused,
+          AppLifecycleState.hidden,
+          AppLifecycleState.inactive,
+          AppLifecycleState.resumed,
+        ],
+        placed: true,
+      );
+      expect(find.text(prompt), findsNothing);
+      expect(goHomeCalls, 0);
+    });
+
+    testWidgets('explains the manual way when the launcher cannot add it', (tester) async {
+      mockPlacement = 'manual';
+      await pumpHome(tester);
+      expect(manual, findsOneWidget);
+      expect(find.text('48 hours'), findsNothing);
+    });
+
+    testWidgets('explains the manual way when the request is turned down', (tester) async {
+      mockPlacement = 'canPin';
+      mockPinAccepted = false;
+      await pumpHome(tester);
+
+      await tester.tap(find.text('48 hours'));
+      await tester.pump();
+      await tester.pump();
+      expect(manual, findsOneWidget);
+      expect(find.text('48 hours'), findsNothing);
     });
   });
 

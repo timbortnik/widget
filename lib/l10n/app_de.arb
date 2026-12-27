@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Thermisch",
   "colorSchemeHighContrast": "Hoher Kontrast",
   "deviceLocation": "Gerätestandort",
-  "recentLocations": "Zuletzt verwendet"
+  "recentLocations": "Zuletzt verwendet",
+  "addWidgetPrompt": "Vorhersage zum Startbildschirm hinzufügen",
+  "addWidgetHourly": "48 Stunden",
+  "addWidgetWeekly": "7 Tage",
+  "addWidgetManual": "Eine freie Stelle auf dem Startbildschirm gedrückt halten, auf „Widgets“ tippen und Meteograph auswählen."
 }

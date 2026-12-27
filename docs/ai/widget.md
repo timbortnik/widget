@@ -89,7 +89,8 @@ background refresh (no `home_widget` receivers/services):
 
 `updatePeriodMillis="1800000"` (30 min) is the OEM-resistant system fallback.
 The API-31+ attributes (`targetCellWidth/Height`, `maxResize*`, `previewLayout`)
-are ignored on older devices. The weekly variant uses
+are ignored on older devices, where `minWidth`/`minHeight` set the default size
+instead; both describe 4×2 cells. The weekly variant uses
 `meteogram_widget_weekly_info.xml` with the same shape but its own
 `initialLayout`/`previewLayout`/`description`.
 
@@ -161,6 +162,9 @@ Dart talks to Kotlin over a single channel. Relevant methods (see
 | `isLocationServiceEnabled` / `checkLocationPermission` / `requestLocationPermission` / `getCurrentPosition` / `getLastKnownPosition` / `openLocationSettings` | Native location surface (`LocationProvider`, used by `LocationBridge`) |
 | `openAppSettings` | Opens this app's system settings page (location permission, battery usage) |
 | `isWidgetBackgroundRestricted` | `WidgetUtils.isWidgetBackgroundRestricted`: battery usage "Restricted" with a widget placed (drives the home-screen notice) |
+| `getWidgetPlacement` | `WidgetUtils.widgetPlacement`: `placed`, `canPin` or `manual` (drives the in-app "add the forecast" card, re-checked on every resume) |
+| `requestPinWidget` | `WidgetUtils.requestPinWidget(weekly)`: opens the launcher's "add widget" dialog; `false` if the launcher doesn't support it |
+| `goHome` | Switches to the home screen, right after the user accepts that dialog |
 
 ### WidgetStore (`lib/services/widget_store.dart`)
 
@@ -234,6 +238,9 @@ notice with a Settings button while it applies
   `isRerenderNeeded`.
 - `isWidgetBackgroundRestricted(context)` — true if battery usage is
   "Restricted" and at least one widget is placed (see above).
+- `isWidgetPlaced(context)` — true if any provider has a widget on a home screen.
+- `widgetPlacement(context)` / `requestPinWidget(context, weekly)` — offer the
+  widget from within the app while none is placed.
 
 ### "Now" indicator updates
 

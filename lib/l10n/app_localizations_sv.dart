@@ -175,4 +175,17 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get recentLocations => 'Senaste';
+
+  @override
+  String get addWidgetPrompt => 'Lägg till prognosen på startskärmen';
+
+  @override
+  String get addWidgetHourly => '48 timmar';
+
+  @override
+  String get addWidgetWeekly => '7 dagar';
+
+  @override
+  String get addWidgetManual =>
+      'Tryck länge på en tom yta på startskärmen, tryck på Widgetar och välj Meteograph.';
 }

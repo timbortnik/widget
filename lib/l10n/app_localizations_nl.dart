@@ -176,4 +176,17 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get recentLocations => 'Recent';
+
+  @override
+  String get addWidgetPrompt => 'Zet de weersverwachting op je startscherm';
+
+  @override
+  String get addWidgetHourly => '48 uur';
+
+  @override
+  String get addWidgetWeekly => '7 dagen';
+
+  @override
+  String get addWidgetManual =>
+      'Houd een lege plek op je startscherm ingedrukt, tik op Widgets en kies Meteograph.';
 }

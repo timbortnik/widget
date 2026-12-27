@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Termalna",
   "colorSchemeHighContrast": "Visoki kontrast",
   "deviceLocation": "Lokacija uređaja",
-  "recentLocations": "Nedavno"
+  "recentLocations": "Nedavno",
+  "addWidgetPrompt": "Dodajte prognozu na početni ekran",
+  "addWidgetHourly": "48 sati",
+  "addWidgetWeekly": "7 dana",
+  "addWidgetManual": "Dodirnite i zadržite prazno mjesto na početnom ekranu, odaberite Vidžeti, a zatim Meteograph."
 }

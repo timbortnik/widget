@@ -294,5 +294,25 @@
   "recentLocations": "Recent",
   "@recentLocations": {
     "description": "Header above recently used places in the location picker"
+  },
+
+  "addWidgetPrompt": "Add the forecast to your home screen",
+  "@addWidgetPrompt": {
+    "description": "Heading of the card shown while no widget is on the home screen"
+  },
+
+  "addWidgetHourly": "48 hours",
+  "@addWidgetHourly": {
+    "description": "Button that adds the 48-hour widget; keep it short"
+  },
+
+  "addWidgetWeekly": "7 days",
+  "@addWidgetWeekly": {
+    "description": "Button that adds the 7-day widget; keep it short"
+  },
+
+  "addWidgetManual": "Touch and hold an empty spot on your home screen, tap Widgets, then choose Meteograph.",
+  "@addWidgetManual": {
+    "description": "How to add the widget by hand, for launchers that can't add it from the app. Use Android's own word for Widgets in this language"
   }
 }

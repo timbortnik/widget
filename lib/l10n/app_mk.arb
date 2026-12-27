@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Термална",
   "colorSchemeHighContrast": "Висок контраст",
   "deviceLocation": "Локација на уредот",
-  "recentLocations": "Неодамнешни"
+  "recentLocations": "Неодамнешни",
+  "addWidgetPrompt": "Додајте ја прогнозата на почетниот екран",
+  "addWidgetHourly": "48 часа",
+  "addWidgetWeekly": "7 дена",
+  "addWidgetManual": "Допрете и задржете празно место на почетниот екран, изберете „Виџети“, а потоа Meteograph."
 }

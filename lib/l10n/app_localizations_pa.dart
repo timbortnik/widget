@@ -176,4 +176,17 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get recentLocations => 'ਹਾਲੀਆ';
+
+  @override
+  String get addWidgetPrompt => 'ਪੂਰਵ-ਅਨੁਮਾਨ ਨੂੰ ਹੋਮ ਸਕ੍ਰੀਨ \'ਤੇ ਸ਼ਾਮਲ ਕਰੋ';
+
+  @override
+  String get addWidgetHourly => '48 ਘੰਟੇ';
+
+  @override
+  String get addWidgetWeekly => '7 ਦਿਨ';
+
+  @override
+  String get addWidgetManual =>
+      'ਹੋਮ ਸਕ੍ਰੀਨ \'ਤੇ ਖਾਲੀ ਥਾਂ ਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ, ਵਿਜੇਟ \'ਤੇ ਟੈਪ ਕਰੋ, ਫਿਰ Meteograph ਚੁਣੋ।';
 }

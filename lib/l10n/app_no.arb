@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Termisk",
   "colorSchemeHighContrast": "Høy kontrast",
   "deviceLocation": "Enhetens posisjon",
-  "recentLocations": "Nylige"
+  "recentLocations": "Nylige",
+  "addWidgetPrompt": "Legg til værvarselet på startskjermen",
+  "addWidgetHourly": "48 timer",
+  "addWidgetWeekly": "7 dager",
+  "addWidgetManual": "Trykk og hold på et tomt område på startskjermen, trykk på Moduler, og velg Meteograph."
 }

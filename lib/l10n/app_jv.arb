@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Termal",
   "colorSchemeHighContrast": "Kontras dhuwur",
   "deviceLocation": "Lokasi piranti",
-  "recentLocations": "Paling anyar"
+  "recentLocations": "Paling anyar",
+  "addWidgetPrompt": "Tambahake prakiraan menyang layar ngarep",
+  "addWidgetHourly": "48 jam",
+  "addWidgetWeekly": "7 dina",
+  "addWidgetManual": "Demek lan tahan papan kosong ing layar ngarep, tutul Widget, banjur pilih Meteograph."
 }

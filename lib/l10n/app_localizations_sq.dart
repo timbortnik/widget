@@ -176,4 +176,17 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get recentLocations => 'Të fundit';
+
+  @override
+  String get addWidgetPrompt => 'Shtoni parashikimin në ekranin bazë';
+
+  @override
+  String get addWidgetHourly => '48 orë';
+
+  @override
+  String get addWidgetWeekly => '7 ditë';
+
+  @override
+  String get addWidgetManual =>
+      'Prekni dhe mbani shtypur një vend bosh në ekranin bazë, trokitni te Miniaplikacionet dhe zgjidhni Meteograph.';
 }

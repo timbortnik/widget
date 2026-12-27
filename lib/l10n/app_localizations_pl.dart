@@ -175,4 +175,17 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get recentLocations => 'Ostatnie';
+
+  @override
+  String get addWidgetPrompt => 'Dodaj prognozę do ekranu głównego';
+
+  @override
+  String get addWidgetHourly => '48 godzin';
+
+  @override
+  String get addWidgetWeekly => '7 dni';
+
+  @override
+  String get addWidgetManual =>
+      'Naciśnij i przytrzymaj puste miejsce na ekranie głównym, kliknij Widżety i wybierz Meteograph.';
 }

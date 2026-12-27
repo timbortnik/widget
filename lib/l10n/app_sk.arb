@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Termálne",
   "colorSchemeHighContrast": "Vysoký kontrast",
   "deviceLocation": "Poloha zariadenia",
-  "recentLocations": "Nedávne"
+  "recentLocations": "Nedávne",
+  "addWidgetPrompt": "Pridajte si predpoveď na plochu",
+  "addWidgetHourly": "48 hodín",
+  "addWidgetWeekly": "7 dní",
+  "addWidgetManual": "Pridržte prst na prázdnom mieste plochy, klepnite na Miniaplikácie a vyberte Meteograph."
 }

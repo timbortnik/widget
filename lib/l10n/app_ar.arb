@@ -53,5 +53,9 @@
   "colorSchemeThermal": "حراري",
   "colorSchemeHighContrast": "تباين عالٍ",
   "deviceLocation": "موقع الجهاز",
-  "recentLocations": "الأخيرة"
+  "recentLocations": "الأخيرة",
+  "addWidgetPrompt": "أضف التوقعات إلى شاشتك الرئيسية",
+  "addWidgetHourly": "48 ساعة",
+  "addWidgetWeekly": "7 أيام",
+  "addWidgetManual": "المس مع الاستمرار مساحة فارغة على الشاشة الرئيسية، ثم انقر على التطبيقات المصغّرة واختر Meteograph."
 }

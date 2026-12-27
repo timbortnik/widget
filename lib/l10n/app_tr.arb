@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Termal",
   "colorSchemeHighContrast": "Yüksek kontrast",
   "deviceLocation": "Cihaz konumu",
-  "recentLocations": "Son kullanılanlar"
+  "recentLocations": "Son kullanılanlar",
+  "addWidgetPrompt": "Tahmini ana ekranınıza ekleyin",
+  "addWidgetHourly": "48 saat",
+  "addWidgetWeekly": "7 gün",
+  "addWidgetManual": "Ana ekranda boş bir yere dokunup basılı tutun, Widget'lar seçeneğine dokunun ve Meteograph'ı seçin."
 }

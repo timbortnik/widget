@@ -172,4 +172,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get recentLocations => '최근';
+
+  @override
+  String get addWidgetPrompt => '홈 화면에 일기예보 추가';
+
+  @override
+  String get addWidgetHourly => '48시간';
+
+  @override
+  String get addWidgetWeekly => '7일';
+
+  @override
+  String get addWidgetManual =>
+      '홈 화면의 빈 곳을 길게 누르고 위젯을 탭한 다음 Meteograph를 선택하세요.';
 }

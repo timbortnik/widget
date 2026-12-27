@@ -272,6 +272,21 @@ class MainActivity : FlutterActivity() {
                 "isWidgetBackgroundRestricted" -> {
                     result.success(WidgetUtils.isWidgetBackgroundRestricted(this))
                 }
+                "getWidgetPlacement" -> {
+                    result.success(WidgetUtils.widgetPlacement(this))
+                }
+                "requestPinWidget" -> {
+                    val weekly = call.argument<Boolean>("weekly") ?: false
+                    result.success(WidgetUtils.requestPinWidget(this, weekly))
+                }
+                "goHome" -> {
+                    startActivity(
+                        Intent(Intent.ACTION_MAIN)
+                            .addCategory(Intent.CATEGORY_HOME)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    )
+                    result.success(null)
+                }
                 else -> result.notImplemented()
             }
         }

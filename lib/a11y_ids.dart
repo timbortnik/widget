@@ -21,6 +21,9 @@ class A11yIds {
   static const String homeGithubLink = 'home_github_link';
   // Settings button of the notice shown while battery usage is "Restricted".
   static const String homeBackgroundSettingsButton = 'home_background_settings_button';
+  // Buttons of the card shown while no widget is on the home screen.
+  static const String homeAddHourlyWidgetButton = 'home_add_hourly_widget_button';
+  static const String homeAddWeeklyWidgetButton = 'home_add_weekly_widget_button';
   // The hourly/weekly charts are plain Flutter `Image` widgets (PNG rasterized
   // natively), so a normal `Semantics` reaches them: they carry both a
   // resource-id (below) and a localized content-desc label. Tests can locate

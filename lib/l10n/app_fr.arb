@@ -53,5 +53,9 @@
   "colorSchemeThermal": "Thermique",
   "colorSchemeHighContrast": "Contraste élevé",
   "deviceLocation": "Position de l'appareil",
-  "recentLocations": "Récents"
+  "recentLocations": "Récents",
+  "addWidgetPrompt": "Ajoutez les prévisions à votre écran d'accueil",
+  "addWidgetHourly": "48 heures",
+  "addWidgetWeekly": "7 jours",
+  "addWidgetManual": "Appuyez de manière prolongée sur un espace vide de l'écran d'accueil, touchez Widgets, puis choisissez Meteograph."
 }

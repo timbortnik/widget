@@ -174,4 +174,17 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get recentLocations => 'Nylige';
+
+  @override
+  String get addWidgetPrompt => 'Legg til værvarselet på startskjermen';
+
+  @override
+  String get addWidgetHourly => '48 timer';
+
+  @override
+  String get addWidgetWeekly => '7 dager';
+
+  @override
+  String get addWidgetManual =>
+      'Trykk og hold på et tomt område på startskjermen, trykk på Moduler, og velg Meteograph.';
 }

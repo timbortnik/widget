@@ -176,4 +176,17 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get recentLocations => 'Nedavno';
+
+  @override
+  String get addWidgetPrompt => 'Dodajte prognozu na početni ekran';
+
+  @override
+  String get addWidgetHourly => '48 sati';
+
+  @override
+  String get addWidgetWeekly => '7 dana';
+
+  @override
+  String get addWidgetManual =>
+      'Dodirnite i zadržite prazno mjesto na početnom ekranu, odaberite Vidžeti, a zatim Meteograph.';
 }

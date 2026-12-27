@@ -175,4 +175,17 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get recentLocations => 'Viimeisimmät';
+
+  @override
+  String get addWidgetPrompt => 'Lisää ennuste aloitusnäytölle';
+
+  @override
+  String get addWidgetHourly => '48 tuntia';
+
+  @override
+  String get addWidgetWeekly => '7 päivää';
+
+  @override
+  String get addWidgetManual =>
+      'Kosketa pitkään tyhjää kohtaa aloitusnäytöllä, napauta Widgetit ja valitse Meteograph.';
 }

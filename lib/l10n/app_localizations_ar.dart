@@ -175,4 +175,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recentLocations => 'الأخيرة';
+
+  @override
+  String get addWidgetPrompt => 'أضف التوقعات إلى شاشتك الرئيسية';
+
+  @override
+  String get addWidgetHourly => '48 ساعة';
+
+  @override
+  String get addWidgetWeekly => '7 أيام';
+
+  @override
+  String get addWidgetManual =>
+      'المس مع الاستمرار مساحة فارغة على الشاشة الرئيسية، ثم انقر على التطبيقات المصغّرة واختر Meteograph.';
 }

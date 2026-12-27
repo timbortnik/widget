@@ -176,4 +176,17 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get recentLocations => 'Nedávne';
+
+  @override
+  String get addWidgetPrompt => 'Pridajte si predpoveď na plochu';
+
+  @override
+  String get addWidgetHourly => '48 hodín';
+
+  @override
+  String get addWidgetWeekly => '7 dní';
+
+  @override
+  String get addWidgetManual =>
+      'Pridržte prst na prázdnom mieste plochy, klepnite na Miniaplikácie a vyberte Meteograph.';
 }

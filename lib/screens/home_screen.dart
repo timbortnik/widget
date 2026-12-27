@@ -90,6 +90,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   // Battery usage "Restricted" with a widget placed: the widget can't refresh
   // in the background, so the home screen says so.
   bool _backgroundRestricted = false;
+  // Assumed placed until the native side says otherwise, so the offer to add
+  // a widget never flashes up for someone who has one.
+  WidgetPlacement _widgetPlacement = WidgetPlacement.placed;
+  // The launcher's "add widget" dialog is open over the app.
+  bool _addingWidget = false;
 
   // Cached SVG strings for in-app chart display, keyed by chart mode.
   final Map<String, _ChartCacheEntry> _chartCache = {
@@ -117,6 +122,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     _initialize();
     _checkBackgroundRestriction();
+    _checkWidgetPlacement();
     // Start periodic refresh timer (checks staleness and hour boundaries)
     _refreshTimer = Timer.periodic(kForegroundRefreshInterval, (_) {
       _refreshIfStale();
@@ -238,7 +244,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       _checkAndSyncWidget();
       // The user may be back from system settings with the restriction lifted
       _checkBackgroundRestriction();
+      // ...or from adding or removing a widget
+      _checkWidgetPlacement();
     } else if (state == AppLifecycleState.paused) {
+      // The dialog leaves the app visible, so the user has gone elsewhere, e.g.
+      // to the home screen to place the widget by hand. Don't send them there
+      // again when they come back.
+      _addingWidget = false;
       // App going to background - update widget with fresh chart
       _updateWidgetOnBackground();
     }
@@ -249,6 +261,35 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final restricted = await _widgetService.isBackgroundRestricted();
     if (mounted && restricted != _backgroundRestricted) {
       setState(() => _backgroundRestricted = restricted);
+    }
+  }
+
+  /// Re-read whether a widget is on the home screen. If the user has just added
+  /// one through the dialog, take them there to see it.
+  Future<void> _checkWidgetPlacement() async {
+    final adding = _addingWidget;
+    _addingWidget = false;
+    final placement = await _widgetService.getPlacement();
+    if (!mounted || placement == _widgetPlacement) return;
+    setState(() => _widgetPlacement = placement);
+
+    if (adding && placement == WidgetPlacement.placed) {
+      // Let the card be seen to go first, so the switch doesn't look like a crash.
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+        await _widgetService.goHome();
+      }
+    }
+  }
+
+  /// Open the launcher's "add widget" dialog, or fall back to telling the user
+  /// how to add the widget when the launcher turns the request down.
+  Future<void> _addWidget({required bool weekly}) async {
+    _addingWidget = true;
+    final requested = await _widgetService.requestPin(weekly: weekly);
+    if (mounted && !requested) {
+      _addingWidget = false;
+      setState(() => _widgetPlacement = WidgetPlacement.manual);
     }
   }
 
@@ -629,6 +670,23 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
 
     final currentTemp = _currentTemperatureCelsius!;
+    final cardDecoration = BoxDecoration(
+      // Matches the chart's painted ground, which shifts with the current
+      // temperature in some schemes.
+      color: widget.colorScheme.groundColor(
+            currentTemp,
+            isDark: Theme.of(context).brightness == Brightness.dark,
+          ) ??
+          cardColors.cardBackground,
+      borderRadius: BorderRadius.circular(20),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withAlpha(15),
+          blurRadius: 20,
+          offset: const Offset(0, 4),
+        ),
+      ],
+    );
 
     return RefreshIndicator(
       onRefresh: () => _loadWeather(userTriggered: true),
@@ -720,6 +778,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 const SizedBox(height: 16),
               ],
 
+              if (_widgetPlacement != WidgetPlacement.placed) ...[
+                _buildAddWidgetCard(l10n, cardColors, cardDecoration),
+                const SizedBox(height: 16),
+              ],
+
               // Unified weather card: temperature + legend + chart
               Center(
               child: Container(
@@ -729,23 +792,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     ? BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.95)
                     : null,
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    // Matches the chart's painted ground, which shifts
-                    // with the current temperature in some schemes.
-                    color: widget.colorScheme.groundColor(
-                          currentTemp,
-                          isDark: Theme.of(context).brightness == Brightness.dark,
-                        ) ??
-                        cardColors.cardBackground,
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withAlpha(15),
-                        blurRadius: 20,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
+                  decoration: cardDecoration,
                   child: Column(
                     children: [
                       // Temperature row with legend
@@ -926,6 +973,93 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           button: true,
         ),
       ],
+    );
+  }
+
+  /// Shown while no widget is on the home screen: the widget is what the app
+  /// is for, and nothing else here says that it exists.
+  Widget _buildAddWidgetCard(
+    AppLocalizations l10n,
+    MeteogramColors colors,
+    BoxDecoration decoration,
+  ) {
+    final prompt = Text(
+      l10n.addWidgetPrompt,
+      style: TextStyle(
+        color: colors.primaryText,
+        fontSize: 15,
+        fontWeight: FontWeight.w500,
+      ),
+    );
+
+    if (_widgetPlacement != WidgetPlacement.canPin) {
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: decoration,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            prompt,
+            const SizedBox(height: 8),
+            Text(
+              l10n.addWidgetManual,
+              style: TextStyle(color: colors.secondaryText, fontSize: 13),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final buttonStyle = OutlinedButton.styleFrom(
+      foregroundColor: colors.primaryText,
+      side: BorderSide(color: colors.secondaryText),
+    );
+    final buttons = Wrap(
+      spacing: 8,
+      children: [
+        _identified(
+          A11yIds.homeAddHourlyWidgetButton,
+          OutlinedButton(
+            style: buttonStyle,
+            onPressed: () => _addWidget(weekly: false),
+            child: Text(l10n.addWidgetHourly),
+          ),
+          button: true,
+        ),
+        _identified(
+          A11yIds.homeAddWeeklyWidgetButton,
+          OutlinedButton(
+            style: buttonStyle,
+            onPressed: () => _addWidget(weekly: true),
+            child: Text(l10n.addWidgetWeekly),
+          ),
+          button: true,
+        ),
+      ],
+    );
+
+    // The buttons' 48dp tap targets add 4dp above and below what is drawn.
+    // One row in landscape, where height is short and the charts need it.
+    final landscape = MediaQuery.orientationOf(context) == Orientation.landscape;
+    return Container(
+      width: double.infinity,
+      padding: landscape
+          ? const EdgeInsets.symmetric(horizontal: 16, vertical: 8)
+          : const EdgeInsets.fromLTRB(16, 16, 16, 12),
+      decoration: decoration,
+      child: landscape
+          ? Row(
+              children: [
+                Expanded(child: prompt),
+                const SizedBox(width: 16),
+                buttons,
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [prompt, const SizedBox(height: 8), buttons],
+            ),
     );
   }
 

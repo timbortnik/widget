@@ -176,4 +176,17 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get recentLocations => 'Recenti';
+
+  @override
+  String get addWidgetPrompt => 'Aggiungi le previsioni alla schermata Home';
+
+  @override
+  String get addWidgetHourly => '48 ore';
+
+  @override
+  String get addWidgetWeekly => '7 giorni';
+
+  @override
+  String get addWidgetManual =>
+      'Tocca e tieni premuto uno spazio vuoto nella schermata Home, tocca Widget e scegli Meteograph.';
 }

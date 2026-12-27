@@ -174,4 +174,17 @@ class AppLocalizationsIs extends AppLocalizations {
 
   @override
   String get recentLocations => 'Nýlegt';
+
+  @override
+  String get addWidgetPrompt => 'Bættu spánni við heimaskjáinn';
+
+  @override
+  String get addWidgetHourly => '48 klst.';
+
+  @override
+  String get addWidgetWeekly => '7 dagar';
+
+  @override
+  String get addWidgetManual =>
+      'Haltu fingri á auðu svæði á heimaskjánum, ýttu á Græjur og veldu Meteograph.';
 }

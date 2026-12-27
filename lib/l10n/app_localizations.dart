@@ -465,6 +465,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent'**
   String get recentLocations;
+
+  /// Heading of the card shown while no widget is on the home screen
+  ///
+  /// In en, this message translates to:
+  /// **'Add the forecast to your home screen'**
+  String get addWidgetPrompt;
+
+  /// Button that adds the 48-hour widget; keep it short
+  ///
+  /// In en, this message translates to:
+  /// **'48 hours'**
+  String get addWidgetHourly;
+
+  /// Button that adds the 7-day widget; keep it short
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get addWidgetWeekly;
+
+  /// How to add the widget by hand, for launchers that can't add it from the app. Use Android's own word for Widgets in this language
+  ///
+  /// In en, this message translates to:
+  /// **'Touch and hold an empty spot on your home screen, tap Widgets, then choose Meteograph.'**
+  String get addWidgetManual;
 }
 
 class _AppLocalizationsDelegate

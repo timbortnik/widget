@@ -53,5 +53,9 @@
   "colorSchemeThermal": "வெப்ப",
   "colorSchemeHighContrast": "அதிக மாறுபாடு",
   "deviceLocation": "சாதன இருப்பிடம்",
-  "recentLocations": "சமீபத்தியவை"
+  "recentLocations": "சமீபத்தியவை",
+  "addWidgetPrompt": "முன்னறிவிப்பை முகப்புத் திரையில் சேர்க்கவும்",
+  "addWidgetHourly": "48 மணிநேரம்",
+  "addWidgetWeekly": "7 நாட்கள்",
+  "addWidgetManual": "முகப்புத் திரையில் காலியான இடத்தைத் தொட்டுப் பிடித்து, விட்ஜெட்கள் என்பதைத் தட்டி, Meteograph ஐத் தேர்ந்தெடுக்கவும்."
 }
