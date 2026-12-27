@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
+import android.os.Bundle
 import android.util.Log
 import android.view.View
 import java.util.concurrent.Executors
@@ -259,14 +260,17 @@ object WidgetUtils {
 
     /**
      * Ask the launcher to show its "add widget" dialog for the weekly or the 48-hour
-     * widget. False when the launcher doesn't support it; true says only that the
-     * dialog was requested, not that the user accepted.
+     * widget, with the user's own forecast as the preview. False when the launcher
+     * doesn't support it; true says only that the dialog was requested, not that the
+     * user accepted. Draws charts, so call it off the main thread.
      */
     fun requestPinWidget(context: Context, weekly: Boolean): Boolean {
-        val providerClass =
-            if (weekly) MeteogramWeeklyWidgetProvider::class.java else MeteogramWidgetProvider::class.java
+        val provider = if (weekly) MeteogramWeeklyWidgetProvider() else MeteogramWidgetProvider()
+        val extras = Bundle().apply {
+            putParcelable(AppWidgetManager.EXTRA_APPWIDGET_PREVIEW, provider.buildPreview(context))
+        }
         return AppWidgetManager.getInstance(context)
-            .requestPinAppWidget(ComponentName(context, providerClass), null, null)
+            .requestPinAppWidget(ComponentName(context, provider.javaClass), extras, null)
     }
 
     /**

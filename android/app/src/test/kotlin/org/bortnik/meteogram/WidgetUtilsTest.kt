@@ -7,6 +7,12 @@ import android.content.Context
 import android.os.Build
 import android.view.View
 import androidx.test.core.app.ApplicationProvider
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+import org.json.JSONArray
+import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
@@ -359,5 +365,40 @@ class WidgetUtilsTest {
     fun `requestPinWidget is false when the launcher does not support it`() {
         setPinSupported(false)
         assertFalse(WidgetUtils.requestPinWidget(context, weekly = false))
+    }
+
+    /** Cache 72 hours of weather around now, as the fetcher would. */
+    private fun cacheForecast() {
+        val hour = 60 * 60 * 1000L
+        val start = System.currentTimeMillis() / hour * hour - 12 * hour
+        val iso = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
+            .apply { timeZone = TimeZone.getTimeZone("UTC") }
+        val hours = 0 until 72
+        val json = JSONObject()
+            .put("timezone", "UTC").put("latitude", 50.0).put("longitude", 30.0)
+            .put("fetchedAt", iso.format(Date()))
+            .put("hourly", JSONObject()
+                .put("time", JSONArray(hours.map { iso.format(Date(start + it * hour)) }))
+                .put("temperature_2m", JSONArray(hours.map { 10.0 + it % 24 / 2.0 }))
+                .put("precipitation", JSONArray(hours.map { 0.0 }))
+                .put("cloud_cover", JSONArray(hours.map { 50 })))
+        context.getSharedPreferences(WidgetUtils.PREFS_NAME, Context.MODE_PRIVATE)
+            .edit().putString("cached_weather", json.toString()).commit()
+    }
+
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.R]) // Pinning is API 26+; the default run is older
+    fun `buildPreview draws the cached forecast and is null without one`() {
+        assertNull(MeteogramWidgetProvider().buildPreview(context))
+
+        cacheForecast()
+        assertNotNull(MeteogramWidgetProvider().buildPreview(context))
+    }
+
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.R]) // Pinning is API 26+; the default run is older
+    fun `requestPinWidget still asks the launcher without a forecast to preview`() {
+        setPinSupported(true)
+        assertTrue(WidgetUtils.requestPinWidget(context, weekly = false))
     }
 }

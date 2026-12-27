@@ -277,7 +277,16 @@ class MainActivity : FlutterActivity() {
                 }
                 "requestPinWidget" -> {
                     val weekly = call.argument<Boolean>("weekly") ?: false
-                    result.success(WidgetUtils.requestPinWidget(this, weekly))
+                    // Off the platform thread: this draws the preview's charts.
+                    Thread {
+                        try {
+                            val requested = WidgetUtils.requestPinWidget(this, weekly)
+                            runOnUiThread { result.success(requested) }
+                        } catch (e: Exception) {
+                            Log.e(TAG, "Error requesting widget pin", e)
+                            runOnUiThread { result.error("PIN_ERROR", e.message, null) }
+                        }
+                    }.start()
                 }
                 "goHome" -> {
                     startActivity(

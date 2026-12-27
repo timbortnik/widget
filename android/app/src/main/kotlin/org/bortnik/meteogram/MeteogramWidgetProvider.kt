@@ -54,6 +54,30 @@ open class MeteogramWidgetProvider : AppWidgetProvider() {
         // pixel floor below which retrying is pointless.
         private const val MAX_UPDATE_ATTEMPTS = 4
         private const val MIN_CHART_DIMENSION_PX = 64
+
+        // Size of the preview in the launcher's "add widget" dialog: about what
+        // the default 4x2 cells measure on a phone.
+        private const val PREVIEW_WIDTH_DP = 350
+        private const val PREVIEW_HEIGHT_DP = 218
+    }
+
+    /**
+     * This widget as it would look once placed, drawn from the cached forecast, for
+     * the launcher's "add widget" dialog. Null when there is no forecast to draw.
+     */
+    fun buildPreview(context: Context): RemoteViews? {
+        val weatherData = WeatherDataParser.parseFromPrefs(context) ?: return null
+        val density = context.resources.displayMetrics.density
+        val (widthPx, heightPx) = WidgetUtils.clampChartDimensions(
+            context,
+            (PREVIEW_WIDTH_DP * density).toInt(),
+            (PREVIEW_HEIGHT_DP * density).toInt()
+        )
+        val prefs = context.getSharedPreferences(WidgetUtils.PREFS_NAME, Context.MODE_PRIVATE)
+        return buildWidgetViews(
+            context, AppWidgetManager.INVALID_APPWIDGET_ID, prefs, weatherData, widthPx, heightPx,
+            nativeOnly = true
+        )
     }
 
     private fun saveWidgetDimensions(prefs: SharedPreferences, widgetId: Int, widthPx: Int, heightPx: Int, density: Float) {
