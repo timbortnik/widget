@@ -142,6 +142,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get locationUnavailable => 'Tu ubicación no está disponible';
 
   @override
+  String get useMyLocation => 'Usar mi ubicación';
+
+  @override
   String get searchCityHint => 'Buscar ciudad...';
 
   @override

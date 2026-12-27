@@ -142,6 +142,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get locationUnavailable => 'Locația dvs. nu este disponibilă';
 
   @override
+  String get useMyLocation => 'Folosește locația mea';
+
+  @override
   String get searchCityHint => 'Căutați oraș...';
 
   @override

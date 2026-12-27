@@ -132,8 +132,8 @@ Device location handling with fallback. Responsibilities:
 1. GPS position → reverse geocode for localized city name
 2. Last known GPS position → reverse geocode
 3. Last location resolved from GPS earlier (`last_gps_*`)
-4. None (`null`): the home screen opens the location picker once, then shows "Choose your city"
-   until a city is picked or location is allowed
+4. None (`null`): the home screen itself becomes the location picker ("Choose your city") until a
+   city is picked or location is allowed
 
 All city names are localized via reverse geocoding based on device locale.
 

@@ -141,6 +141,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get locationUnavailable => 'Din placering er ikke tilgængelig';
 
   @override
+  String get useMyLocation => 'Brug min placering';
+
+  @override
   String get searchCityHint => 'Søg by...';
 
   @override

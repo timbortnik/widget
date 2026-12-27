@@ -141,6 +141,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get locationUnavailable => 'Din plats är inte tillgänglig';
 
   @override
+  String get useMyLocation => 'Använd min plats';
+
+  @override
   String get searchCityHint => 'Sök stad...';
 
   @override

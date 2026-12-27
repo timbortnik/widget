@@ -11,21 +11,15 @@ const byId = (id) => driver.$({ resourceId: id });
 const READY = 60000;
 // City search and the weather fetch need the network.
 const NETWORK = 30000;
-const CHECK = 15000;
 
 describe('Meteograph — first start without location', () => {
-  it('opens the city search by itself', async () => {
+  it('asks for a city', async () => {
     await byId(ids.locationSearchField).waitForDisplayed({ timeout: READY });
-  });
-
-  it('asks for a city when the search is closed', async () => {
-    await driver.back();
-    const button = byId(ids.homeChooseCityButton);
-    await button.waitForDisplayed({ timeout: CHECK });
-    assert.ok(await button.getAttribute('content-desc'), 'button has no content-desc');
+    const useLocation = byId(ids.locationGpsTile);
+    assert.ok(await useLocation.getAttribute('content-desc'), 'location option has no content-desc');
+    const { height } = await useLocation.getSize();
+    assert.ok(height >= 48 * (driver.density / 160), `location option is only ${height}px high`);
     assert.equal(await driver.count({ resourceId: ids.homeAddHourlyWidgetButton }), 0);
-    await button.click();
-    await byId(ids.locationSearchField).waitForDisplayed({ timeout: CHECK });
   });
 
   it('shows the forecast of the chosen city', async () => {

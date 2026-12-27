@@ -42,6 +42,7 @@
   "selectLocation": "اختر الموقع",
   "chooseCity": "اختر مدينتك",
   "locationUnavailable": "موقعك غير متاح",
+  "useMyLocation": "استخدام موقعي",
   "searchCityHint": "ابحث عن مدينة...",
   "clearSearch": "مسح البحث",
   "hourlyChartLabel": "مخطط توقعات الطقس لمدة 48 ساعة",

@@ -142,6 +142,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get locationUnavailable => 'Konumunuz kullanılamıyor';
 
   @override
+  String get useMyLocation => 'Konumumu kullan';
+
+  @override
   String get searchCityHint => 'Şehir ara...';
 
   @override

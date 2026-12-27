@@ -142,6 +142,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get locationUnavailable => 'Η τοποθεσία σας δεν είναι διαθέσιμη';
 
   @override
+  String get useMyLocation => 'Χρήση της τοποθεσίας μου';
+
+  @override
   String get searchCityHint => 'Αναζήτηση πόλης...';
 
   @override

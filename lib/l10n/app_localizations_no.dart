@@ -140,6 +140,9 @@ class AppLocalizationsNo extends AppLocalizations {
   String get locationUnavailable => 'Posisjonen din er ikke tilgjengelig';
 
   @override
+  String get useMyLocation => 'Bruk min posisjon';
+
+  @override
   String get searchCityHint => 'Søk by...';
 
   @override

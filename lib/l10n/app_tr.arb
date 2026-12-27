@@ -42,6 +42,7 @@
   "selectLocation": "Konum seçin",
   "chooseCity": "Şehrinizi seçin",
   "locationUnavailable": "Konumunuz kullanılamıyor",
+  "useMyLocation": "Konumumu kullan",
   "searchCityHint": "Şehir ara...",
   "clearSearch": "Aramayı temizle",
   "hourlyChartLabel": "48 saatlik hava durumu tahmin grafiği",

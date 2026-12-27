@@ -42,6 +42,7 @@
   "selectLocation": "Odaberite lokaciju",
   "chooseCity": "Odaberite svoj grad",
   "locationUnavailable": "Vaša lokacija nije dostupna",
+  "useMyLocation": "Koristi moju lokaciju",
   "searchCityHint": "Pretraži grad...",
   "clearSearch": "Obriši pretragu",
   "hourlyChartLabel": "Grafikon vremenske prognoze za 48 sati",

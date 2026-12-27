@@ -42,6 +42,7 @@
   "selectLocation": "Zgjidhni vendndodhjen",
   "chooseCity": "Zgjidhni qytetin tuaj",
   "locationUnavailable": "Vendndodhja juaj nuk është e disponueshme",
+  "useMyLocation": "Përdor vendndodhjen time",
   "searchCityHint": "Kërko qytet...",
   "clearSearch": "Pastro kërkimin",
   "hourlyChartLabel": "Grafiku i parashikimit të motit për 48 orë",

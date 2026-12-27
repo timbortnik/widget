@@ -142,6 +142,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get locationUnavailable => 'உங்கள் இருப்பிடம் கிடைக்கவில்லை';
 
   @override
+  String get useMyLocation => 'எனது இருப்பிடத்தைப் பயன்படுத்து';
+
+  @override
   String get searchCityHint => 'நகரத்தைத் தேடு...';
 
   @override

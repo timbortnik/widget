@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,6 +22,16 @@ final kTransparentPixelPng = Uint8List.fromList(<int>[
   0x05, 0x00, 0x01, 0x0D, 0x0A, 0x2D, 0xB4, 0x00, 0x00, 0x00, 0x00, 0x49,
   0x45, 0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
 ]);
+
+/// An [HttpClient] without a network: every request fails.
+class _OfflineHttpClient extends Fake implements HttpClient {
+  @override
+  Future<HttpClientRequest> openUrl(String method, Uri url) async =>
+      throw const SocketException('offline');
+
+  @override
+  void close({bool force = false}) {}
+}
 
 /// Widget tests for HomeScreen.
 ///
@@ -730,9 +741,7 @@ void main() {
 
   group('HomeScreen without a location', () {
     const title = 'Choose your city';
-    const reason = "Your location isn't available";
-    const picker = 'Select Location';
-    final pickerSheet = find.byType(BottomSheet);
+    const addWidget = 'Add the forecast to your home screen';
 
     Future<void> settle(WidgetTester tester) async {
       for (var i = 0; i < 4; i++) {
@@ -747,32 +756,19 @@ void main() {
       await settle(tester);
     }
 
-    Future<void> dismissPicker(WidgetTester tester) async {
-      await tester.tapAt(const Offset(5, 5));
-      await settle(tester);
-      expect(pickerSheet, findsNothing);
-    }
-
-    testWidgets('opens the picker by itself, saying why, with nothing marked as current', (tester) async {
+    testWidgets('asks for a city, saying why, without weather or widget offer', (tester) async {
       await firstStart(tester);
-      expect(pickerSheet, findsOneWidget);
-      expect(find.descendant(of: pickerSheet, matching: find.byIcon(Icons.check)), findsNothing);
-      expect(find.descendant(of: pickerSheet, matching: find.text(reason)), findsOneWidget);
-    });
-
-    testWidgets('closing the picker asks for a city, without weather or widget offer',
-        (tester) async {
-      await firstStart(tester);
-      await dismissPicker(tester);
 
       expect(find.text(title), findsOneWidget);
-      expect(find.text(reason), findsOneWidget);
-      expect(find.text('Add the forecast to your home screen'), findsNothing);
+      expect(find.text("Your location isn't available"), findsOneWidget);
+      expect(find.byType(TextField), findsOneWidget);
+      expect(find.text('Use my location'), findsOneWidget);
+      // Neither offered nor marked as the current choice.
+      expect(find.text('Current location'), findsNothing);
+      expect(find.byIcon(Icons.check), findsNothing);
+      expect(find.byType(BottomSheet), findsNothing);
+      expect(find.text(addWidget), findsNothing);
       expect(homeWidgetData, isNot(contains('last_weather_update')));
-
-      await tester.tap(find.text(picker));
-      await settle(tester);
-      expect(pickerSheet, findsOneWidget);
     });
 
     testWidgets('choosing a city shows its forecast and the widget offer', (tester) async {
@@ -785,16 +781,41 @@ void main() {
 
       expect(find.text(title), findsNothing);
       expect(find.text('Kyiv · Manual'), findsOneWidget);
-      await tester.tap(find.text('Kyiv · Manual'));
+      expect(find.text(addWidget), findsOneWidget);
+    });
+
+    testWidgets('a failed search says so and keeps the page', (tester) async {
+      await HttpOverrides.runZoned(() async {
+        await firstStart(tester);
+        await tester.enterText(find.byType(TextField), 'Kyiv');
+        await settle(tester);
+      }, createHttpClient: (_) => _OfflineHttpClient());
+
+      expect(find.text('Unable to search - check your connection'), findsOneWidget);
+      expect(find.text('No cities found'), findsNothing);
+      expect(find.text(title), findsOneWidget);
+    });
+
+    testWidgets('using my location while denied says so and keeps the page', (tester) async {
+      await firstStart(tester);
+      await tester.tap(find.text('Use my location'));
       await settle(tester);
-      expect(find.text(reason), findsNothing, reason: 'a city is known now');
-      await dismissPicker(tester);
-      expect(find.text('Add the forecast to your home screen'), findsOneWidget);
+
+      expect(find.text('Location permission denied. Enable in app settings.'), findsOneWidget);
+      expect(find.text(title), findsOneWidget);
+    });
+
+    testWidgets('using my location once allowed shows the forecast', (tester) async {
+      await firstStart(tester);
+      mockPermission = 'granted';
+      await tester.tap(find.text('Use my location'));
+      await settle(tester);
+
+      expect(find.text('$mockCityName · Current location'), findsOneWidget);
     });
 
     testWidgets('coming back with location allowed shows the forecast', (tester) async {
       await firstStart(tester);
-      await dismissPicker(tester);
 
       Future<void> comeBack() async {
         tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
@@ -802,10 +823,8 @@ void main() {
         await settle(tester);
       }
 
-      // Still denied: neither asks again nor reopens the picker.
       await comeBack();
-      expect(find.text(title), findsOneWidget);
-      expect(pickerSheet, findsNothing);
+      expect(find.text(title), findsOneWidget, reason: 'still denied');
 
       mockPermission = 'granted';
       await comeBack();
@@ -820,7 +839,6 @@ void main() {
       homeWidgetData['cached_city_name'] = 'Berlin';
       homeWidgetData['cached_location_source'] = 'manual';
       await firstStart(tester);
-      await dismissPicker(tester);
       expect(find.text(title), findsOneWidget);
       expect(find.textContaining('Berlin'), findsNothing);
     });

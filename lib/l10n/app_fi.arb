@@ -42,6 +42,7 @@
   "selectLocation": "Valitse sijainti",
   "chooseCity": "Valitse kaupunkisi",
   "locationUnavailable": "Sijaintisi ei ole saatavilla",
+  "useMyLocation": "Käytä sijaintiani",
   "searchCityHint": "Hae kaupunkia...",
   "clearSearch": "Tyhjennä haku",
   "hourlyChartLabel": "48 tunnin sääennustekaavio",

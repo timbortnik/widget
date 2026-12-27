@@ -42,6 +42,7 @@
   "selectLocation": "Selecteer locatie",
   "chooseCity": "Kies je stad",
   "locationUnavailable": "Je locatie is niet beschikbaar",
+  "useMyLocation": "Mijn locatie gebruiken",
   "searchCityHint": "Zoek stad...",
   "clearSearch": "Zoekopdracht wissen",
   "hourlyChartLabel": "Weersverwachtingsgrafiek van 48 uur",

@@ -141,6 +141,9 @@ class AppLocalizationsBe extends AppLocalizations {
   String get locationUnavailable => 'Ваша месцазнаходжанне недаступнае';
 
   @override
+  String get useMyLocation => 'Выкарыстаць маё месцазнаходжанне';
+
+  @override
   String get searchCityHint => 'Пошук горада...';
 
   @override

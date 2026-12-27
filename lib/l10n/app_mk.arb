@@ -42,6 +42,7 @@
   "selectLocation": "Изберете локација",
   "chooseCity": "Изберете го вашиот град",
   "locationUnavailable": "Вашата локација не е достапна",
+  "useMyLocation": "Користи ја мојата локација",
   "searchCityHint": "Пребарај град...",
   "clearSearch": "Исчисти пребарување",
   "hourlyChartLabel": "Графикон со временска прогноза за 48 часа",

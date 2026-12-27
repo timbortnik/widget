@@ -382,17 +382,23 @@ abstract class AppLocalizations {
   /// **'Select Location'**
   String get selectLocation;
 
-  /// Title of the home screen while no location is known, above a button that opens the location picker
+  /// Title of the home screen while no location is known, above the city search field
   ///
   /// In en, this message translates to:
   /// **'Choose your city'**
   String get chooseCity;
 
-  /// Why the app asks for a city: the device location is off, not allowed or not found. Shown with chooseCity and in the location picker
+  /// Why the app asks for a city: the device location is off, not allowed or not found. Shown under chooseCity
   ///
   /// In en, this message translates to:
   /// **'Your location isn\'t available'**
   String get locationUnavailable;
+
+  /// Option under the city search while no location is known: use the device location instead of a city
+  ///
+  /// In en, this message translates to:
+  /// **'Use my location'**
+  String get useMyLocation;
 
   /// Placeholder text in city search field
   ///

@@ -42,6 +42,7 @@
   "selectLocation": "Επιλογή τοποθεσίας",
   "chooseCity": "Επιλέξτε την πόλη σας",
   "locationUnavailable": "Η τοποθεσία σας δεν είναι διαθέσιμη",
+  "useMyLocation": "Χρήση της τοποθεσίας μου",
   "searchCityHint": "Αναζήτηση πόλης...",
   "clearSearch": "Εκκαθάριση αναζήτησης",
   "hourlyChartLabel": "Γράφημα πρόγνωσης καιρού 48 ωρών",

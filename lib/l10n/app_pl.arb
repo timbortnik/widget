@@ -42,6 +42,7 @@
   "selectLocation": "Wybierz lokalizację",
   "chooseCity": "Wybierz swoje miasto",
   "locationUnavailable": "Twoja lokalizacja jest niedostępna",
+  "useMyLocation": "Użyj mojej lokalizacji",
   "searchCityHint": "Szukaj miasta...",
   "clearSearch": "Wyczyść wyszukiwanie",
   "hourlyChartLabel": "Wykres prognozy pogody na 48 godzin",

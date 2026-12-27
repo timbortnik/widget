@@ -141,6 +141,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get locationUnavailable => 'आपका स्थान उपलब्ध नहीं है';
 
   @override
+  String get useMyLocation => 'मेरे स्थान का उपयोग करें';
+
+  @override
   String get searchCityHint => 'शहर खोजें...';
 
   @override

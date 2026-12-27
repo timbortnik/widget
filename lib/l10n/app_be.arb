@@ -42,6 +42,7 @@
   "selectLocation": "Выбраць месца",
   "chooseCity": "Выберыце свой горад",
   "locationUnavailable": "Ваша месцазнаходжанне недаступнае",
+  "useMyLocation": "Выкарыстаць маё месцазнаходжанне",
   "searchCityHint": "Пошук горада...",
   "clearSearch": "Ачысціць пошук",
   "hourlyChartLabel": "Графік прагнозу надвор'я на 48 гадзін",

@@ -42,6 +42,7 @@
   "selectLocation": "Veldu staðsetningu",
   "chooseCity": "Veldu borgina þína",
   "locationUnavailable": "Staðsetning þín er ekki tiltæk",
+  "useMyLocation": "Nota staðsetningu mína",
   "searchCityHint": "Leita að borg...",
   "clearSearch": "Hreinsa leit",
   "hourlyChartLabel": "Veðurspárit fyrir 48 klukkustundir",

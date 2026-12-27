@@ -42,6 +42,7 @@
   "selectLocation": "Seleccionar ubicación",
   "chooseCity": "Elige tu ciudad",
   "locationUnavailable": "Tu ubicación no está disponible",
+  "useMyLocation": "Usar mi ubicación",
   "searchCityHint": "Buscar ciudad...",
   "clearSearch": "Borrar búsqueda",
   "hourlyChartLabel": "Gráfico de previsión meteorológica de 48 horas",

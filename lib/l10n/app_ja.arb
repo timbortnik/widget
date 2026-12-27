@@ -42,6 +42,7 @@
   "selectLocation": "場所を選択",
   "chooseCity": "都市を選択してください",
   "locationUnavailable": "現在地を取得できません",
+  "useMyLocation": "現在地を使用",
   "searchCityHint": "都市を検索...",
   "clearSearch": "検索をクリア",
   "hourlyChartLabel": "48時間の天気予報チャート",

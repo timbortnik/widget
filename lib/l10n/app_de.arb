@@ -42,6 +42,7 @@
   "selectLocation": "Standort auswählen",
   "chooseCity": "Wähle deine Stadt",
   "locationUnavailable": "Dein Standort ist nicht verfügbar",
+  "useMyLocation": "Meinen Standort verwenden",
   "searchCityHint": "Stadt suchen...",
   "clearSearch": "Suche löschen",
   "hourlyChartLabel": "48-Stunden-Wettervorhersage-Diagramm",

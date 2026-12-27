@@ -42,6 +42,7 @@
   "selectLocation": "Välj plats",
   "chooseCity": "Välj din stad",
   "locationUnavailable": "Din plats är inte tillgänglig",
+  "useMyLocation": "Använd min plats",
   "searchCityHint": "Sök stad...",
   "clearSearch": "Rensa sökning",
   "hourlyChartLabel": "48-timmars väderprognosdiagram",

@@ -144,6 +144,7 @@
   "selectLocation": "Оберіть місце",
   "chooseCity": "Оберіть своє місто",
   "locationUnavailable": "Ваше місцезнаходження недоступне",
+  "useMyLocation": "Використати моє місцезнаходження",
   "searchCityHint": "Пошук міста...",
   "clearSearch": "Очистити пошук",
   "hourlyChartLabel": "Графік прогнозу погоди на 48 годин",

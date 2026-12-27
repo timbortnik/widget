@@ -143,6 +143,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get locationUnavailable => 'Sua localização não está disponível';
 
   @override
+  String get useMyLocation => 'Usar minha localização';
+
+  @override
   String get searchCityHint => 'Pesquisar cidade...';
 
   @override

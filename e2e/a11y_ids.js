@@ -5,7 +5,6 @@
 module.exports = {
   // Home screen
   homeRetryButton: 'home_retry_button',
-  homeChooseCityButton: 'home_choose_city_button',
   homeThemeButton: 'home_theme_button',
   homeLocationSelector: 'home_location_selector',
   homeOpenMeteoLink: 'home_open_meteo_link',

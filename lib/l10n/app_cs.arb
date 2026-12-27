@@ -42,6 +42,7 @@
   "selectLocation": "Vyberte umístění",
   "chooseCity": "Vyberte své město",
   "locationUnavailable": "Vaše poloha není dostupná",
+  "useMyLocation": "Použít moji polohu",
   "searchCityHint": "Hledat město...",
   "clearSearch": "Vymazat hledání",
   "hourlyChartLabel": "Graf předpovědi počasí na 48 hodin",

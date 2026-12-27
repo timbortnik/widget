@@ -42,6 +42,7 @@
   "selectLocation": "स्थान चुनें",
   "chooseCity": "अपना शहर चुनें",
   "locationUnavailable": "आपका स्थान उपलब्ध नहीं है",
+  "useMyLocation": "मेरे स्थान का उपयोग करें",
   "searchCityHint": "शहर खोजें...",
   "clearSearch": "खोज साफ़ करें",
   "hourlyChartLabel": "48 घंटे का मौसम पूर्वानुमान चार्ट",

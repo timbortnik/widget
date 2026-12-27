@@ -42,6 +42,7 @@
   "selectLocation": "Vælg placering",
   "chooseCity": "Vælg din by",
   "locationUnavailable": "Din placering er ikke tilgængelig",
+  "useMyLocation": "Brug min placering",
   "searchCityHint": "Søg by...",
   "clearSearch": "Ryd søgning",
   "hourlyChartLabel": "48-timers vejrudsigtsdiagram",

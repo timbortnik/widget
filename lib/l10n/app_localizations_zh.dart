@@ -137,6 +137,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get locationUnavailable => '无法获取您的位置';
 
   @override
+  String get useMyLocation => '使用我的位置';
+
+  @override
   String get searchCityHint => '搜索城市...';
 
   @override

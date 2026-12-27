@@ -15,8 +15,6 @@ class A11yIds {
 
   // Home screen
   static const String homeRetryButton = 'home_retry_button';
-  // Button shown instead of the forecast while no location is known.
-  static const String homeChooseCityButton = 'home_choose_city_button';
   static const String homeThemeButton = 'home_theme_button';
   static const String homeLocationSelector = 'home_location_selector';
   static const String homeOpenMeteoLink = 'home_open_meteo_link';
@@ -33,7 +31,7 @@ class A11yIds {
   static const String homeHourlyChart = 'home_hourly_chart';
   static const String homeWeeklyChart = 'home_weekly_chart';
 
-  // Location picker sheet
+  // Location picker (sheet, or the home screen itself while no location is known)
   static const String locationSearchField = 'location_search_field';
   static const String locationClearSearch = 'location_clear_search';
   static const String locationGpsTile = 'location_gps_tile';

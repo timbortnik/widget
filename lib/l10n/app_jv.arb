@@ -42,6 +42,7 @@
   "selectLocation": "Pilih lokasi",
   "chooseCity": "Pilih kutha sampeyan",
   "locationUnavailable": "Lokasi sampeyan ora kasedhiya",
+  "useMyLocation": "Gunakake lokasiku",
   "searchCityHint": "Goleki kutha...",
   "clearSearch": "Busak panggolekan",
   "hourlyChartLabel": "Bagan ramalan cuaca 48 jam",

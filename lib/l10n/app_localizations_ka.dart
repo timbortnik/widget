@@ -141,6 +141,9 @@ class AppLocalizationsKa extends AppLocalizations {
   String get locationUnavailable => 'თქვენი მდებარეობა მიუწვდომელია';
 
   @override
+  String get useMyLocation => 'ჩემი მდებარეობის გამოყენება';
+
+  @override
   String get searchCityHint => 'მოძებნე ქალაქი...';
 
   @override

@@ -142,6 +142,9 @@ class AppLocalizationsBs extends AppLocalizations {
   String get locationUnavailable => 'Vaša lokacija nije dostupna';
 
   @override
+  String get useMyLocation => 'Koristi moju lokaciju';
+
+  @override
   String get searchCityHint => 'Pretraži grad...';
 
   @override
