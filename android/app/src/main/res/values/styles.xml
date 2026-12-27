@@ -21,4 +21,19 @@
     <style name="WidgetTheme" parent="android:Theme.DeviceDefault.DayNight">
         <!-- No colorBackground override - uses system's actual background color -->
     </style>
+
+    <!-- "Updated Sun 17:36" over the faded chart of an outdated forecast. Shrinks and
+         wraps so that long languages fit the smallest widget. -->
+    <style name="WidgetUpdatedText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_marginHorizontal">12dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">11sp</item>
+        <item name="android:autoSizeMaxTextSize">18sp</item>
+        <item name="android:autoSizeStepGranularity">1sp</item>
+    </style>
 </resources>

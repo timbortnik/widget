@@ -24,11 +24,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get now => 'Nyní';
 
   @override
-  String updatedAt(String time) {
-    return 'Aktualizováno $time';
-  }
-
-  @override
   String minutesAgo(int count) {
     return 'před $count min';
   }
@@ -62,9 +57,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get retry => 'Zkusit znovu';
-
-  @override
-  String get offline => 'OFFLINE';
 
   @override
   String forecastHours(int hours) {

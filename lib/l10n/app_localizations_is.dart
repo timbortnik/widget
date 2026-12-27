@@ -24,11 +24,6 @@ class AppLocalizationsIs extends AppLocalizations {
   String get now => 'Núna';
 
   @override
-  String updatedAt(String time) {
-    return 'Uppfært $time';
-  }
-
-  @override
   String minutesAgo(int count) {
     return 'fyrir $count mín';
   }
@@ -62,9 +57,6 @@ class AppLocalizationsIs extends AppLocalizations {
 
   @override
   String get retry => 'Reyna aftur';
-
-  @override
-  String get offline => 'ÓTENGT';
 
   @override
   String forecastHours(int hours) {

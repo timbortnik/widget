@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_updated">Dianyari %1$s</string>
     <string name="widget_description">Meteogram karo suhu, udan lan cahya awan</string>
     <string name="widget_placeholder">Tutul kanggo mbukak ramalan</string>
     <string name="widget_weekly_description">Meteogram 7 dina karo suhu, udan lan cahya awan</string>

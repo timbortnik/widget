@@ -26,17 +26,6 @@
     "description": "Label for current time indicator on chart"
   },
 
-  "updatedAt": "Updated {time}",
-  "@updatedAt": {
-    "description": "Shows when weather data was last refreshed",
-    "placeholders": {
-      "time": {
-        "type": "String",
-        "example": "5 min ago"
-      }
-    }
-  },
-
   "minutesAgo": "{count} min ago",
   "@minutesAgo": {
     "description": "Time elapsed in minutes",
@@ -96,11 +85,6 @@
   "retry": "Retry",
   "@retry": {
     "description": "Button to retry failed operation"
-  },
-
-  "offline": "OFFLINE",
-  "@offline": {
-    "description": "Watermark shown on chart when displaying cached data"
   },
 
   "forecastHours": "{hours}-Hour Forecast",

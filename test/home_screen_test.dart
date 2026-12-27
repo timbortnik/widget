@@ -63,6 +63,9 @@ void main() {
   /// Native battery check: battery usage "Restricted" with a widget placed.
   var mockBackgroundRestricted = false;
 
+  /// What native says about an outdated forecast.
+  String? mockOutdatedLabel;
+
   /// Native widget placement, whether the launcher takes an "add widget"
   /// request, and the `weekly` argument of each request made.
   var mockPlacement = 'placed';
@@ -79,6 +82,7 @@ void main() {
     mockPosition = {'latitude': 52.52, 'longitude': 13.405};
     openedSettings.clear();
     mockBackgroundRestricted = false;
+    mockOutdatedLabel = null;
     mockPlacement = 'placed';
     mockPinAccepted = true;
     pinRequests.clear();
@@ -102,6 +106,10 @@ void main() {
           case 'getWidgetData':
             final args = methodCall.arguments as Map;
             return homeWidgetData[args['id'] as String?];
+          case 'hasForecast':
+            return homeWidgetData.containsKey('last_weather_update');
+          case 'getOutdatedLabel':
+            return mockOutdatedLabel;
           case 'updateWidget':
             return true;
           case 'fetchWeather':
@@ -215,6 +223,17 @@ void main() {
         (widget) => widget is Text && widget.data != null && widget.data!.contains('69'),
       );
       expect(tempFinder, findsWidgets);
+    });
+
+    testWidgets('tells when an outdated forecast was updated', (tester) async {
+      homeWidgetData['last_weather_update'] = mockTimestamp;
+      homeWidgetData['current_temperature_celsius'] = mockTemperature;
+      mockOutdatedLabel = 'Updated Sun 17:36';
+
+      await tester.pumpWidget(createTestApp());
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Updated Sun 17:36'), findsOneWidget);
     });
 
     testWidgets('renders both charts as images, not the placeholder', (tester) async {

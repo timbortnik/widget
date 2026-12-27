@@ -135,7 +135,8 @@ open class MeteogramWidgetProvider : AppWidgetProvider() {
                 usesFahrenheit = usesFahrenheit(),
                 use24HourFormat = DateFormat.is24HourFormat(context),
                 labelStepHours = labelStepHours,
-                labelFormat = labelFormat
+                labelFormat = labelFormat,
+                faded = WidgetUtils.isOutdated(weatherData.fetchedAt)
             )
 
             renderSvgStringToBitmap(svgString, width, height)
@@ -179,8 +180,8 @@ open class MeteogramWidgetProvider : AppWidgetProvider() {
         val prefs = context.getSharedPreferences(WidgetUtils.PREFS_NAME, Context.MODE_PRIVATE)
         val mode = prefs.getString(WidgetUtils.KEY_THEME_MODE, null)
         val visibility = WidgetUtils.chartVisibilityForThemeMode(mode) ?: return
-        views.setViewVisibility(R.id.widget_chart_light, visibility.first)
-        views.setViewVisibility(R.id.widget_chart_dark, visibility.second)
+        views.setViewVisibility(R.id.widget_light, visibility.first)
+        views.setViewVisibility(R.id.widget_dark, visibility.second)
         // The visible "card" is the widget root background, which otherwise only
         // tracks the system night mode — force it to match the chosen theme.
         views.setInt(
@@ -401,10 +402,21 @@ open class MeteogramWidgetProvider : AppWidgetProvider() {
         }
 
         if (!hasChart) {
+            // Clear the chart that may still be on screen from before the forecast ran out.
+            views.setImageViewResource(R.id.widget_chart_light, 0)
+            views.setImageViewResource(R.id.widget_chart_dark, 0)
             views.setViewVisibility(R.id.widget_placeholder, View.VISIBLE)
             Log.d(logTag, "Widget $appWidgetId showing placeholder - no weather data")
         } else {
             views.setViewVisibility(R.id.widget_placeholder, View.GONE)
+        }
+
+        // Set even when there is nothing to say: launchers apply updates to the views
+        // already on screen, so an old message would stay.
+        val outdatedLabel = weatherData?.let { WidgetUtils.outdatedLabel(context, it.fetchedAt) }
+        for (id in listOf(R.id.widget_updated_light, R.id.widget_updated_dark)) {
+            views.setTextViewText(id, outdatedLabel)
+            views.setViewVisibility(id, if (outdatedLabel == null) View.GONE else View.VISIBLE)
         }
 
         views.setViewVisibility(R.id.widget_refresh_indicator, View.GONE)

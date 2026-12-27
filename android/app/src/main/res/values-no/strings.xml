@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_updated">Oppdatert %1$s</string>
     <string name="widget_description">Meteogram med temperatur, nedbør og dagslys</string>
     <string name="widget_placeholder">Trykk for å laste inn værvarsel</string>
     <string name="widget_weekly_description">7-dagers meteogram med temperatur, nedbør og dagslys</string>

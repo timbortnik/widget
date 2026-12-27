@@ -24,11 +24,6 @@ class AppLocalizationsMk extends AppLocalizations {
   String get now => 'Сега';
 
   @override
-  String updatedAt(String time) {
-    return 'Ажурирано $time';
-  }
-
-  @override
   String minutesAgo(int count) {
     return 'пред $count мин';
   }
@@ -63,9 +58,6 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get retry => 'Обиди се повторно';
-
-  @override
-  String get offline => 'ОФЛАЈН';
 
   @override
   String forecastHours(int hours) {

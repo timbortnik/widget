@@ -16,20 +16,46 @@
          When launcher re-inflates layout on theme change, correct one becomes visible.
          IMPORTANT: Do NOT use scaleType="centerCrop" or "fitXY" - cropping is forbidden,
          and fitXY causes blurry scaling. Use fitCenter to preserve full image quality. -->
-    <ImageView
-        android:id="@+id/widget_chart_light"
+    <FrameLayout
+        android:id="@+id/widget_light"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:scaleType="fitCenter"
-        android:visibility="@integer/chart_light_visibility"
-        android:contentDescription="Weather forecast chart" />
-    <ImageView
-        android:id="@+id/widget_chart_dark"
+        android:visibility="@integer/chart_light_visibility">
+
+        <ImageView
+            android:id="@+id/widget_chart_light"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:contentDescription="Weather forecast chart" />
+
+        <!-- Shown over a faded chart when the forecast is outdated -->
+        <TextView
+            android:id="@+id/widget_updated_light"
+            style="@style/WidgetUpdatedText"
+            android:textColor="@color/widget_updated_text_light"
+            android:visibility="gone" />
+    </FrameLayout>
+    <FrameLayout
+        android:id="@+id/widget_dark"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:scaleType="fitCenter"
-        android:visibility="@integer/chart_dark_visibility"
-        android:contentDescription="Weather forecast chart" />
+        android:visibility="@integer/chart_dark_visibility">
+
+        <ImageView
+            android:id="@+id/widget_chart_dark"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:contentDescription="Weather forecast chart" />
+
+        <!-- Shown over a faded chart when the forecast is outdated -->
+        <TextView
+            android:id="@+id/widget_updated_dark"
+            style="@style/WidgetUpdatedText"
+            android:textColor="@color/widget_updated_text_dark"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <!-- Placeholder -->
     <TextView

@@ -24,11 +24,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get now => 'Hiện tại';
 
   @override
-  String updatedAt(String time) {
-    return 'Cập nhật $time';
-  }
-
-  @override
   String minutesAgo(int count) {
     return '$count phút trước';
   }
@@ -62,9 +57,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get retry => 'Thử lại';
-
-  @override
-  String get offline => 'NGOẠI TUYẾN';
 
   @override
   String forecastHours(int hours) {

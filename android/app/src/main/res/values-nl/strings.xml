@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_updated">Bijgewerkt %1$s</string>
     <string name="widget_description">Meteogram met temperatuur, neerslag en daglicht</string>
     <string name="widget_placeholder">Tik om voorspelling te laden</string>
     <string name="widget_weekly_description">7-daags meteogram met temperatuur, neerslag en daglicht</string>

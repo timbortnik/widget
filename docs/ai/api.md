@@ -108,8 +108,8 @@ class HourlyData {
 
 - Cache response in SharedPreferences
 - Show cached data while refreshing
-- Display "last updated" time
-- Max cache age: 1 hour (show stale warning)
+- After 12 hours without an update, tell when the data was updated (`WidgetUtils.outdatedLabel`)
+- Once the last forecast hour has passed, treat the cache as empty (`WeatherData.isOver`)
 
 ## Additional Variables (Future)
 

@@ -20,16 +20,6 @@
   "@now": {
     "description": "Label for current time indicator on chart"
   },
-  "updatedAt": "Оновлено {time}",
-  "@updatedAt": {
-    "description": "Shows when weather data was last refreshed",
-    "placeholders": {
-      "time": {
-        "type": "String",
-        "example": "5 хв тому"
-      }
-    }
-  },
   "minutesAgo": "{count} хв тому",
   "@minutesAgo": {
     "description": "Time elapsed in minutes",
@@ -79,10 +69,6 @@
   "retry": "Повторити",
   "@retry": {
     "description": "Button to retry failed operation"
-  },
-  "offline": "ОФЛАЙН",
-  "@offline": {
-    "description": "Watermark shown on chart when displaying cached data"
   },
   "forecastHours": "Прогноз на {hours} год",
   "@forecastHours": {

@@ -79,6 +79,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   // Weather data (simplified - Kotlin owns the full data, Dart just displays)
   DateTime? _weatherFetchedAt;
   double? _currentTemperatureCelsius;
+
+  /// Tells when the forecast was downloaded, once that is over a day ago.
+  String? _outdatedLabel;
   String? _locationName;
   bool _loading = true;
   String? _error;
@@ -566,6 +569,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       final updatedTemp = mode == NativeSvgService.chartModeHourly
           ? await NativeSvgService.getCurrentTemperatureCelsius()
           : null;
+      final outdatedLabel = await NativeSvgService.getOutdatedLabel();
 
       // Re-check after the final await: the widget may have been disposed.
       if (!mounted) return;
@@ -578,6 +582,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         if (updatedTemp != null) {
           _currentTemperatureCelsius = updatedTemp;
         }
+        _outdatedLabel = outdatedLabel;
       });
     } catch (e) {
       debugPrint('Error generating chart ($mode): $e');
@@ -894,6 +899,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           ),
                         ],
                       ),
+                      if (_outdatedLabel != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Text(
+                              _outdatedLabel!,
+                              style: TextStyle(color: cardColors.secondaryText, fontSize: 14),
+                            ),
+                          ),
+                        ),
                       const SizedBox(height: 16),
                       // Meteograph charts - 48h on top/left, 7-day stacked/next to it.
                       // Portrait = Column, landscape = Row (each chart gets half width).

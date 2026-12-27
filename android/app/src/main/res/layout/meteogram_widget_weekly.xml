@@ -11,20 +11,46 @@
     android:clipToOutline="false"
     android:outlineProvider="none">
 
-    <ImageView
-        android:id="@+id/widget_chart_light"
+    <FrameLayout
+        android:id="@+id/widget_light"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:scaleType="fitCenter"
-        android:visibility="@integer/chart_light_visibility"
-        android:contentDescription="Weekly weather forecast chart" />
-    <ImageView
-        android:id="@+id/widget_chart_dark"
+        android:visibility="@integer/chart_light_visibility">
+
+        <ImageView
+            android:id="@+id/widget_chart_light"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:contentDescription="Weekly weather forecast chart" />
+
+        <!-- Shown over a faded chart when the forecast is outdated -->
+        <TextView
+            android:id="@+id/widget_updated_light"
+            style="@style/WidgetUpdatedText"
+            android:textColor="@color/widget_updated_text_light"
+            android:visibility="gone" />
+    </FrameLayout>
+    <FrameLayout
+        android:id="@+id/widget_dark"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:scaleType="fitCenter"
-        android:visibility="@integer/chart_dark_visibility"
-        android:contentDescription="Weekly weather forecast chart" />
+        android:visibility="@integer/chart_dark_visibility">
+
+        <ImageView
+            android:id="@+id/widget_chart_dark"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:contentDescription="Weekly weather forecast chart" />
+
+        <!-- Shown over a faded chart when the forecast is outdated -->
+        <TextView
+            android:id="@+id/widget_updated_dark"
+            style="@style/WidgetUpdatedText"
+            android:textColor="@color/widget_updated_text_dark"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <TextView
         android:id="@+id/widget_placeholder"

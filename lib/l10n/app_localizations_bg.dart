@@ -24,11 +24,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get now => 'Сега';
 
   @override
-  String updatedAt(String time) {
-    return 'Обновено $time';
-  }
-
-  @override
   String minutesAgo(int count) {
     return 'преди $count мин';
   }
@@ -62,9 +57,6 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get retry => 'Опитай отново';
-
-  @override
-  String get offline => 'ОФЛАЙН';
 
   @override
   String forecastHours(int hours) {

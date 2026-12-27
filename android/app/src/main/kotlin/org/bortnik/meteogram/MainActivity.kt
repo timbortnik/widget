@@ -82,6 +82,11 @@ class MainActivity : FlutterActivity() {
                         }
                     }.start()
                 }
+                "hasForecast" -> result.success(WeatherDataParser.parseFromPrefs(this) != null)
+                "getOutdatedLabel" -> result.success(
+                    WeatherDataParser.parseFromPrefs(this)
+                        ?.let { WidgetUtils.outdatedLabel(this, it.fetchedAt) }
+                )
                 "fetchWeather" -> {
                     val latitude = call.argument<Double>("latitude")
                     val longitude = call.argument<Double>("longitude")

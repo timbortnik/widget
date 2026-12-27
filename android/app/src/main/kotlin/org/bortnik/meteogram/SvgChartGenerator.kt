@@ -265,6 +265,9 @@ object ChartConstants {
 
     /** Opacity for precipitation bars. */
     const val PRECIPITATION_BAR_OPACITY = 0.90
+
+    /** Opacity of the whole chart when the forecast is outdated. */
+    const val OUTDATED_OPACITY = 0.45
 }
 
 /**
@@ -293,6 +296,7 @@ class SvgChartGenerator {
      * @param usePastFade Whether to fade past data
      * @param labelStepHours Spacing between X-axis labels and grid lines, in hours
      * @param labelFormat Format for X-axis labels (hour of day vs weekday)
+     * @param faded Whether to fade the whole chart, to show the forecast is outdated
      * @return SVG string
      */
     fun generate(
@@ -308,7 +312,8 @@ class SvgChartGenerator {
         use24HourFormat: Boolean = true,
         usePastFade: Boolean = true,
         labelStepHours: Int = 12,
-        labelFormat: TimeLabelFormat = TimeLabelFormat.HOUR
+        labelFormat: TimeLabelFormat = TimeLabelFormat.HOUR,
+        faded: Boolean = false
     ): String {
         this.locale = locale
         this.usesFahrenheit = usesFahrenheit
@@ -323,7 +328,7 @@ class SvgChartGenerator {
         val current = data[nowIndex.coerceIn(0, data.size - 1)].temperature
         return render(
             data, nowIndex, latitude, longitude, colors.atTemperature(current),
-            width, height, usePastFade, labelStepHours, labelFormat
+            width, height, usePastFade, labelStepHours, labelFormat, faded
         )
     }
 
@@ -337,7 +342,8 @@ class SvgChartGenerator {
         height: Double,
         usePastFade: Boolean,
         labelStepHours: Int,
-        labelFormat: TimeLabelFormat
+        labelFormat: TimeLabelFormat,
+        faded: Boolean
     ): String {
         val svg = StringBuilder()
 
@@ -363,6 +369,8 @@ class SvgChartGenerator {
         if (colors.drawBackground) {
             svg.append("""<rect x="0" y="0" width="${width.toInt()}" height="${height.toInt()}" fill="${colors.cardBackground.toHex()}"/>""")
         }
+
+        if (faded) svg.append("""<g opacity="${ChartConstants.OUTDATED_OPACITY}">""")
 
         // Chart group with optional past-time fade mask
         if (usePastFade) {
@@ -414,6 +422,7 @@ class SvgChartGenerator {
         // Time labels
         writeTimeLabels(svg, data, nowIndex, colors, width, height, chartHeight, step, labelFormat)
 
+        if (faded) svg.append("</g>")
         svg.append("</svg>")
         return svg.toString()
     }

@@ -13,6 +13,11 @@
     <!-- Placeholder text - subtle hint text -->
     <color name="widget_placeholder_text">#66000000</color>
 
+    <!-- "Updated ..." over the light and the dark chart. Not night resources: the app's
+         own theme setting can show either chart whatever the system mode is. -->
+    <color name="widget_updated_text_light">#FF2D3436</color>
+    <color name="widget_updated_text_dark">#FFE6E6E6</color>
+
     <!-- Shadow color for overlay elements -->
     <color name="widget_shadow">#80000000</color>
 </resources>

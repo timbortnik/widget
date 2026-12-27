@@ -43,7 +43,7 @@ chart. Powered by the free Open-Meteo API.
 - **Offline support** with smart caching:
   - Automatic cache fallback when offline
   - Fibonacci retry backoff (1, 2, 3, 5, 8 min) for background refresh
-  - Visual "OFFLINE" watermark on stale data (>1 hour old)
+  - Outdated forecasts (over 12 hours old) are faded and show when they were updated
   - Cached location and city name preserved
 - **No API key required** — uses free Open-Meteo API
 - **No ads, no tracking, no account**

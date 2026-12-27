@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_updated">Përditësuar %1$s</string>
     <string name="widget_description">Meteogram me temperaturë, reshje dhe dritë ditore</string>
     <string name="widget_placeholder">Prekni për të ngarkuar parashikimin</string>
     <string name="widget_weekly_description">Meteogram 7-ditor me temperaturë, reshje dhe dritë ditore</string>

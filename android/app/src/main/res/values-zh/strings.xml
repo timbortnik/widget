@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_updated">更新于 %1$s</string>
     <string name="widget_description">显示温度、降水和日照的气象图</string>
     <string name="widget_placeholder">点击加载预报</string>
     <string name="widget_weekly_description">显示未来7天温度、降水和日照的气象图</string>
