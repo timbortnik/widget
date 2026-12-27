@@ -94,7 +94,7 @@ If you have questions about this Privacy Policy, please open an issue at:
 
 https://github.com/timbortnik/widget/issues
 
-## Open Source
+## Source Code
 
 The App's source code is available under the Business Source License at:
 

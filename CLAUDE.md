@@ -23,7 +23,7 @@ This file provides context for AI assistants working on this project.
 | Charting | Native SVG (SvgChartGenerator.kt + AndroidSVG) |
 | Widget package | Native AppWidgetProvider + method-channel KV store (`widget_store.dart`) |
 | i18n | flutter_localizations + intl (ARB files) |
-| License | BSL 1.1 (converts to MIT 2029) |
+| License | BSL 1.1, source-available: don't call it open source (each version converts to MIT 4 years after release; up to 1.3.9 on 2029-01-01) |
 
 ## Key Design Decisions
 

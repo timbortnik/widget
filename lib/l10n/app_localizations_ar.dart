@@ -101,7 +101,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get daylightDerived => 'ضوء النهار محسوب';
 
   @override
-  String get sourceCode => 'مفتوح المصدر على GitHub (BSL 1.1)';
+  String get sourceCode => 'الشفرة المصدرية على GitHub (BSL 1.1)';
 
   @override
   String get offlineRefreshError =>

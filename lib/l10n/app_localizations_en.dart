@@ -101,7 +101,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get daylightDerived => 'Daylight derived';
 
   @override
-  String get sourceCode => 'Open source on GitHub (BSL 1.1)';
+  String get sourceCode => 'Source code on GitHub (BSL 1.1)';
 
   @override
   String get offlineRefreshError => 'Unable to refresh - showing cached data';
