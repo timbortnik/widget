@@ -136,6 +136,15 @@ class AppLocalizationsRo extends AppLocalizations {
   String get selectLocation => 'Selectați locația';
 
   @override
+  String get chooseCity => 'Alegeți orașul dvs.';
+
+  @override
+  String get locationUnavailable => 'Locația dvs. nu este disponibilă';
+
+  @override
+  String get useMyLocation => 'Folosește locația mea';
+
+  @override
   String get searchCityHint => 'Căutați oraș...';
 
   @override

@@ -35,7 +35,7 @@ chart. Powered by the free Open-Meteo API.
   - GPS with reverse geocoding (native platform geocoder)
   - City search via Open-Meteo geocoding API
   - Recent cities remembered
-  - Berlin default when GPS unavailable
+  - Asks for a city when device location is unavailable
 - **Material You** dynamic color support (Android 12+)
 - **Light/dark theme** following system preference
 - **36 languages** supported

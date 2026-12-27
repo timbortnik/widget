@@ -136,6 +136,15 @@ class AppLocalizationsEl extends AppLocalizations {
   String get selectLocation => 'Επιλογή τοποθεσίας';
 
   @override
+  String get chooseCity => 'Επιλέξτε την πόλη σας';
+
+  @override
+  String get locationUnavailable => 'Η τοποθεσία σας δεν είναι διαθέσιμη';
+
+  @override
+  String get useMyLocation => 'Χρήση της τοποθεσίας μου';
+
+  @override
   String get searchCityHint => 'Αναζήτηση πόλης...';
 
   @override

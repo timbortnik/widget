@@ -135,6 +135,15 @@ class AppLocalizationsDa extends AppLocalizations {
   String get selectLocation => 'Vælg placering';
 
   @override
+  String get chooseCity => 'Vælg din by';
+
+  @override
+  String get locationUnavailable => 'Din placering er ikke tilgængelig';
+
+  @override
+  String get useMyLocation => 'Brug min placering';
+
+  @override
   String get searchCityHint => 'Søg by...';
 
   @override

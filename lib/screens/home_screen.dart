@@ -83,6 +83,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   bool _loading = true;
   String? _error;
   LocationSource _locationSource = LocationSource.gps;
+  // No location is known (e.g. permission denied on the first start), so the
+  // user is asked for a city instead of being shown someone else's weather.
+  bool _needsLocation = false;
   static const double _chartAspectRatio = 2.0; // Fixed 2:1 for in-app display
   Brightness? _lastRenderedBrightness; // Track theme for re-render on change
   bool _isUpdatingWidget = false; // Prevents concurrent widget updates
@@ -213,7 +216,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// Refresh weather data if stale (>15 min old) or redraw on half-hour boundary.
   /// Called periodically by _refreshTimer and on first build.
   void _refreshIfStale() {
-    if (_weatherFetchedAt == null || _loading) return;
+    // Without a location a refresh would only ask for the permission again.
+    if (_weatherFetchedAt == null || _loading || _needsLocation) return;
 
     final now = DateTime.now();
     // The "now" indicator snaps to nearest hour at :30
@@ -246,6 +250,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       _checkBackgroundRestriction();
       // ...or from adding or removing a widget
       _checkWidgetPlacement();
+      // ...or from allowing location
+      _loadWeatherIfLocationAllowed();
     } else if (state == AppLifecycleState.paused) {
       // The dialog leaves the app visible, so the user has gone elsewhere, e.g.
       // to the home screen to place the widget by hand. Don't send them there
@@ -253,6 +259,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       _addingWidget = false;
       // App going to background - update widget with fresh chart
       _updateWidgetOnBackground();
+    }
+  }
+
+  /// Leave the "choose your city" state once device location can be used.
+  Future<void> _loadWeatherIfLocationAllowed() async {
+    if (_needsLocation && await _locationService.hasGpsAccess() && mounted) {
+      await _loadWeather();
     }
   }
 
@@ -402,6 +415,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
     try {
       final location = await _locationService.getLocation();
+      if (!mounted) return;
+      _needsLocation = location == null;
+      if (location == null) {
+        setState(() {
+          _loading = false;
+          _error = null;
+        });
+        return;
+      }
 
       // Fetch weather via native Kotlin HTTP client
       final success = await NativeSvgService.fetchWeather(
@@ -598,6 +620,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             ),
           ],
         ),
+      );
+    }
+
+    if (_needsLocation) {
+      return _LocationPicker(
+        locationService: _locationService,
+        colors: colors,
+        onGpsSelected: _useDeviceLocation,
+        onCitySelected: _useCity,
       );
     }
 
@@ -1164,9 +1195,50 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
   }
 
+  /// Switch to the device location, or say why it can't be used.
+  Future<void> _useDeviceLocation() async {
+    final access = await _locationService.requestGpsAccess();
+    if (access == GpsAccess.granted) {
+      await _locationService.useGpsLocation();
+      await _loadWeather(userTriggered: true);
+      return;
+    }
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context)!;
+    final serviceOff = access == GpsAccess.serviceDisabled;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(serviceOff
+            ? l10n.locationServicesOff
+            : l10n.locationPermissionDenied),
+        // Since Flutter 3.38 a SnackBar with an action persists until
+        // tapped (flutter/flutter#173084), so it outlived the problem
+        // (e.g. Location re-enabled from Quick Settings). Restore the
+        // pre-3.38 behaviour: auto-dismiss, but keep it up for
+        // screen-reader users, who need time to reach the action.
+        persist: MediaQuery.accessibleNavigationOf(context),
+        action: SnackBarAction(
+          label: l10n.settings,
+          onPressed: serviceOff
+              ? _locationService.openLocationSettings
+              : _locationService.openAppSettings,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _useCity(CitySearchResult city) async {
+    await _locationService.addRecentCity(city);
+    await _locationService.saveLocation(
+      city.latitude,
+      city.longitude,
+      city: city.name,
+    );
+    await _loadWeather(userTriggered: true);
+  }
+
   void _showLocationPicker() {
     final colors = MeteogramColors.of(context, nativeColors: _getNativeColorsForTheme(context));
-    final locale = Localizations.localeOf(context);
 
     showModalBottomSheet<void>(
       context: context,
@@ -1177,65 +1249,37 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       isScrollControlled: true,
       // Keeps the fully expanded sheet below the status bar.
       useSafeArea: true,
-      builder: (context) => _LocationPickerSheet(
-        locationService: _locationService,
-        currentSource: _locationSource,
-        currentLocationName: _locationName,
-        colors: colors,
-        languageCode: locale.languageCode,
-        onGpsSelected: () async {
-          Navigator.pop(context);
-          final access = await _locationService.requestGpsAccess();
-          if (access == GpsAccess.granted) {
-            await _locationService.useGpsLocation();
-            await _loadWeather(userTriggered: true);
-          } else {
-            if (mounted) {
-              final l10n = AppLocalizations.of(this.context)!;
-              final serviceOff = access == GpsAccess.serviceDisabled;
-              ScaffoldMessenger.of(this.context).showSnackBar(
-                SnackBar(
-                  content: Text(serviceOff
-                      ? l10n.locationServicesOff
-                      : l10n.locationPermissionDenied),
-                  // Since Flutter 3.38 a SnackBar with an action persists until
-                  // tapped (flutter/flutter#173084), so it outlived the problem
-                  // (e.g. Location re-enabled from Quick Settings). Restore the
-                  // pre-3.38 behaviour: auto-dismiss, but keep it up for
-                  // screen-reader users, who need time to reach the action.
-                  persist: MediaQuery.accessibleNavigationOf(this.context),
-                  action: SnackBarAction(
-                    label: l10n.settings,
-                    onPressed: serviceOff
-                        ? _locationService.openLocationSettings
-                        : _locationService.openAppSettings,
-                  ),
-                ),
-              );
-            }
-          }
-        },
-        onCitySelected: (city) async {
-          Navigator.pop(context);
-          await _locationService.addRecentCity(city);
-          await _locationService.saveLocation(
-            city.latitude,
-            city.longitude,
-            city: city.name,
-          );
-          await _loadWeather(userTriggered: true);
-        },
-        onSearchError: () {
-          Navigator.pop(context); // Close bottom sheet first
-          final l10n = AppLocalizations.of(this.context)!;
-          ScaffoldMessenger.of(this.context).showSnackBar(
-            SnackBar(
-              content: Text(l10n.searchConnectionError),
-              behavior: SnackBarBehavior.floating,
-              duration: const Duration(seconds: 3),
-            ),
-          );
-        },
+      builder: (context) => DraggableScrollableSheet(
+        initialChildSize: 0.8,
+        minChildSize: 0.4,
+        maxChildSize: 1.0,
+        expand: false,
+        builder: (context, scrollController) => _LocationPicker(
+          locationService: _locationService,
+          currentSource: _locationSource,
+          currentLocationName: _locationName,
+          colors: colors,
+          scrollController: scrollController,
+          onGpsSelected: () {
+            Navigator.pop(context);
+            _useDeviceLocation();
+          },
+          onCitySelected: (city) {
+            Navigator.pop(context);
+            _useCity(city);
+          },
+          onSearchError: () {
+            Navigator.pop(context); // Close bottom sheet first
+            final l10n = AppLocalizations.of(this.context)!;
+            ScaffoldMessenger.of(this.context).showSnackBar(
+              SnackBar(
+                content: Text(l10n.searchConnectionError),
+                behavior: SnackBarBehavior.floating,
+                duration: const Duration(seconds: 3),
+              ),
+            );
+          },
+        ),
       ),
     );
   }
@@ -1370,37 +1414,41 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
 }
 
-/// Location picker bottom sheet with search functionality.
-class _LocationPickerSheet extends StatefulWidget {
+/// City search, device location and recent cities. Fills the location sheet, and
+/// the home screen itself while no location is known ([currentSource] is null).
+class _LocationPicker extends StatefulWidget {
   final LocationService locationService;
-  final LocationSource currentSource;
+  final LocationSource? currentSource;
   final String? currentLocationName;
   final MeteogramColors colors;
-  final String languageCode;
+  final ScrollController? scrollController;
   final VoidCallback onGpsSelected;
   final void Function(CitySearchResult) onCitySelected;
-  final VoidCallback onSearchError;
 
-  const _LocationPickerSheet({
+  /// Called when a search fails, in addition to the message shown in the list.
+  final VoidCallback? onSearchError;
+
+  const _LocationPicker({
     required this.locationService,
-    required this.currentSource,
-    required this.currentLocationName,
     required this.colors,
-    required this.languageCode,
     required this.onGpsSelected,
     required this.onCitySelected,
-    required this.onSearchError,
+    this.currentSource,
+    this.currentLocationName,
+    this.scrollController,
+    this.onSearchError,
   });
 
   @override
-  State<_LocationPickerSheet> createState() => _LocationPickerSheetState();
+  State<_LocationPicker> createState() => _LocationPickerState();
 }
 
-class _LocationPickerSheetState extends State<_LocationPickerSheet> {
+class _LocationPickerState extends State<_LocationPicker> {
   final _searchController = TextEditingController();
   List<CitySearchResult> _searchResults = [];
   List<CitySearchResult> _recentCities = [];
   bool _isSearching = false;
+  bool _searchFailed = false;
   Timer? _debounce;
 
   @override
@@ -1433,13 +1481,16 @@ class _LocationPickerSheetState extends State<_LocationPickerSheet> {
       return;
     }
 
-    setState(() => _isSearching = true);
+    setState(() {
+      _isSearching = true;
+      _searchFailed = false;
+    });
 
     _debounce = Timer(const Duration(milliseconds: 300), () async {
       try {
         final results = await widget.locationService.searchCities(
           query,
-          language: widget.languageCode,
+          language: Localizations.localeOf(context).languageCode,
         );
         if (mounted) {
           setState(() {
@@ -1452,8 +1503,9 @@ class _LocationPickerSheetState extends State<_LocationPickerSheet> {
           setState(() {
             _searchResults = [];
             _isSearching = false;
+            _searchFailed = true;
           });
-          widget.onSearchError();
+          widget.onSearchError?.call();
         }
       }
     });
@@ -1464,133 +1516,142 @@ class _LocationPickerSheetState extends State<_LocationPickerSheet> {
     final colors = widget.colors;
     final l10n = AppLocalizations.of(context)!;
 
-    return DraggableScrollableSheet(
-      initialChildSize: 0.8,
-      minChildSize: 0.4,
-      maxChildSize: 1.0,
-      expand: false,
-      builder: (context, scrollController) => ListView(
-        controller: scrollController,
-        // Lets the last city scroll clear of the navigation bar and keyboard.
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.paddingOf(context).bottom +
-              MediaQuery.viewInsetsOf(context).bottom,
-        ),
-        children: [
-          // Header and search
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.selectLocation,
-                  style: TextStyle(
-                    color: colors.primaryText,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                  ),
+    // On the home screen itself, asking for the first location.
+    final choosingCity = widget.currentSource == null;
+
+    return ListView(
+      controller: widget.scrollController,
+      // Lets the last city scroll clear of the navigation bar and keyboard.
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.paddingOf(context).bottom +
+            MediaQuery.viewInsetsOf(context).bottom,
+      ),
+      children: [
+        // Header and search
+        Padding(
+          padding: EdgeInsets.fromLTRB(20, choosingCity ? 48 : 20, 20, 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                choosingCity ? l10n.chooseCity : l10n.selectLocation,
+                style: TextStyle(
+                  color: colors.primaryText,
+                  fontSize: choosingCity ? 24 : 18,
+                  fontWeight: FontWeight.w600,
                 ),
-                const SizedBox(height: 16),
-                // Search field
-                // Bare Semantics (not MergeSemantics) so the suffix clear button
-                // keeps its own node and identifier instead of being merged in.
-                Semantics(
-                  identifier: A11yIds.locationSearchField,
-                  textField: true,
-                  child: TextField(
-                    controller: _searchController,
-                    onChanged: _onSearchChanged,
-                    style: TextStyle(color: colors.primaryText),
-                    decoration: InputDecoration(
-                      hintText: l10n.searchCityHint,
-                      hintStyle: TextStyle(color: colors.secondaryText),
-                      prefixIcon: Icon(Icons.search, color: colors.secondaryText),
-                      suffixIcon: _searchController.text.isNotEmpty
-                          ? _identified(
-                              A11yIds.locationClearSearch,
-                              IconButton(
-                                icon: Icon(Icons.clear, color: colors.secondaryText),
-                                onPressed: () {
-                                  _searchController.clear();
-                                  _onSearchChanged('');
-                                },
-                              ),
-                              button: true,
-                              label: l10n.clearSearch,
-                            )
-                          : null,
-                      filled: true,
-                      fillColor: colors.background,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide.none,
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                    ),
-                  ),
+              ),
+              if (choosingCity) ...[
+                const SizedBox(height: 4),
+                Text(
+                  l10n.locationUnavailable,
+                  style: TextStyle(color: colors.secondaryText, fontSize: 14),
                 ),
               ],
+              const SizedBox(height: 16),
+              // Search field
+              // Bare Semantics (not MergeSemantics) so the suffix clear button
+              // keeps its own node and identifier instead of being merged in.
+              Semantics(
+                identifier: A11yIds.locationSearchField,
+                textField: true,
+                child: TextField(
+                  controller: _searchController,
+                  onChanged: _onSearchChanged,
+                  style: TextStyle(color: colors.primaryText),
+                  decoration: InputDecoration(
+                    hintText: l10n.searchCityHint,
+                    hintStyle: TextStyle(color: colors.secondaryText),
+                    prefixIcon: Icon(Icons.search, color: colors.secondaryText),
+                    suffixIcon: _searchController.text.isNotEmpty
+                        ? _identified(
+                            A11yIds.locationClearSearch,
+                            IconButton(
+                              icon: Icon(Icons.clear, color: colors.secondaryText),
+                              onPressed: () {
+                                _searchController.clear();
+                                _onSearchChanged('');
+                              },
+                            ),
+                            button: true,
+                            label: l10n.clearSearch,
+                          )
+                        : null,
+                    filled: true,
+                    fillColor: choosingCity ? colors.cardBackground : colors.background,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        // Show search results if searching
+        if (_searchController.text.trim().length >= 2) ...[
+          if (_isSearching)
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: Center(
+                child: SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: colors.temperatureLine,
+                  ),
+                ),
+              ),
+            )
+          else if (_searchResults.isEmpty)
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: Center(
+                child: Text(
+                  _searchFailed ? l10n.searchConnectionError : 'No cities found',
+                  style: TextStyle(color: colors.secondaryText),
+                ),
+              ),
+            )
+          else
+            ..._searchResults.indexed.map((e) => _buildCityResultTile(e.$2, e.$1)),
+        ] else ...[
+          // GPS option
+          _identified(
+            A11yIds.locationGpsTile,
+            ListTile(
+              leading: Icon(Icons.gps_fixed, color: colors.temperatureLine),
+              title: Text(
+                choosingCity ? l10n.useMyLocation : l10n.currentLocation,
+                style: TextStyle(color: colors.primaryText),
+              ),
+              subtitle: choosingCity
+                  ? null
+                  : Text(l10n.deviceLocation, style: TextStyle(color: colors.secondaryText, fontSize: 12)),
+              trailing: widget.currentSource == LocationSource.gps
+                  ? Icon(Icons.check, color: colors.temperatureLine, size: 20)
+                  : null,
+              onTap: widget.onGpsSelected,
             ),
           ),
-          // Show search results if searching
-          if (_searchController.text.trim().length >= 2) ...[
-            if (_isSearching)
-              Padding(
-                padding: const EdgeInsets.all(20),
-                child: Center(
-                  child: SizedBox(
-                    width: 24,
-                    height: 24,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: colors.temperatureLine,
-                    ),
-                  ),
-                ),
-              )
-            else if (_searchResults.isEmpty)
-              Padding(
-                padding: const EdgeInsets.all(20),
-                child: Center(
-                  child: Text(
-                    'No cities found',
-                    style: TextStyle(color: colors.secondaryText),
-                  ),
-                ),
-              )
-            else
-              ..._searchResults.indexed.map((e) => _buildCityResultTile(e.$2, e.$1)),
-          ] else ...[
-            // GPS option
-            _identified(
-              A11yIds.locationGpsTile,
-              ListTile(
-                leading: Icon(Icons.gps_fixed, color: colors.temperatureLine),
-                title: Text(l10n.currentLocation, style: TextStyle(color: colors.primaryText)),
-                subtitle: Text(l10n.deviceLocation, style: TextStyle(color: colors.secondaryText, fontSize: 12)),
-                trailing: widget.currentSource == LocationSource.gps
-                    ? Icon(Icons.check, color: colors.temperatureLine, size: 20)
-                    : null,
-                onTap: widget.onGpsSelected,
+          // Recent cities
+          if (_recentCities.isNotEmpty) ...[
+            Divider(color: colors.gridLine),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              child: Text(
+                l10n.recentLocations,
+                style: TextStyle(color: colors.secondaryText, fontSize: 12),
               ),
             ),
-            // Recent cities
-            if (_recentCities.isNotEmpty) ...[
-              Divider(color: colors.gridLine),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                child: Text(
-                  l10n.recentLocations,
-                  style: TextStyle(color: colors.secondaryText, fontSize: 12),
-                ),
-              ),
-              ..._recentCities.indexed.map((e) => _buildRecentCityTile(e.$2, e.$1)),
-            ],
+            ..._recentCities.indexed.map((e) => _buildRecentCityTile(e.$2, e.$1)),
           ],
-          const SizedBox(height: 20),
         ],
-      ),
+        const SizedBox(height: 20),
+      ],
     );
   }
 

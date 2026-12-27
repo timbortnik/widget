@@ -135,6 +135,15 @@ class AppLocalizationsCs extends AppLocalizations {
   String get selectLocation => 'Vyberte umístění';
 
   @override
+  String get chooseCity => 'Vyberte své město';
+
+  @override
+  String get locationUnavailable => 'Vaše poloha není dostupná';
+
+  @override
+  String get useMyLocation => 'Použít moji polohu';
+
+  @override
   String get searchCityHint => 'Hledat město...';
 
   @override

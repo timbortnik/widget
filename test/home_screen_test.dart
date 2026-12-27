@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,6 +22,16 @@ final kTransparentPixelPng = Uint8List.fromList(<int>[
   0x05, 0x00, 0x01, 0x0D, 0x0A, 0x2D, 0xB4, 0x00, 0x00, 0x00, 0x00, 0x49,
   0x45, 0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
 ]);
+
+/// An [HttpClient] without a network: every request fails.
+class _OfflineHttpClient extends Fake implements HttpClient {
+  @override
+  Future<HttpClientRequest> openUrl(String method, Uri url) async =>
+      throw const SocketException('offline');
+
+  @override
+  void close({bool force = false}) {}
+}
 
 /// Widget tests for HomeScreen.
 ///
@@ -342,6 +353,9 @@ void main() {
       homeWidgetData['current_temperature_celsius'] = mockTemperature;
       homeWidgetData['cached_city_name'] = mockCityName;
       homeWidgetData['cached_location_source'] = mockLocationSource;
+      homeWidgetData['last_gps_latitude'] = 52.52;
+      homeWidgetData['last_gps_longitude'] = 13.405;
+      homeWidgetData['last_gps_city'] = mockCityName;
 
       await tester.pumpWidget(createTestApp());
       await tester.pump(const Duration(milliseconds: 500));
@@ -725,18 +739,128 @@ void main() {
     });
   });
 
+  group('HomeScreen without a location', () {
+    const title = 'Choose your city';
+    const addWidget = 'Add the forecast to your home screen';
+
+    Future<void> settle(WidgetTester tester) async {
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+    }
+
+    Future<void> firstStart(WidgetTester tester) async {
+      mockPermission = 'denied';
+      mockPlacement = 'canPin';
+      await tester.pumpWidget(createTestApp());
+      await settle(tester);
+    }
+
+    testWidgets('asks for a city, saying why, without weather or widget offer', (tester) async {
+      await firstStart(tester);
+
+      expect(find.text(title), findsOneWidget);
+      expect(find.text("Your location isn't available"), findsOneWidget);
+      expect(find.byType(TextField), findsOneWidget);
+      expect(find.text('Use my location'), findsOneWidget);
+      // Neither offered nor marked as the current choice.
+      expect(find.text('Current location'), findsNothing);
+      expect(find.byIcon(Icons.check), findsNothing);
+      expect(find.byType(BottomSheet), findsNothing);
+      expect(find.text(addWidget), findsNothing);
+      expect(homeWidgetData, isNot(contains('last_weather_update')));
+    });
+
+    testWidgets('choosing a city shows its forecast and the widget offer', (tester) async {
+      homeWidgetData['recent_cities'] = jsonEncode([
+        {'name': 'Kyiv', 'country': 'Ukraine', 'latitude': 50.45, 'longitude': 30.52},
+      ]);
+      await firstStart(tester);
+      await tester.tap(find.text('Kyiv'));
+      await settle(tester);
+
+      expect(find.text(title), findsNothing);
+      expect(find.text('Kyiv · Manual'), findsOneWidget);
+      expect(find.text(addWidget), findsOneWidget);
+    });
+
+    testWidgets('a failed search says so and keeps the page', (tester) async {
+      await HttpOverrides.runZoned(() async {
+        await firstStart(tester);
+        await tester.enterText(find.byType(TextField), 'Kyiv');
+        await settle(tester);
+      }, createHttpClient: (_) => _OfflineHttpClient());
+
+      expect(find.text('Unable to search - check your connection'), findsOneWidget);
+      expect(find.text('No cities found'), findsNothing);
+      expect(find.text(title), findsOneWidget);
+    });
+
+    testWidgets('using my location while denied says so and keeps the page', (tester) async {
+      await firstStart(tester);
+      await tester.tap(find.text('Use my location'));
+      await settle(tester);
+
+      expect(find.text('Location permission denied. Enable in app settings.'), findsOneWidget);
+      expect(find.text(title), findsOneWidget);
+    });
+
+    testWidgets('using my location once allowed shows the forecast', (tester) async {
+      await firstStart(tester);
+      mockPermission = 'granted';
+      await tester.tap(find.text('Use my location'));
+      await settle(tester);
+
+      expect(find.text('$mockCityName · Current location'), findsOneWidget);
+    });
+
+    testWidgets('coming back with location allowed shows the forecast', (tester) async {
+      await firstStart(tester);
+
+      Future<void> comeBack() async {
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        await settle(tester);
+      }
+
+      await comeBack();
+      expect(find.text(title), findsOneWidget, reason: 'still denied');
+
+      mockPermission = 'granted';
+      await comeBack();
+      expect(find.text(title), findsNothing);
+      expect(find.text('$mockCityName · Current location'), findsOneWidget);
+    });
+
+    testWidgets("an old default city's cached forecast doesn't hide the question",
+        (tester) async {
+      homeWidgetData['last_weather_update'] = mockTimestamp;
+      homeWidgetData['current_temperature_celsius'] = mockTemperature;
+      homeWidgetData['cached_city_name'] = 'Berlin';
+      homeWidgetData['cached_location_source'] = 'manual';
+      await firstStart(tester);
+      expect(find.text(title), findsOneWidget);
+      expect(find.textContaining('Berlin'), findsNothing);
+    });
+  });
+
   group('HomeScreen error state', () {
     testWidgets('shows error UI when no cached data and fetch fails',
         (tester) async {
-      // Override to simulate fetch failure. Location methods return null here,
-      // so the bridge falls back to the default location and the failing
-      // fetchWeather drives the error state.
+      // Override to simulate fetch failure for a saved city.
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(
         const MethodChannel('org.bortnik.meteogram/svg'),
         (MethodCall methodCall) async {
           if (methodCall.method == 'fetchWeather') {
             return false; // Simulate failure
+          }
+          if (methodCall.method == 'getWidgetData') {
+            return const {
+              'use_gps': false,
+              'saved_latitude': 50.45,
+              'saved_longitude': 30.52,
+            }[(methodCall.arguments as Map)['id']];
           }
           return null;
         },

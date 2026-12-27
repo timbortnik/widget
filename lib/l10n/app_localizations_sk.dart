@@ -136,6 +136,15 @@ class AppLocalizationsSk extends AppLocalizations {
   String get selectLocation => 'Vyberte umiestnenie';
 
   @override
+  String get chooseCity => 'Vyberte svoje mesto';
+
+  @override
+  String get locationUnavailable => 'Vaša poloha nie je dostupná';
+
+  @override
+  String get useMyLocation => 'Použiť moju polohu';
+
+  @override
   String get searchCityHint => 'Hľadať mesto...';
 
   @override

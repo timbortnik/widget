@@ -131,6 +131,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get selectLocation => '选择位置';
 
   @override
+  String get chooseCity => '选择您的城市';
+
+  @override
+  String get locationUnavailable => '无法获取您的位置';
+
+  @override
+  String get useMyLocation => '使用我的位置';
+
+  @override
   String get searchCityHint => '搜索城市...';
 
   @override

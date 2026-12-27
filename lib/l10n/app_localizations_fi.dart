@@ -135,6 +135,15 @@ class AppLocalizationsFi extends AppLocalizations {
   String get selectLocation => 'Valitse sijainti';
 
   @override
+  String get chooseCity => 'Valitse kaupunkisi';
+
+  @override
+  String get locationUnavailable => 'Sijaintisi ei ole saatavilla';
+
+  @override
+  String get useMyLocation => 'Käytä sijaintiani';
+
+  @override
   String get searchCityHint => 'Hae kaupunkia...';
 
   @override

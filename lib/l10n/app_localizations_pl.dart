@@ -135,6 +135,15 @@ class AppLocalizationsPl extends AppLocalizations {
   String get selectLocation => 'Wybierz lokalizację';
 
   @override
+  String get chooseCity => 'Wybierz swoje miasto';
+
+  @override
+  String get locationUnavailable => 'Twoja lokalizacja jest niedostępna';
+
+  @override
+  String get useMyLocation => 'Użyj mojej lokalizacji';
+
+  @override
   String get searchCityHint => 'Szukaj miasta...';
 
   @override

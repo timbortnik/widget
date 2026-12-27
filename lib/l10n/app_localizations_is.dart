@@ -134,6 +134,15 @@ class AppLocalizationsIs extends AppLocalizations {
   String get selectLocation => 'Veldu staðsetningu';
 
   @override
+  String get chooseCity => 'Veldu borgina þína';
+
+  @override
+  String get locationUnavailable => 'Staðsetning þín er ekki tiltæk';
+
+  @override
+  String get useMyLocation => 'Nota staðsetningu mína';
+
+  @override
   String get searchCityHint => 'Leita að borg...';
 
   @override

@@ -134,6 +134,15 @@ class AppLocalizationsNo extends AppLocalizations {
   String get selectLocation => 'Velg plassering';
 
   @override
+  String get chooseCity => 'Velg byen din';
+
+  @override
+  String get locationUnavailable => 'Posisjonen din er ikke tilgjengelig';
+
+  @override
+  String get useMyLocation => 'Bruk min posisjon';
+
+  @override
   String get searchCityHint => 'Søk by...';
 
   @override

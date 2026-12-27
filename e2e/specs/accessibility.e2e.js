@@ -15,8 +15,8 @@ const ids = require('../a11y_ids');
 
 const byId = (id) => driver.$({ resourceId: id });
 
-// Cold CI emulator: the success screen only appears after weather loads (location
-// has a ~15s fallback timeout + fetch + render), so wait generously.
+// Cold CI emulator: the success screen only appears after weather loads, so wait
+// generously.
 const READY = 60000;
 // The charts render natively after the rest of the home screen; allow for that.
 const CHARTS = 15000;

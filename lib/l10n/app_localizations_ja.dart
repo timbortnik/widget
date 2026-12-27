@@ -132,6 +132,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get selectLocation => '場所を選択';
 
   @override
+  String get chooseCity => '都市を選択してください';
+
+  @override
+  String get locationUnavailable => '現在地を取得できません';
+
+  @override
+  String get useMyLocation => '現在地を使用';
+
+  @override
   String get searchCityHint => '都市を検索...';
 
   @override

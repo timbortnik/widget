@@ -132,6 +132,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get selectLocation => '위치 선택';
 
   @override
+  String get chooseCity => '도시를 선택하세요';
+
+  @override
+  String get locationUnavailable => '현재 위치를 확인할 수 없습니다';
+
+  @override
+  String get useMyLocation => '내 위치 사용';
+
+  @override
   String get searchCityHint => '도시 검색...';
 
   @override

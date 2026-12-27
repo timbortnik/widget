@@ -23,7 +23,7 @@ app populates via Flutter `Semantics`, see `lib/a11y_ids.dart`), taps with
 With the emulator booted and the apk built:
 
 ```bash
-bash e2e/run-ci.sh            # what CI runs: logcat to e2e/logcat.txt, GPS fix, specs
+bash e2e/run-ci.sh            # what CI runs: logcat to e2e/logcat.txt, specs
 # or just the specs:
 cd e2e && node --test-reporter=spec e2e.js
 ```
@@ -35,9 +35,11 @@ build with `APP_PATH=/abs/path/to.apk`; with several devices attached, pick one 
 ## Specs
 
 `e2e.js` is the entry point: it installs and launches the app once (`driver.js`:
-app under test, screenshots into `artifacts/`) and runs both specs against it, so
+app under test, screenshots into `artifacts/`) and runs all specs against it, so
 weather is fetched once per run.
 
+- `specs/first_start.e2e.js` — no location available: the app asks for a city, choosing one
+  shows its forecast. Runs first; the others need the city.
 - `specs/home_happy_path.e2e.js` — launch + core navigation (location/theme sheets).
 - `specs/accessibility.e2e.js` — black-box ADA: every control exposes a
   `content-desc` and is ≥ 48dp. Inline attribution links are size-exempt

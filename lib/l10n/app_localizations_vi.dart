@@ -136,6 +136,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get selectLocation => 'Chọn vị trí';
 
   @override
+  String get chooseCity => 'Chọn thành phố của bạn';
+
+  @override
+  String get locationUnavailable => 'Không xác định được vị trí của bạn';
+
+  @override
+  String get useMyLocation => 'Dùng vị trí của tôi';
+
+  @override
   String get searchCityHint => 'Tìm thành phố...';
 
   @override

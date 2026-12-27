@@ -226,6 +226,21 @@
     "description": "Title for location selection dialog"
   },
 
+  "chooseCity": "Choose your city",
+  "@chooseCity": {
+    "description": "Title of the home screen while no location is known, above the city search field"
+  },
+
+  "locationUnavailable": "Your location isn't available",
+  "@locationUnavailable": {
+    "description": "Why the app asks for a city: the device location is off, not allowed or not found. Shown under chooseCity"
+  },
+
+  "useMyLocation": "Use my location",
+  "@useMyLocation": {
+    "description": "Option under the city search while no location is known: use the device location instead of a city"
+  },
+
   "searchCityHint": "Search city...",
   "@searchCityHint": {
     "description": "Placeholder text in city search field"

@@ -5,11 +5,6 @@ import 'location_bridge.dart';
 import 'native_svg_service.dart';
 import 'widget_store.dart';
 
-/// Default fallback location (Berlin) when GPS is unavailable.
-const double kDefaultLatitude = 52.52;
-const double kDefaultLongitude = 13.405;
-const String kDefaultCity = 'Berlin';
-
 /// Service for getting device location.
 class LocationService {
   static const String _latKey = 'saved_latitude';
@@ -20,7 +15,7 @@ class LocationService {
 
   // Last location successfully resolved from GPS. Kept separate from the manual
   // [_latKey]/[_lonKey] so a revoked permission / disabled service / cold-start
-  // timeout falls back here (the user's real location) instead of Berlin.
+  // timeout falls back here (the user's real location).
   static const String _lastGpsLatKey = 'last_gps_latitude';
   static const String _lastGpsLonKey = 'last_gps_longitude';
   static const String _lastGpsCityKey = 'last_gps_city';
@@ -31,8 +26,9 @@ class LocationService {
   /// Create a LocationService with optional custom HTTP client.
   LocationService({http.Client? client}) : _client = client ?? http.Client();
 
-  /// Get the current location (GPS or saved).
-  Future<LocationData> getLocation() async {
+  /// Get the current location (GPS or saved), or null if it isn't known yet and
+  /// the user has to choose a city.
+  Future<LocationData?> getLocation() async {
     final useGps = await WidgetStore.getWidgetData<bool>(_useGpsKey) ?? true;
     if (useGps) {
       return _getGpsLocation();
@@ -43,12 +39,12 @@ class LocationService {
 
   /// Get location from GPS. When no fresh fix is available (services off,
   /// permission revoked, or timeout) it reuses the last GPS location we
-  /// resolved, and only falls back to the default (Berlin) if we never had one.
-  Future<LocationData> _getGpsLocation() async {
+  /// resolved, or returns null if we never had one.
+  Future<LocationData?> _getGpsLocation() async {
     // Check if location services are enabled
     final serviceEnabled = await LocationBridge.isLocationServiceEnabled();
     if (!serviceEnabled) {
-      return _lastGpsOrFallback();
+      return _getLastGpsLocation();
     }
 
     // Check permission, prompting once if it's merely denied
@@ -58,7 +54,7 @@ class LocationService {
     }
     if (permission != LocationPermissionStatus.granted) {
       // denied or deniedForever
-      return _lastGpsOrFallback();
+      return _getLastGpsLocation();
     }
 
     // Current position (native one-shot, low accuracy, 15s timeout). Returns null
@@ -74,25 +70,17 @@ class LocationService {
       return _toLocationData(lastPosition.latitude, lastPosition.longitude);
     }
 
-    // No fresh fix: prefer the last GPS location over the Berlin default.
-    return _lastGpsOrFallback();
-  }
-
-  /// Prefer the last GPS location we successfully resolved; otherwise the
-  /// default (Berlin). Used whenever a fresh GPS fix can't be obtained so a
-  /// transient outage doesn't bounce the user (and the widget cache) to Berlin.
-  Future<LocationData> _lastGpsOrFallback() async {
-    return await _getLastGpsLocation() ?? await _getFallbackLocation();
+    return _getLastGpsLocation();
   }
 
   /// Build a GPS [LocationData], resolving a city name via reverse geocoding
-  /// (with a test-location fallback for the emulator/Berlin).
+  /// (with a test-location fallback for the emulator).
   Future<LocationData> _toLocationData(double latitude, double longitude) async {
     String? city = await _getCityFromCoordinates(latitude, longitude);
     if (city == null || city.isEmpty) {
       city = _getTestCityName(latitude, longitude);
     }
-    // Remember this fix so a later GPS outage can reuse it instead of Berlin.
+    // Remember this fix so a later GPS outage can reuse it.
     await _saveLastGpsLocation(latitude, longitude, city);
     return LocationData(
       latitude: latitude,
@@ -127,16 +115,6 @@ class LocationService {
     );
   }
 
-  /// Get fallback location when GPS is unavailable.
-  Future<LocationData> _getFallbackLocation() async {
-    return LocationData(
-      latitude: kDefaultLatitude,
-      longitude: kDefaultLongitude,
-      source: LocationSource.manual,
-      city: kDefaultCity,
-    );
-  }
-
   /// Get city name from coordinates via native platform reverse geocoding.
   ///
   /// Uses the native android.location.Geocoder through our method channel
@@ -156,10 +134,6 @@ class LocationService {
     // Android emulator default location (Mountain View, CA)
     if ((lat - 37.4219983).abs() < 0.01 && (lon - (-122.084)).abs() < 0.01) {
       return 'Mountain View';
-    }
-    // Berlin fallback location
-    if ((lat - kDefaultLatitude).abs() < 0.01 && (lon - kDefaultLongitude).abs() < 0.01) {
-      return kDefaultCity;
     }
     return null;
   }
@@ -222,6 +196,12 @@ class LocationService {
       source: source,
       city: city,
     );
+  }
+
+  /// Whether device location can be used right now, without prompting.
+  Future<bool> hasGpsAccess() async {
+    return await LocationBridge.isLocationServiceEnabled() &&
+        await LocationBridge.checkPermission() == LocationPermissionStatus.granted;
   }
 
   /// Check that device location can be used, prompting for permission if needed.
