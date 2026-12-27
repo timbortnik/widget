@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "Vidžet se ne može ažurirati u pozadini. Dozvolite korištenje u pozadini u postavkama aplikacije.",
   "searchConnectionError": "Nije moguće pretraživati - provjerite vezu",
   "selectLocation": "Odaberite lokaciju",
+  "chooseCity": "Odaberite svoj grad",
   "searchCityHint": "Pretraži grad...",
   "clearSearch": "Obriši pretragu",
   "hourlyChartLabel": "Grafikon vremenske prognoze za 48 sati",

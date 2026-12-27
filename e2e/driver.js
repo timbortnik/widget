@@ -29,8 +29,8 @@ async function saveScreenshot(fileName, context) {
   }
 }
 
-// start() reinstalls the apk (fresh app data) with runtime permissions granted, so the
-// location dialog never blocks the run (the happy path stays off the GPS branch anyway).
+// start() reinstalls the apk (fresh app data) with location denied, so no system
+// dialog blocks the run and first_start.e2e.js can choose the city.
 // adb targets the only connected device, or $ANDROID_SERIAL.
 const driver = new Device({
   appPath: APP_PATH,

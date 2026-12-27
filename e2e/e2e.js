@@ -6,7 +6,9 @@ before(() => driver.start());
 beforeEach((t) => startTest(t.fullName));
 afterEach((t) => endTest(t.fullName, t.passed));
 
-// Both specs share ONE app install/launch = ONE weather fetch per job (instead of one
-// per spec). accessibility runs first; home_happy_path's theme switch is last.
+// All specs share ONE app install/launch = ONE weather fetch per job (instead of one
+// per spec). first_start chooses the city the others need; home_happy_path's theme
+// switch is last.
+require('./specs/first_start.e2e.js');
 require('./specs/accessibility.e2e.js');
 require('./specs/home_happy_path.e2e.js');

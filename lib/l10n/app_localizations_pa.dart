@@ -136,6 +136,9 @@ class AppLocalizationsPa extends AppLocalizations {
   String get selectLocation => 'ਟਿਕਾਣਾ ਚੁਣੋ';
 
   @override
+  String get chooseCity => 'ਆਪਣਾ ਸ਼ਹਿਰ ਚੁਣੋ';
+
+  @override
   String get searchCityHint => 'ਸ਼ਹਿਰ ਲੱਭੋ...';
 
   @override

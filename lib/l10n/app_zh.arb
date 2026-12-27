@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "小部件无法在后台更新。请在应用设置中允许后台使用。",
   "searchConnectionError": "无法搜索 - 请检查您的连接",
   "selectLocation": "选择位置",
+  "chooseCity": "选择您的城市",
   "searchCityHint": "搜索城市...",
   "clearSearch": "清除搜索",
   "hourlyChartLabel": "48小时天气预报图表",

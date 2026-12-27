@@ -135,6 +135,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get selectLocation => 'Изберете местоположение';
 
   @override
+  String get chooseCity => 'Изберете своя град';
+
+  @override
   String get searchCityHint => 'Търсене на град...';
 
   @override

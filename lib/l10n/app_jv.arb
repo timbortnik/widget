@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "Widget ora bisa nganyari ing latar mburi. Idinake panggunaan latar mburi ing setelan aplikasi.",
   "searchConnectionError": "Ora bisa nggoleki - priksa sambungan",
   "selectLocation": "Pilih lokasi",
+  "chooseCity": "Pilih kutha sampeyan",
   "searchCityHint": "Goleki kutha...",
   "clearSearch": "Busak panggolekan",
   "hourlyChartLabel": "Bagan ramalan cuaca 48 jam",

@@ -276,7 +276,7 @@ adb logcat | grep -i "Error inflating"
 1. **RemoteViews errors** - Check logcat for "Class not allowed to be inflated"
 2. **Widget not updating** - Ensure `WidgetStore.updateWidget()` called with correct provider names
 3. **SVG not rendering** - Check logcat for AndroidSVG errors, validate SVG string
-4. **Location timeout** - Has 15s timeout with Berlin fallback
+4. **Location timeout** - Has 15s timeout, then the last GPS location; if there is none, the app asks for a city
 5. **Null API values** - Use `?.toDouble() ?? 0.0` pattern for nullable JSON
 6. **Implicit broadcasts** - Android 8.0+ requires runtime receiver registration (not manifest)
 7. **Event staleness** - Widget checks `last_weather_update` timestamp (15 min threshold)

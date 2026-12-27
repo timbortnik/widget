@@ -15,6 +15,8 @@ class A11yIds {
 
   // Home screen
   static const String homeRetryButton = 'home_retry_button';
+  // Button shown instead of the forecast while no location is known.
+  static const String homeChooseCityButton = 'home_choose_city_button';
   static const String homeThemeButton = 'home_theme_button';
   static const String homeLocationSelector = 'home_location_selector';
   static const String homeOpenMeteoLink = 'home_open_meteo_link';

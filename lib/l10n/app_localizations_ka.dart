@@ -135,6 +135,9 @@ class AppLocalizationsKa extends AppLocalizations {
   String get selectLocation => 'აირჩიეთ მდებარეობა';
 
   @override
+  String get chooseCity => 'აირჩიეთ თქვენი ქალაქი';
+
+  @override
   String get searchCityHint => 'მოძებნე ქალაქი...';
 
   @override

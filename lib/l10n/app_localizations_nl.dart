@@ -136,6 +136,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get selectLocation => 'Selecteer locatie';
 
   @override
+  String get chooseCity => 'Kies je stad';
+
+  @override
   String get searchCityHint => 'Zoek stad...';
 
   @override

@@ -83,6 +83,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   bool _loading = true;
   String? _error;
   LocationSource _locationSource = LocationSource.gps;
+  // No location is known (e.g. permission denied on the first start), so the
+  // user is asked for a city instead of being shown someone else's weather.
+  bool _needsLocation = false;
+  // The location picker has opened by itself; after that it's up to the user.
+  bool _locationPickerOffered = false;
   static const double _chartAspectRatio = 2.0; // Fixed 2:1 for in-app display
   Brightness? _lastRenderedBrightness; // Track theme for re-render on change
   bool _isUpdatingWidget = false; // Prevents concurrent widget updates
@@ -213,7 +218,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// Refresh weather data if stale (>15 min old) or redraw on half-hour boundary.
   /// Called periodically by _refreshTimer and on first build.
   void _refreshIfStale() {
-    if (_weatherFetchedAt == null || _loading) return;
+    // Without a location a refresh would only ask for the permission again.
+    if (_weatherFetchedAt == null || _loading || _needsLocation) return;
 
     final now = DateTime.now();
     // The "now" indicator snaps to nearest hour at :30
@@ -246,6 +252,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       _checkBackgroundRestriction();
       // ...or from adding or removing a widget
       _checkWidgetPlacement();
+      // ...or from allowing location
+      _loadWeatherIfLocationAllowed();
     } else if (state == AppLifecycleState.paused) {
       // The dialog leaves the app visible, so the user has gone elsewhere, e.g.
       // to the home screen to place the widget by hand. Don't send them there
@@ -253,6 +261,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       _addingWidget = false;
       // App going to background - update widget with fresh chart
       _updateWidgetOnBackground();
+    }
+  }
+
+  /// Leave the "choose your city" state once device location can be used.
+  Future<void> _loadWeatherIfLocationAllowed() async {
+    if (_needsLocation && await _locationService.hasGpsAccess() && mounted) {
+      await _loadWeather();
     }
   }
 
@@ -402,6 +417,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
     try {
       final location = await _locationService.getLocation();
+      if (!mounted) return;
+      _needsLocation = location == null;
+      if (location == null) {
+        setState(() {
+          _loading = false;
+          _error = null;
+        });
+        if (!_locationPickerOffered) {
+          _locationPickerOffered = true;
+          _showLocationPicker();
+        }
+        return;
+      }
 
       // Fetch weather via native Kotlin HTTP client
       final success = await NativeSvgService.fetchWeather(
@@ -599,6 +627,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           ],
         ),
       );
+    }
+
+    if (_needsLocation) {
+      return _buildChooseCity(l10n, colors);
     }
 
     if (_error != null) {
@@ -1164,6 +1196,57 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
   }
 
+  /// Shown instead of the forecast while no location is known.
+  Widget _buildChooseCity(AppLocalizations l10n, MeteogramColors colors) {
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: colors.cardBackground,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Icon(
+                Icons.location_city_rounded,
+                size: 56,
+                color: colors.secondaryText,
+              ),
+            ),
+            const SizedBox(height: 24),
+            Text(
+              l10n.chooseCity,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: colors.primaryText,
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 32),
+            _identified(
+              A11yIds.homeChooseCityButton,
+              FilledButton.icon(
+                onPressed: _showLocationPicker,
+                icon: const Icon(Icons.search_rounded),
+                label: Text(l10n.selectLocation),
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
+              button: true,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   void _showLocationPicker() {
     final colors = MeteogramColors.of(context, nativeColors: _getNativeColorsForTheme(context));
     final locale = Localizations.localeOf(context);
@@ -1179,7 +1262,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       useSafeArea: true,
       builder: (context) => _LocationPickerSheet(
         locationService: _locationService,
-        currentSource: _locationSource,
+        currentSource: _needsLocation ? null : _locationSource,
         currentLocationName: _locationName,
         colors: colors,
         languageCode: locale.languageCode,
@@ -1373,7 +1456,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 /// Location picker bottom sheet with search functionality.
 class _LocationPickerSheet extends StatefulWidget {
   final LocationService locationService;
-  final LocationSource currentSource;
+  final LocationSource? currentSource; // null while no location is known
   final String? currentLocationName;
   final MeteogramColors colors;
   final String languageCode;

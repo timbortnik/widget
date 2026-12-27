@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "Tiện ích không thể cập nhật trong nền. Cho phép sử dụng trong nền trong cài đặt ứng dụng.",
   "searchConnectionError": "Không thể tìm kiếm - kiểm tra kết nối của bạn",
   "selectLocation": "Chọn vị trí",
+  "chooseCity": "Chọn thành phố của bạn",
   "searchCityHint": "Tìm thành phố...",
   "clearSearch": "Xóa tìm kiếm",
   "hourlyChartLabel": "Biểu đồ dự báo thời tiết 48 giờ",

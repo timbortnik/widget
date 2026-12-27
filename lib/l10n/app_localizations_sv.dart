@@ -135,6 +135,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get selectLocation => 'Välj plats';
 
   @override
+  String get chooseCity => 'Välj din stad';
+
+  @override
   String get searchCityHint => 'Sök stad...';
 
   @override

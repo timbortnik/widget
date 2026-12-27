@@ -135,6 +135,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get selectLocation => 'Valitse sijainti';
 
   @override
+  String get chooseCity => 'Valitse kaupunkisi';
+
+  @override
   String get searchCityHint => 'Hae kaupunkia...';
 
   @override

@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "Græjan getur ekki uppfærst í bakgrunni. Leyfðu notkun í bakgrunni í stillingum forrits.",
   "searchConnectionError": "Ekki tókst að leita - athugaðu tengingu",
   "selectLocation": "Veldu staðsetningu",
+  "chooseCity": "Veldu borgina þína",
   "searchCityHint": "Leita að borg...",
   "clearSearch": "Hreinsa leit",
   "hourlyChartLabel": "Veðurspárit fyrir 48 klukkustundir",

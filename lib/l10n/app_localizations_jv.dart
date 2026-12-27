@@ -135,6 +135,9 @@ class AppLocalizationsJv extends AppLocalizations {
   String get selectLocation => 'Pilih lokasi';
 
   @override
+  String get chooseCity => 'Pilih kutha sampeyan';
+
+  @override
   String get searchCityHint => 'Goleki kutha...';
 
   @override

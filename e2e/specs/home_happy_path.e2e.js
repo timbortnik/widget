@@ -9,10 +9,9 @@ const ids = require('../a11y_ids');
 
 const byId = (id) => driver.$({ resourceId: id });
 
-// The home (success) screen only renders once weather has loaded. On a cold CI
-// emulator with no cached data that means waiting out location resolution (up to
-// a 15s fallback timeout) plus the fetch + first render — so allow generous time
-// and ALWAYS wait for an element before acting on it.
+// The home (success) screen only renders once weather has loaded, which is slow on a
+// cold CI emulator — so allow generous time and ALWAYS wait for an element before
+// acting on it.
 const READY = 60000;
 // How long a presence check retries before failing; at least one UI dump always runs.
 const CHECK = 2000;

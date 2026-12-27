@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "Widgetul nu se poate actualiza în fundal. Permiteți utilizarea în fundal din setările aplicației.",
   "searchConnectionError": "Nu se poate căuta - verificați conexiunea",
   "selectLocation": "Selectați locația",
+  "chooseCity": "Alegeți orașul dvs.",
   "searchCityHint": "Căutați oraș...",
   "clearSearch": "Șterge căutarea",
   "hourlyChartLabel": "Grafic cu prognoza meteo pe 48 de ore",

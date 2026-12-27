@@ -131,7 +131,9 @@ Device location handling with fallback. Responsibilities:
 **Location Resolution Order:**
 1. GPS position → reverse geocode for localized city name
 2. Last known GPS position → reverse geocode
-3. Default fallback: Berlin (52.52, 13.405)
+3. Last location resolved from GPS earlier (`last_gps_*`)
+4. None (`null`): the home screen opens the location picker once, then shows "Choose your city"
+   until a city is picked or location is allowed
 
 All city names are localized via reverse geocoding based on device locale.
 

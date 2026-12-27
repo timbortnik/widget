@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "Widgeten kan inte uppdateras i bakgrunden. Tillåt bakgrundsanvändning i appinställningar.",
   "searchConnectionError": "Kan inte söka - kontrollera anslutningen",
   "selectLocation": "Välj plats",
+  "chooseCity": "Välj din stad",
   "searchCityHint": "Sök stad...",
   "clearSearch": "Rensa sökning",
   "hourlyChartLabel": "48-timmars väderprognosdiagram",

@@ -136,6 +136,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get selectLocation => 'Konum seçin';
 
   @override
+  String get chooseCity => 'Şehrinizi seçin';
+
+  @override
   String get searchCityHint => 'Şehir ara...';
 
   @override

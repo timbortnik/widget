@@ -136,6 +136,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get selectLocation => 'অবস্থান নির্বাচন করুন';
 
   @override
+  String get chooseCity => 'আপনার শহর বেছে নিন';
+
+  @override
   String get searchCityHint => 'শহর খুঁজুন...';
 
   @override

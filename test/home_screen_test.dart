@@ -342,6 +342,9 @@ void main() {
       homeWidgetData['current_temperature_celsius'] = mockTemperature;
       homeWidgetData['cached_city_name'] = mockCityName;
       homeWidgetData['cached_location_source'] = mockLocationSource;
+      homeWidgetData['last_gps_latitude'] = 52.52;
+      homeWidgetData['last_gps_longitude'] = 13.405;
+      homeWidgetData['last_gps_city'] = mockCityName;
 
       await tester.pumpWidget(createTestApp());
       await tester.pump(const Duration(milliseconds: 500));
@@ -725,18 +728,114 @@ void main() {
     });
   });
 
+  group('HomeScreen without a location', () {
+    const title = 'Choose your city';
+    const picker = 'Select Location';
+    final pickerSheet = find.byType(BottomSheet);
+
+    Future<void> settle(WidgetTester tester) async {
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+    }
+
+    Future<void> firstStart(WidgetTester tester) async {
+      mockPermission = 'denied';
+      mockPlacement = 'canPin';
+      await tester.pumpWidget(createTestApp());
+      await settle(tester);
+    }
+
+    Future<void> dismissPicker(WidgetTester tester) async {
+      await tester.tapAt(const Offset(5, 5));
+      await settle(tester);
+      expect(pickerSheet, findsNothing);
+    }
+
+    testWidgets('opens the picker by itself, with nothing marked as current', (tester) async {
+      await firstStart(tester);
+      expect(pickerSheet, findsOneWidget);
+      expect(find.descendant(of: pickerSheet, matching: find.byIcon(Icons.check)), findsNothing);
+    });
+
+    testWidgets('closing the picker asks for a city, without weather or widget offer',
+        (tester) async {
+      await firstStart(tester);
+      await dismissPicker(tester);
+
+      expect(find.text(title), findsOneWidget);
+      expect(find.text('Add the forecast to your home screen'), findsNothing);
+      expect(homeWidgetData, isNot(contains('last_weather_update')));
+
+      await tester.tap(find.text(picker));
+      await settle(tester);
+      expect(pickerSheet, findsOneWidget);
+    });
+
+    testWidgets('choosing a city shows its forecast and the widget offer', (tester) async {
+      homeWidgetData['recent_cities'] = jsonEncode([
+        {'name': 'Kyiv', 'country': 'Ukraine', 'latitude': 50.45, 'longitude': 30.52},
+      ]);
+      await firstStart(tester);
+      await tester.tap(find.text('Kyiv'));
+      await settle(tester);
+
+      expect(find.text(title), findsNothing);
+      expect(find.text('Kyiv · Manual'), findsOneWidget);
+      expect(find.text('Add the forecast to your home screen'), findsOneWidget);
+    });
+
+    testWidgets('coming back with location allowed shows the forecast', (tester) async {
+      await firstStart(tester);
+      await dismissPicker(tester);
+
+      Future<void> comeBack() async {
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        await settle(tester);
+      }
+
+      // Still denied: neither asks again nor reopens the picker.
+      await comeBack();
+      expect(find.text(title), findsOneWidget);
+      expect(pickerSheet, findsNothing);
+
+      mockPermission = 'granted';
+      await comeBack();
+      expect(find.text(title), findsNothing);
+      expect(find.text('$mockCityName · Current location'), findsOneWidget);
+    });
+
+    testWidgets("an old default city's cached forecast doesn't hide the question",
+        (tester) async {
+      homeWidgetData['last_weather_update'] = mockTimestamp;
+      homeWidgetData['current_temperature_celsius'] = mockTemperature;
+      homeWidgetData['cached_city_name'] = 'Berlin';
+      homeWidgetData['cached_location_source'] = 'manual';
+      await firstStart(tester);
+      await dismissPicker(tester);
+      expect(find.text(title), findsOneWidget);
+      expect(find.textContaining('Berlin'), findsNothing);
+    });
+  });
+
   group('HomeScreen error state', () {
     testWidgets('shows error UI when no cached data and fetch fails',
         (tester) async {
-      // Override to simulate fetch failure. Location methods return null here,
-      // so the bridge falls back to the default location and the failing
-      // fetchWeather drives the error state.
+      // Override to simulate fetch failure for a saved city.
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(
         const MethodChannel('org.bortnik.meteogram/svg'),
         (MethodCall methodCall) async {
           if (methodCall.method == 'fetchWeather') {
             return false; // Simulate failure
+          }
+          if (methodCall.method == 'getWidgetData') {
+            return const {
+              'use_gps': false,
+              'saved_latitude': 50.45,
+              'saved_longitude': 30.52,
+            }[(methodCall.arguments as Map)['id']];
           }
           return null;
         },

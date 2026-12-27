@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "Widget arka planda güncellenemiyor. Uygulama ayarlarından arka plan kullanımına izin verin.",
   "searchConnectionError": "Arama yapılamıyor - bağlantınızı kontrol edin",
   "selectLocation": "Konum seçin",
+  "chooseCity": "Şehrinizi seçin",
   "searchCityHint": "Şehir ara...",
   "clearSearch": "Aramayı temizle",
   "hourlyChartLabel": "48 saatlik hava durumu tahmin grafiği",

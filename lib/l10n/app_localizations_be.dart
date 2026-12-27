@@ -135,6 +135,9 @@ class AppLocalizationsBe extends AppLocalizations {
   String get selectLocation => 'Выбраць месца';
 
   @override
+  String get chooseCity => 'Выберыце свой горад';
+
+  @override
   String get searchCityHint => 'Пошук горада...';
 
   @override

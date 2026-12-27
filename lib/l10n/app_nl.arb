@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "De widget kan niet op de achtergrond bijwerken. Sta achtergrondgebruik toe via app-instellingen.",
   "searchConnectionError": "Kan niet zoeken - controleer je verbinding",
   "selectLocation": "Selecteer locatie",
+  "chooseCity": "Kies je stad",
   "searchCityHint": "Zoek stad...",
   "clearSearch": "Zoekopdracht wissen",
   "hourlyChartLabel": "Weersverwachtingsgrafiek van 48 uur",

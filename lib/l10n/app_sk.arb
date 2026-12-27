@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "Miniaplikácia sa nemôže aktualizovať na pozadí. Povoľte používanie na pozadí v nastaveniach aplikácie.",
   "searchConnectionError": "Nie je možné vyhľadávať - skontrolujte pripojenie",
   "selectLocation": "Vyberte umiestnenie",
+  "chooseCity": "Vyberte svoje mesto",
   "searchCityHint": "Hľadať mesto...",
   "clearSearch": "Vymazať vyhľadávanie",
   "hourlyChartLabel": "Graf predpovede počasia na 48 hodín",

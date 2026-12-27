@@ -136,6 +136,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get selectLocation => 'Sélectionner un lieu';
 
   @override
+  String get chooseCity => 'Choisissez votre ville';
+
+  @override
   String get searchCityHint => 'Rechercher une ville...';
 
   @override

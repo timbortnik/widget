@@ -382,6 +382,12 @@ abstract class AppLocalizations {
   /// **'Select Location'**
   String get selectLocation;
 
+  /// Title of the home screen while no location is known, above a button that opens the location picker
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your city'**
+  String get chooseCity;
+
   /// Placeholder text in city search field
   ///
   /// In en, this message translates to:

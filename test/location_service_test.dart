@@ -592,20 +592,6 @@ void main() {
     });
   });
 
-  group('Default location constants', () {
-    test('default latitude is Berlin', () {
-      expect(kDefaultLatitude, closeTo(52.52, 0.01));
-    });
-
-    test('default longitude is Berlin', () {
-      expect(kDefaultLongitude, closeTo(13.405, 0.01));
-    });
-
-    test('default city is Berlin', () {
-      expect(kDefaultCity, 'Berlin');
-    });
-  });
-
   group('LocationService retry with fallback language', () {
     test('retries with default language when detected language returns no results', () async {
       int requestCount = 0;
@@ -740,7 +726,7 @@ void main() {
       mockCurrentPosition = {'latitude': 50.45, 'longitude': 30.52};
       mockGeocodeCity = 'Kyiv';
 
-      final location = await newService().getLocation();
+      final location = (await newService().getLocation())!;
 
       expect(location.source, LocationSource.gps);
       expect(location.city, 'Kyiv');
@@ -749,7 +735,7 @@ void main() {
       expect(homeWidgetData['last_gps_city'], 'Kyiv');
     });
 
-    test('reuses last GPS location when permission is revoked (not Berlin)', () async {
+    test('reuses last GPS location when permission is revoked', () async {
       // First, a successful fix stores the GPS location.
       mockCurrentPosition = {'latitude': 50.45, 'longitude': 30.52};
       mockGeocodeCity = 'Kyiv';
@@ -760,13 +746,12 @@ void main() {
       mockCurrentPosition = null;
       mockLastKnownPosition = null;
 
-      final location = await newService().getLocation();
+      final location = (await newService().getLocation())!;
 
       expect(location.latitude, closeTo(50.45, 0.001));
       expect(location.longitude, closeTo(30.52, 0.001));
       expect(location.city, 'Kyiv');
       expect(location.source, LocationSource.gps);
-      expect(location.latitude, isNot(closeTo(kDefaultLatitude, 0.001)));
     });
 
     test('reuses last GPS location when location services are disabled', () async {
@@ -777,7 +762,7 @@ void main() {
       mockServiceEnabled = false;
       mockCurrentPosition = null;
 
-      final location = await newService().getLocation();
+      final location = (await newService().getLocation())!;
 
       expect(location.latitude, closeTo(50.45, 0.001));
       expect(location.source, LocationSource.gps);
@@ -792,21 +777,22 @@ void main() {
       mockCurrentPosition = null;
       mockLastKnownPosition = null;
 
-      final location = await newService().getLocation();
+      final location = (await newService().getLocation())!;
 
       expect(location.latitude, closeTo(50.45, 0.001));
       expect(location.source, LocationSource.gps);
     });
 
-    test('falls back to Berlin when no GPS location was ever stored', () async {
+    test('is unknown when no GPS location was ever stored', () async {
+      mockCurrentPosition = null;
+      mockLastKnownPosition = null;
+      expect(await newService().getLocation(), isNull, reason: 'no fix');
+
       mockPermission = 'deniedForever';
+      expect(await newService().getLocation(), isNull, reason: 'permission denied');
 
-      final location = await newService().getLocation();
-
-      expect(location.latitude, closeTo(kDefaultLatitude, 0.001));
-      expect(location.longitude, closeTo(kDefaultLongitude, 0.001));
-      expect(location.city, kDefaultCity);
-      expect(location.source, LocationSource.manual);
+      mockServiceEnabled = false;
+      expect(await newService().getLocation(), isNull, reason: 'location off');
     });
   });
 

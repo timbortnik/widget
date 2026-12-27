@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "Das Widget kann sich im Hintergrund nicht aktualisieren. Hintergrundnutzung in App-Einstellungen erlauben.",
   "searchConnectionError": "Suche fehlgeschlagen - Verbindung prüfen",
   "selectLocation": "Standort auswählen",
+  "chooseCity": "Wähle deine Stadt",
   "searchCityHint": "Stadt suchen...",
   "clearSearch": "Suche löschen",
   "hourlyChartLabel": "48-Stunden-Wettervorhersage-Diagramm",

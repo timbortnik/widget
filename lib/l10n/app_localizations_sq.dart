@@ -136,6 +136,9 @@ class AppLocalizationsSq extends AppLocalizations {
   String get selectLocation => 'Zgjidhni vendndodhjen';
 
   @override
+  String get chooseCity => 'Zgjidhni qytetin tuaj';
+
+  @override
   String get searchCityHint => 'Kërko qytet...';
 
   @override

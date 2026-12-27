@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "Le widget ne peut pas se mettre à jour en arrière-plan. Autoriser l'utilisation en arrière-plan dans les paramètres de l'application.",
   "searchConnectionError": "Recherche impossible - vérifiez votre connexion",
   "selectLocation": "Sélectionner un lieu",
+  "chooseCity": "Choisissez votre ville",
   "searchCityHint": "Rechercher une ville...",
   "clearSearch": "Effacer la recherche",
   "hourlyChartLabel": "Graphique des prévisions météo sur 48 heures",

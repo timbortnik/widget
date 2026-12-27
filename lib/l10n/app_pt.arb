@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "O widget não pode ser atualizado em segundo plano. Permita o uso em segundo plano nas configurações do app.",
   "searchConnectionError": "Não foi possível pesquisar - verifique sua conexão",
   "selectLocation": "Selecionar local",
+  "chooseCity": "Escolha sua cidade",
   "searchCityHint": "Pesquisar cidade...",
   "clearSearch": "Limpar pesquisa",
   "hourlyChartLabel": "Gráfico de previsão do tempo de 48 horas",

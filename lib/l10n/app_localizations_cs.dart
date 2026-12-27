@@ -135,6 +135,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get selectLocation => 'Vyberte umístění';
 
   @override
+  String get chooseCity => 'Vyberte své město';
+
+  @override
   String get searchCityHint => 'Hledat město...';
 
   @override

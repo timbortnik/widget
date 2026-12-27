@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "Miniaplikacioni nuk mund të përditësohet në sfond. Lejoni përdorimin në sfond në cilësimet e aplikacionit.",
   "searchConnectionError": "Nuk mund të kërkoj - kontrolloni lidhjen",
   "selectLocation": "Zgjidhni vendndodhjen",
+  "chooseCity": "Zgjidhni qytetin tuaj",
   "searchCityHint": "Kërko qytet...",
   "clearSearch": "Pastro kërkimin",
   "hourlyChartLabel": "Grafiku i parashikimit të motit për 48 orë",

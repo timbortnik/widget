@@ -132,6 +132,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get selectLocation => '場所を選択';
 
   @override
+  String get chooseCity => '都市を選択してください';
+
+  @override
   String get searchCityHint => '都市を検索...';
 
   @override

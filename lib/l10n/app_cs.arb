@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "Widget se nemůže aktualizovat na pozadí. Povolte využití na pozadí v nastavení aplikace.",
   "searchConnectionError": "Nelze vyhledávat - zkontrolujte připojení",
   "selectLocation": "Vyberte umístění",
+  "chooseCity": "Vyberte své město",
   "searchCityHint": "Hledat město...",
   "clearSearch": "Vymazat hledání",
   "hourlyChartLabel": "Graf předpovědi počasí na 48 hodin",

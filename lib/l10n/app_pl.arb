@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "Widżet nie może aktualizować się w tle. Zezwól na używanie w tle w ustawieniach aplikacji.",
   "searchConnectionError": "Nie można wyszukać - sprawdź połączenie",
   "selectLocation": "Wybierz lokalizację",
+  "chooseCity": "Wybierz swoje miasto",
   "searchCityHint": "Szukaj miasta...",
   "clearSearch": "Wyczyść wyszukiwanie",
   "hourlyChartLabel": "Wykres prognozy pogody na 48 godzin",

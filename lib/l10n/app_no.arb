@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "Modulen kan ikke oppdateres i bakgrunnen. Tillat bakgrunnsbruk i appinnstillinger.",
   "searchConnectionError": "Kan ikke søke - sjekk tilkoblingen",
   "selectLocation": "Velg plassering",
+  "chooseCity": "Velg byen din",
   "searchCityHint": "Søk by...",
   "clearSearch": "Tøm søk",
   "hourlyChartLabel": "48-timers værvarseldiagram",

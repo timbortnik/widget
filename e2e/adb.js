@@ -90,7 +90,8 @@ class Device {
     this.snapshot = null; // parsed nodes of the last dump; null after any tap/back
   }
 
-  // Fresh install with runtime permissions granted, then launch.
+  // Fresh install with location denied for good, then launch: the app gets no system
+  // dialog and no GPS fix, so every run starts at the city search.
   async start() {
     // The specs match English labels ("48-hour", "7-day"); fail clearly on another locale.
     const locale =
@@ -102,8 +103,11 @@ class Device {
       .split(/\r?\n/)
       .includes(`package:${this.appPackage}`);
     if (installed) await adb(['uninstall', this.appPackage]);
-    const install = await adb(['install', '-g', this.appPath]);
+    const install = await adb(['install', this.appPath]);
     if (!install.includes('Success')) throw new Error(`Install failed:\n${install}`);
+
+    await adb(['shell', 'pm', 'set-permission-flags', this.appPackage,
+      'android.permission.ACCESS_COARSE_LOCATION', 'user-fixed']);
 
     const density = await adb(['shell', 'wm', 'density']);
     const dpi = /Override density: (\d+)/.exec(density) || /Physical density: (\d+)/.exec(density);
@@ -151,6 +155,15 @@ class Device {
     this.snapshot = null;
     await adb(['shell', 'input', 'keyevent', 'KEYCODE_BACK']);
     await this.onAction('back');
+  }
+
+  // Types into the focused field. Letters and digits only: `input text` runs in the
+  // device shell, where anything else would need escaping.
+  async type(text) {
+    if (!/^[a-z0-9]+$/i.test(text)) throw new Error(`Cannot type "${text}"`);
+    this.snapshot = null;
+    await adb(['shell', 'input', 'text', text]);
+    await this.onAction('type');
   }
 
   // Swipes half a screen: 'down' brings content from below into view, 'up' the reverse.

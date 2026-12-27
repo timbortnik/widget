@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "Віджэт не можа абнаўляцца ў фоне. Дазвольце фонавае выкарыстанне ў наладах праграмы.",
   "searchConnectionError": "Немагчыма шукаць - праверце падключэнне",
   "selectLocation": "Выбраць месца",
+  "chooseCity": "Выберыце свой горад",
   "searchCityHint": "Пошук горада...",
   "clearSearch": "Ачысціць пошук",
   "hourlyChartLabel": "Графік прагнозу надвор'я на 48 гадзін",

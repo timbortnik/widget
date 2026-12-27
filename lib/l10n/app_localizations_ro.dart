@@ -136,6 +136,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get selectLocation => 'Selectați locația';
 
   @override
+  String get chooseCity => 'Alegeți orașul dvs.';
+
+  @override
   String get searchCityHint => 'Căutați oraș...';
 
   @override

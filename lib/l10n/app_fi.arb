@@ -40,6 +40,7 @@
   "widgetBackgroundRestricted": "Widget ei voi päivittyä taustalla. Salli taustakäyttö sovelluksen asetuksista.",
   "searchConnectionError": "Haku epäonnistui - tarkista yhteys",
   "selectLocation": "Valitse sijainti",
+  "chooseCity": "Valitse kaupunkisi",
   "searchCityHint": "Hae kaupunkia...",
   "clearSearch": "Tyhjennä haku",
   "hourlyChartLabel": "48 tunnin sääennustekaavio",
