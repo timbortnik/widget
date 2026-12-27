@@ -41,6 +41,7 @@
   "searchConnectionError": "Αδυναμία αναζήτησης - ελέγξτε τη σύνδεση",
   "selectLocation": "Επιλογή τοποθεσίας",
   "chooseCity": "Επιλέξτε την πόλη σας",
+  "locationUnavailable": "Η τοποθεσία σας δεν είναι διαθέσιμη",
   "searchCityHint": "Αναζήτηση πόλης...",
   "clearSearch": "Εκκαθάριση αναζήτησης",
   "hourlyChartLabel": "Γράφημα πρόγνωσης καιρού 48 ωρών",

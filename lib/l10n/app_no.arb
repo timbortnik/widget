@@ -41,6 +41,7 @@
   "searchConnectionError": "Kan ikke søke - sjekk tilkoblingen",
   "selectLocation": "Velg plassering",
   "chooseCity": "Velg byen din",
+  "locationUnavailable": "Posisjonen din er ikke tilgjengelig",
   "searchCityHint": "Søk by...",
   "clearSearch": "Tøm søk",
   "hourlyChartLabel": "48-timers værvarseldiagram",

@@ -41,6 +41,7 @@
   "searchConnectionError": "Не може да се пребарува - проверете ја врската",
   "selectLocation": "Изберете локација",
   "chooseCity": "Изберете го вашиот град",
+  "locationUnavailable": "Вашата локација не е достапна",
   "searchCityHint": "Пребарај град...",
   "clearSearch": "Исчисти пребарување",
   "hourlyChartLabel": "Графикон со временска прогноза за 48 часа",

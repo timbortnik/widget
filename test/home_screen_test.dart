@@ -730,6 +730,7 @@ void main() {
 
   group('HomeScreen without a location', () {
     const title = 'Choose your city';
+    const reason = "Your location isn't available";
     const picker = 'Select Location';
     final pickerSheet = find.byType(BottomSheet);
 
@@ -752,10 +753,11 @@ void main() {
       expect(pickerSheet, findsNothing);
     }
 
-    testWidgets('opens the picker by itself, with nothing marked as current', (tester) async {
+    testWidgets('opens the picker by itself, saying why, with nothing marked as current', (tester) async {
       await firstStart(tester);
       expect(pickerSheet, findsOneWidget);
       expect(find.descendant(of: pickerSheet, matching: find.byIcon(Icons.check)), findsNothing);
+      expect(find.descendant(of: pickerSheet, matching: find.text(reason)), findsOneWidget);
     });
 
     testWidgets('closing the picker asks for a city, without weather or widget offer',
@@ -764,6 +766,7 @@ void main() {
       await dismissPicker(tester);
 
       expect(find.text(title), findsOneWidget);
+      expect(find.text(reason), findsOneWidget);
       expect(find.text('Add the forecast to your home screen'), findsNothing);
       expect(homeWidgetData, isNot(contains('last_weather_update')));
 
@@ -782,6 +785,10 @@ void main() {
 
       expect(find.text(title), findsNothing);
       expect(find.text('Kyiv · Manual'), findsOneWidget);
+      await tester.tap(find.text('Kyiv · Manual'));
+      await settle(tester);
+      expect(find.text(reason), findsNothing, reason: 'a city is known now');
+      await dismissPicker(tester);
       expect(find.text('Add the forecast to your home screen'), findsOneWidget);
     });
 

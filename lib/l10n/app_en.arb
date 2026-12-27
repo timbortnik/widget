@@ -231,6 +231,11 @@
     "description": "Title of the home screen while no location is known, above a button that opens the location picker"
   },
 
+  "locationUnavailable": "Your location isn't available",
+  "@locationUnavailable": {
+    "description": "Why the app asks for a city: the device location is off, not allowed or not found. Shown with chooseCity and in the location picker"
+  },
+
   "searchCityHint": "Search city...",
   "@searchCityHint": {
     "description": "Placeholder text in city search field"

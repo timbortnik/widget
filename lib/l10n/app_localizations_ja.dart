@@ -135,6 +135,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chooseCity => '都市を選択してください';
 
   @override
+  String get locationUnavailable => '現在地を取得できません';
+
+  @override
   String get searchCityHint => '都市を検索...';
 
   @override

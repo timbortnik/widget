@@ -38,7 +38,7 @@ build with `APP_PATH=/abs/path/to.apk`; with several devices attached, pick one 
 app under test, screenshots into `artifacts/`) and runs all specs against it, so
 weather is fetched once per run.
 
-- `specs/first_start.e2e.js` — location denied: the city search opens by itself, closing it
+- `specs/first_start.e2e.js` — no location available: the city search opens by itself, closing it
   asks for a city, choosing one shows its forecast. Runs first; the others need the city.
 - `specs/home_happy_path.e2e.js` — launch + core navigation (location/theme sheets).
 - `specs/accessibility.e2e.js` — black-box ADA: every control exposes a

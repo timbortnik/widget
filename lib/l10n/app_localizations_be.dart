@@ -138,6 +138,9 @@ class AppLocalizationsBe extends AppLocalizations {
   String get chooseCity => 'Выберыце свой горад';
 
   @override
+  String get locationUnavailable => 'Ваша месцазнаходжанне недаступнае';
+
+  @override
   String get searchCityHint => 'Пошук горада...';
 
   @override

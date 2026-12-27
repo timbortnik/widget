@@ -41,6 +41,7 @@
   "searchConnectionError": "تعذر البحث - تحقق من اتصالك",
   "selectLocation": "اختر الموقع",
   "chooseCity": "اختر مدينتك",
+  "locationUnavailable": "موقعك غير متاح",
   "searchCityHint": "ابحث عن مدينة...",
   "clearSearch": "مسح البحث",
   "hourlyChartLabel": "مخطط توقعات الطقس لمدة 48 ساعة",

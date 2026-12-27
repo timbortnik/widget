@@ -139,6 +139,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get chooseCity => 'Kies je stad';
 
   @override
+  String get locationUnavailable => 'Je locatie is niet beschikbaar';
+
+  @override
   String get searchCityHint => 'Zoek stad...';
 
   @override

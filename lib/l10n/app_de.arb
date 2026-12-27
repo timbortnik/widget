@@ -41,6 +41,7 @@
   "searchConnectionError": "Suche fehlgeschlagen - Verbindung prüfen",
   "selectLocation": "Standort auswählen",
   "chooseCity": "Wähle deine Stadt",
+  "locationUnavailable": "Dein Standort ist nicht verfügbar",
   "searchCityHint": "Stadt suchen...",
   "clearSearch": "Suche löschen",
   "hourlyChartLabel": "48-Stunden-Wettervorhersage-Diagramm",

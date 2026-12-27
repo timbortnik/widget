@@ -143,6 +143,7 @@
   "searchConnectionError": "Не вдалося знайти - перевірте підключення",
   "selectLocation": "Оберіть місце",
   "chooseCity": "Оберіть своє місто",
+  "locationUnavailable": "Ваше місцезнаходження недоступне",
   "searchCityHint": "Пошук міста...",
   "clearSearch": "Очистити пошук",
   "hourlyChartLabel": "Графік прогнозу погоди на 48 годин",

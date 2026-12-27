@@ -41,6 +41,7 @@
   "searchConnectionError": "खोज नहीं हो सकी - अपना कनेक्शन जांचें",
   "selectLocation": "स्थान चुनें",
   "chooseCity": "अपना शहर चुनें",
+  "locationUnavailable": "आपका स्थान उपलब्ध नहीं है",
   "searchCityHint": "शहर खोजें...",
   "clearSearch": "खोज साफ़ करें",
   "hourlyChartLabel": "48 घंटे का मौसम पूर्वानुमान चार्ट",

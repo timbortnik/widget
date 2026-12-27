@@ -139,6 +139,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get chooseCity => 'உங்கள் நகரத்தைத் தேர்ந்தெடுக்கவும்';
 
   @override
+  String get locationUnavailable => 'உங்கள் இருப்பிடம் கிடைக்கவில்லை';
+
+  @override
   String get searchCityHint => 'நகரத்தைத் தேடு...';
 
   @override

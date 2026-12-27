@@ -90,8 +90,10 @@ class Device {
     this.snapshot = null; // parsed nodes of the last dump; null after any tap/back
   }
 
-  // Fresh install with location denied for good, then launch: the app gets no system
-  // dialog and no GPS fix, so every run starts at the city search.
+  // Fresh install with runtime permissions granted, then launch. The app is never given a
+  // location, so every run starts at the city search instead of depending on a fix.
+  // Blocked per app with appops: denying permission needs a tap in the system dialog, and
+  // switching the device's location off brings up a Google Play services dialog.
   async start() {
     // The specs match English labels ("48-hour", "7-day"); fail clearly on another locale.
     const locale =
@@ -103,11 +105,10 @@ class Device {
       .split(/\r?\n/)
       .includes(`package:${this.appPackage}`);
     if (installed) await adb(['uninstall', this.appPackage]);
-    const install = await adb(['install', this.appPath]);
+    const install = await adb(['install', '-g', this.appPath]);
     if (!install.includes('Success')) throw new Error(`Install failed:\n${install}`);
 
-    await adb(['shell', 'pm', 'set-permission-flags', this.appPackage,
-      'android.permission.ACCESS_COARSE_LOCATION', 'user-fixed']);
+    await adb(['shell', 'appops', 'set', '--uid', this.appPackage, 'COARSE_LOCATION', 'ignore']);
 
     const density = await adb(['shell', 'wm', 'density']);
     const dpi = /Override density: (\d+)/.exec(density) || /Physical density: (\d+)/.exec(density);

@@ -138,6 +138,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chooseCity => 'اختر مدينتك';
 
   @override
+  String get locationUnavailable => 'موقعك غير متاح';
+
+  @override
   String get searchCityHint => 'ابحث عن مدينة...';
 
   @override

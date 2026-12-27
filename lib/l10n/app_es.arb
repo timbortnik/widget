@@ -41,6 +41,7 @@
   "searchConnectionError": "No se puede buscar - verifica tu conexión",
   "selectLocation": "Seleccionar ubicación",
   "chooseCity": "Elige tu ciudad",
+  "locationUnavailable": "Tu ubicación no está disponible",
   "searchCityHint": "Buscar ciudad...",
   "clearSearch": "Borrar búsqueda",
   "hourlyChartLabel": "Gráfico de previsión meteorológica de 48 horas",

@@ -1,4 +1,4 @@
-// First start with location denied: the app asks for a city instead of showing the
+// First start with no location available: the app asks for a city instead of showing the
 // weather of a place the user never chose. Leaves the app on London for the other specs.
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
@@ -7,7 +7,7 @@ const ids = require('../a11y_ids');
 
 const byId = (id) => driver.$({ resourceId: id });
 
-// The first launch on a cold CI emulator is slow.
+// The first launch on a cold CI emulator is slow, and the app gives a fix 15 s.
 const READY = 60000;
 // City search and the weather fetch need the network.
 const NETWORK = 30000;

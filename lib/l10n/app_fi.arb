@@ -41,6 +41,7 @@
   "searchConnectionError": "Haku epäonnistui - tarkista yhteys",
   "selectLocation": "Valitse sijainti",
   "chooseCity": "Valitse kaupunkisi",
+  "locationUnavailable": "Sijaintisi ei ole saatavilla",
   "searchCityHint": "Hae kaupunkia...",
   "clearSearch": "Tyhjennä haku",
   "hourlyChartLabel": "48 tunnin sääennustekaavio",

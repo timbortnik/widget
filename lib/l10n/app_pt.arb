@@ -41,6 +41,7 @@
   "searchConnectionError": "Não foi possível pesquisar - verifique sua conexão",
   "selectLocation": "Selecionar local",
   "chooseCity": "Escolha sua cidade",
+  "locationUnavailable": "Sua localização não está disponível",
   "searchCityHint": "Pesquisar cidade...",
   "clearSearch": "Limpar pesquisa",
   "hourlyChartLabel": "Gráfico de previsão do tempo de 48 horas",

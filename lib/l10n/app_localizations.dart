@@ -388,6 +388,12 @@ abstract class AppLocalizations {
   /// **'Choose your city'**
   String get chooseCity;
 
+  /// Why the app asks for a city: the device location is off, not allowed or not found. Shown with chooseCity and in the location picker
+  ///
+  /// In en, this message translates to:
+  /// **'Your location isn\'t available'**
+  String get locationUnavailable;
+
   /// Placeholder text in city search field
   ///
   /// In en, this message translates to:

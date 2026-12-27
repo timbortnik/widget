@@ -41,6 +41,7 @@
   "searchConnectionError": "ძიება ვერ მოხერხდა - შეამოწმეთ კავშირი",
   "selectLocation": "აირჩიეთ მდებარეობა",
   "chooseCity": "აირჩიეთ თქვენი ქალაქი",
+  "locationUnavailable": "თქვენი მდებარეობა მიუწვდომელია",
   "searchCityHint": "მოძებნე ქალაქი...",
   "clearSearch": "ძიების გასუფთავება",
   "hourlyChartLabel": "ამინდის 48-საათიანი პროგნოზის დიაგრამა",

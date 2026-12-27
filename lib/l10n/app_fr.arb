@@ -41,6 +41,7 @@
   "searchConnectionError": "Recherche impossible - vérifiez votre connexion",
   "selectLocation": "Sélectionner un lieu",
   "chooseCity": "Choisissez votre ville",
+  "locationUnavailable": "Votre position n'est pas disponible",
   "searchCityHint": "Rechercher une ville...",
   "clearSearch": "Effacer la recherche",
   "hourlyChartLabel": "Graphique des prévisions météo sur 48 heures",

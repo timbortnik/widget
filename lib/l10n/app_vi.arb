@@ -41,6 +41,7 @@
   "searchConnectionError": "Không thể tìm kiếm - kiểm tra kết nối của bạn",
   "selectLocation": "Chọn vị trí",
   "chooseCity": "Chọn thành phố của bạn",
+  "locationUnavailable": "Không xác định được vị trí của bạn",
   "searchCityHint": "Tìm thành phố...",
   "clearSearch": "Xóa tìm kiếm",
   "hourlyChartLabel": "Biểu đồ dự báo thời tiết 48 giờ",

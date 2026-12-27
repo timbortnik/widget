@@ -139,6 +139,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get chooseCity => 'Оберіть своє місто';
 
   @override
+  String get locationUnavailable => 'Ваше місцезнаходження недоступне';
+
+  @override
   String get searchCityHint => 'Пошук міста...';
 
   @override

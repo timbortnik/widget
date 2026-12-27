@@ -41,6 +41,7 @@
   "searchConnectionError": "Arama yapılamıyor - bağlantınızı kontrol edin",
   "selectLocation": "Konum seçin",
   "chooseCity": "Şehrinizi seçin",
+  "locationUnavailable": "Konumunuz kullanılamıyor",
   "searchCityHint": "Şehir ara...",
   "clearSearch": "Aramayı temizle",
   "hourlyChartLabel": "48 saatlik hava durumu tahmin grafiği",

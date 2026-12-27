@@ -140,6 +140,9 @@ class AppLocalizationsMk extends AppLocalizations {
   String get chooseCity => 'Изберете го вашиот град';
 
   @override
+  String get locationUnavailable => 'Вашата локација не е достапна';
+
+  @override
   String get searchCityHint => 'Пребарај град...';
 
   @override

@@ -41,6 +41,7 @@
   "searchConnectionError": "Nie można wyszukać - sprawdź połączenie",
   "selectLocation": "Wybierz lokalizację",
   "chooseCity": "Wybierz swoje miasto",
+  "locationUnavailable": "Twoja lokalizacja jest niedostępna",
   "searchCityHint": "Szukaj miasta...",
   "clearSearch": "Wyczyść wyszukiwanie",
   "hourlyChartLabel": "Wykres prognozy pogody na 48 godzin",

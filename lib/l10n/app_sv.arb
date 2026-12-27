@@ -41,6 +41,7 @@
   "searchConnectionError": "Kan inte söka - kontrollera anslutningen",
   "selectLocation": "Välj plats",
   "chooseCity": "Välj din stad",
+  "locationUnavailable": "Din plats är inte tillgänglig",
   "searchCityHint": "Sök stad...",
   "clearSearch": "Rensa sökning",
   "hourlyChartLabel": "48-timmars väderprognosdiagram",

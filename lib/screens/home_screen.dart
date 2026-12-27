@@ -1225,6 +1225,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 fontWeight: FontWeight.w600,
               ),
             ),
+            const SizedBox(height: 8),
+            Text(
+              l10n.locationUnavailable,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: colors.secondaryText, fontSize: 14),
+            ),
             const SizedBox(height: 32),
             _identified(
               A11yIds.homeChooseCityButton,
@@ -1574,6 +1580,13 @@ class _LocationPickerSheetState extends State<_LocationPickerSheet> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
+                if (widget.currentSource == null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.locationUnavailable,
+                    style: TextStyle(color: colors.secondaryText, fontSize: 14),
+                  ),
+                ],
                 const SizedBox(height: 16),
                 // Search field
                 // Bare Semantics (not MergeSemantics) so the suffix clear button
