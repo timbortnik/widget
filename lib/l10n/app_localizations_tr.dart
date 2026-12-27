@@ -101,7 +101,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get daylightDerived => 'Gün ışığı hesaplanmış';
 
   @override
-  String get sourceCode => 'GitHub\'da açık kaynak (BSL 1.1)';
+  String get sourceCode => 'GitHub\'da kaynak kodu (BSL 1.1)';
 
   @override
   String get offlineRefreshError =>

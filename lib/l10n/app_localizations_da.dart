@@ -101,7 +101,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get daylightDerived => 'Dagslys beregnet';
 
   @override
-  String get sourceCode => 'Åben kildekode på GitHub (BSL 1.1)';
+  String get sourceCode => 'Kildekode på GitHub (BSL 1.1)';
 
   @override
   String get offlineRefreshError =>

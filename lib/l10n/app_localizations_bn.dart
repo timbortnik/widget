@@ -101,7 +101,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get daylightDerived => 'দিনের আলো গণনাকৃত';
 
   @override
-  String get sourceCode => 'GitHub এ ওপেন সোর্স (BSL 1.1)';
+  String get sourceCode => 'GitHub এ সোর্স কোড (BSL 1.1)';
 
   @override
   String get offlineRefreshError =>

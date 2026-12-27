@@ -101,7 +101,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get daylightDerived => 'Päivänvalo laskettu';
 
   @override
-  String get sourceCode => 'Avoin lähdekoodi GitHubissa (BSL 1.1)';
+  String get sourceCode => 'Lähdekoodi GitHubissa (BSL 1.1)';
 
   @override
   String get offlineRefreshError =>

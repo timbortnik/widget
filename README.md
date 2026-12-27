@@ -1,6 +1,6 @@
 # Meteograph
 
-Open-source Android weather widget that puts a detailed forecast directly on
+Source-available Android weather widget that puts a detailed forecast directly on
 your home screen — no ads, no tracking, no account. Choose a 48-hour or 7-day
 meteogram with temperature, precipitation, and daylight on a single glanceable
 chart. Powered by the free Open-Meteo API.
@@ -262,9 +262,11 @@ plugin, as required by AGP-9 built-in Kotlin.
 
 Business Source License 1.1 - see [LICENSE](LICENSE)
 
-- Free for non-commercial and personal use
-- Commercial use requires a license
-- Converts to MIT on 2029-01-01
+- Free to use, change and share, except in a commercial weather widget that
+  competes with Meteograph; that needs a separate license
+- Each version becomes MIT four years after its release (versions up to 1.3.9:
+  on 2029-01-01)
+- Source-available rather than open source until then
 
 ## Contributing
 

@@ -101,7 +101,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get daylightDerived => 'Luz diurna calculada';
 
   @override
-  String get sourceCode => 'Código abierto en GitHub (BSL 1.1)';
+  String get sourceCode => 'Código fuente en GitHub (BSL 1.1)';
 
   @override
   String get offlineRefreshError =>

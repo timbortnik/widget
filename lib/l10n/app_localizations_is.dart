@@ -101,7 +101,7 @@ class AppLocalizationsIs extends AppLocalizations {
   String get daylightDerived => 'Dagsbirta reiknuð';
 
   @override
-  String get sourceCode => 'Opinn kóði á GitHub (BSL 1.1)';
+  String get sourceCode => 'Frumkóði á GitHub (BSL 1.1)';
 
   @override
   String get offlineRefreshError => 'Ekki tókst að uppfæra - sýni vistuð gögn';

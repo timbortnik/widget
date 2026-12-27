@@ -101,7 +101,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get daylightDerived => 'დღის სინათლე გამოთვლილი';
 
   @override
-  String get sourceCode => 'ღია კოდი GitHub-ზე (BSL 1.1)';
+  String get sourceCode => 'საწყისი კოდი GitHub-ზე (BSL 1.1)';
 
   @override
   String get offlineRefreshError =>

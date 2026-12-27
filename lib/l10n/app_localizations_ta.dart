@@ -101,7 +101,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get daylightDerived => 'பகல் ஒளி கணக்கிடப்பட்டது';
 
   @override
-  String get sourceCode => 'GitHub இல் திறந்த மூலம் (BSL 1.1)';
+  String get sourceCode => 'GitHub இல் மூலக் குறியீடு (BSL 1.1)';
 
   @override
   String get offlineRefreshError =>

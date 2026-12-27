@@ -325,7 +325,7 @@ abstract class AppLocalizations {
   /// Link text for source code repository in footer with license
   ///
   /// In en, this message translates to:
-  /// **'Open source on GitHub (BSL 1.1)'**
+  /// **'Source code on GitHub (BSL 1.1)'**
   String get sourceCode;
 
   /// Snackbar message when refresh fails but cached data is available
