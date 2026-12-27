@@ -44,6 +44,7 @@
   "locationUnavailable": "Din placering er ikke tilgængelig",
   "useMyLocation": "Brug min placering",
   "searchCityHint": "Søg by...",
+  "noCitiesFound": "Ingen byer fundet",
   "clearSearch": "Ryd søgning",
   "hourlyChartLabel": "48-timers vejrudsigtsdiagram",
   "weeklyChartLabel": "7-dages vejrudsigtsdiagram",

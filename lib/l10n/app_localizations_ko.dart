@@ -144,6 +144,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get searchCityHint => '도시 검색...';
 
   @override
+  String get noCitiesFound => '도시를 찾을 수 없습니다';
+
+  @override
   String get clearSearch => '검색 지우기';
 
   @override

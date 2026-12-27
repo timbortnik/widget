@@ -148,6 +148,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get searchCityHint => 'Căutați oraș...';
 
   @override
+  String get noCitiesFound => 'Nu s-au găsit orașe';
+
+  @override
   String get clearSearch => 'Șterge căutarea';
 
   @override

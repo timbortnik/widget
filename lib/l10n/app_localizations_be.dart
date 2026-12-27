@@ -147,6 +147,9 @@ class AppLocalizationsBe extends AppLocalizations {
   String get searchCityHint => 'Пошук горада...';
 
   @override
+  String get noCitiesFound => 'Гарады не знойдзены';
+
+  @override
   String get clearSearch => 'Ачысціць пошук';
 
   @override

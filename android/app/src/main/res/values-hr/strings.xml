@@ -3,5 +3,4 @@
     <string name="widget_description">Meteogram s temperaturom, oborinama i dnevnim svjetlom</string>
     <string name="widget_placeholder">Dodirnite za učitavanje prognoze</string>
     <string name="widget_weekly_description">7-dnevni meteogram s temperaturom, oborinama i dnevnim svjetlom</string>
-    <string name="widget_weekly_preview_label">Meteograph 7 dana</string>
 </resources>

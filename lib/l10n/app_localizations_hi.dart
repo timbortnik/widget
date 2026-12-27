@@ -147,6 +147,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get searchCityHint => 'शहर खोजें...';
 
   @override
+  String get noCitiesFound => 'कोई शहर नहीं मिला';
+
+  @override
   String get clearSearch => 'खोज साफ़ करें';
 
   @override

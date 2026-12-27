@@ -1,18 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Preview layout shown in widget picker. Shows app name only (no localization needed). -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- What the launcher's widget picker shows on Android 12+ (below: previewImage).
+     The picture has a night version; both are drawn by `make widget-pictures`. -->
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground"
-    android:alpha="0.85">
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:text="Meteograph"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:textColor="?android:attr/textColorPrimary" />
-
-</FrameLayout>
+    android:importantForAccessibility="no"
+    android:scaleType="fitXY"
+    android:src="@drawable/widget_preview_hourly" />

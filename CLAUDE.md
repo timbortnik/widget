@@ -224,6 +224,9 @@ make test-dart      # Flutter/Dart tests only
 make test-kotlin    # Kotlin unit tests only
 ```
 
+After changing the chart or the default colours, run `make widget-pictures` to redraw the
+widget picker pictures.
+
 Do not commit code with analyzer warnings or test failures.
 
 ## Common Tasks

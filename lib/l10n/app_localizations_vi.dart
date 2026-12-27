@@ -148,6 +148,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get searchCityHint => 'Tìm thành phố...';
 
   @override
+  String get noCitiesFound => 'Không tìm thấy thành phố nào';
+
+  @override
   String get clearSearch => 'Xóa tìm kiếm';
 
   @override

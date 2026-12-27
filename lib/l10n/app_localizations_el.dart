@@ -148,6 +148,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get searchCityHint => 'Αναζήτηση πόλης...';
 
   @override
+  String get noCitiesFound => 'Δεν βρέθηκαν πόλεις';
+
+  @override
   String get clearSearch => 'Εκκαθάριση αναζήτησης';
 
   @override

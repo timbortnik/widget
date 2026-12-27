@@ -148,6 +148,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get searchCityHint => 'நகரத்தைத் தேடு...';
 
   @override
+  String get noCitiesFound => 'நகரங்கள் எதுவும் கிடைக்கவில்லை';
+
+  @override
   String get clearSearch => 'தேடலை அழி';
 
   @override

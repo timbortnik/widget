@@ -147,6 +147,9 @@ class AppLocalizationsKa extends AppLocalizations {
   String get searchCityHint => 'მოძებნე ქალაქი...';
 
   @override
+  String get noCitiesFound => 'ქალაქები ვერ მოიძებნა';
+
+  @override
   String get clearSearch => 'ძიების გასუფთავება';
 
   @override

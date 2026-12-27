@@ -148,6 +148,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchCityHint => 'Rechercher une ville...';
 
   @override
+  String get noCitiesFound => 'Aucune ville trouvée';
+
+  @override
   String get clearSearch => 'Effacer la recherche';
 
   @override

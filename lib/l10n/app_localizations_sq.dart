@@ -148,6 +148,9 @@ class AppLocalizationsSq extends AppLocalizations {
   String get searchCityHint => 'Kërko qytet...';
 
   @override
+  String get noCitiesFound => 'Nuk u gjet asnjë qytet';
+
+  @override
   String get clearSearch => 'Pastro kërkimin';
 
   @override

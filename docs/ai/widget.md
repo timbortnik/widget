@@ -92,7 +92,12 @@ The API-31+ attributes (`targetCellWidth/Height`, `maxResize*`, `previewLayout`)
 are ignored on older devices, where `minWidth`/`minHeight` set the default size
 instead; both describe 4×2 cells. The weekly variant uses
 `meteogram_widget_weekly_info.xml` with the same shape but its own
-`initialLayout`/`previewLayout`/`description`.
+`initialLayout`/`previewLayout`/`previewImage`/`description`.
+
+The launcher's widget picker shows `previewLayout` on Android 12+ and `previewImage`
+below; both use the same pictures (`res/drawable[-night]-xxhdpi/widget_preview_*.webp`),
+drawn from made-up weather by the real chart code. Redraw them with
+`make widget-pictures` after changing the chart or the default colours.
 
 ### res/layout/meteogram_widget.xml
 
@@ -163,7 +168,7 @@ Dart talks to Kotlin over a single channel. Relevant methods (see
 | `openAppSettings` | Opens this app's system settings page (location permission, battery usage) |
 | `isWidgetBackgroundRestricted` | `WidgetUtils.isWidgetBackgroundRestricted`: battery usage "Restricted" with a widget placed (drives the home-screen notice) |
 | `getWidgetPlacement` | `WidgetUtils.widgetPlacement`: `placed`, `canPin` or `manual` (drives the in-app "add the forecast" card, re-checked on every resume) |
-| `requestPinWidget` | `WidgetUtils.requestPinWidget(weekly)`: opens the launcher's "add widget" dialog with the user's own forecast as the preview (`MeteogramWidgetProvider.buildPreview`; Android 11's Pixel launcher ignores it and shows the app icon); `false` if the launcher doesn't support it |
+| `requestPinWidget` | `WidgetUtils.requestPinWidget(weekly)`: opens the launcher's "add widget" dialog with the user's own forecast as the preview (`MeteogramWidgetProvider.buildPreview`; Android 11's Pixel launcher honours it only because the widgets declare a `previewImage`); `false` if the launcher doesn't support it |
 | `goHome` | Switches to the home screen, right after the user accepts that dialog |
 
 ### WidgetStore (`lib/services/widget_store.dart`)

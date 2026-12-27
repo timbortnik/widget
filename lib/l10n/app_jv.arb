@@ -44,6 +44,7 @@
   "locationUnavailable": "Lokasi sampeyan ora kasedhiya",
   "useMyLocation": "Gunakake lokasiku",
   "searchCityHint": "Goleki kutha...",
+  "noCitiesFound": "Ora ana kutha sing ditemokake",
   "clearSearch": "Busak panggolekan",
   "hourlyChartLabel": "Bagan ramalan cuaca 48 jam",
   "weeklyChartLabel": "Bagan ramalan cuaca 7 dina",

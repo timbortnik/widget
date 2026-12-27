@@ -148,6 +148,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get searchCityHint => 'Zoek stad...';
 
   @override
+  String get noCitiesFound => 'Geen steden gevonden';
+
+  @override
   String get clearSearch => 'Zoekopdracht wissen';
 
   @override

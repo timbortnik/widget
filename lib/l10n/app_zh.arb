@@ -44,6 +44,7 @@
   "locationUnavailable": "无法获取您的位置",
   "useMyLocation": "使用我的位置",
   "searchCityHint": "搜索城市...",
+  "noCitiesFound": "未找到城市",
   "clearSearch": "清除搜索",
   "hourlyChartLabel": "48小时天气预报图表",
   "weeklyChartLabel": "7天天气预报图表",

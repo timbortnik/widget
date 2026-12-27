@@ -147,6 +147,9 @@ class AppLocalizationsJv extends AppLocalizations {
   String get searchCityHint => 'Goleki kutha...';
 
   @override
+  String get noCitiesFound => 'Ora ana kutha sing ditemokake';
+
+  @override
   String get clearSearch => 'Busak panggolekan';
 
   @override

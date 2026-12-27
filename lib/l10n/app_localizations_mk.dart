@@ -149,6 +149,9 @@ class AppLocalizationsMk extends AppLocalizations {
   String get searchCityHint => 'Пребарај град...';
 
   @override
+  String get noCitiesFound => 'Не се пронајдени градови';
+
+  @override
   String get clearSearch => 'Исчисти пребарување';
 
   @override

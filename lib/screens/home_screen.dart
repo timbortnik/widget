@@ -1611,7 +1611,7 @@ class _LocationPickerState extends State<_LocationPicker> {
               padding: const EdgeInsets.all(20),
               child: Center(
                 child: Text(
-                  _searchFailed ? l10n.searchConnectionError : 'No cities found',
+                  _searchFailed ? l10n.searchConnectionError : l10n.noCitiesFound,
                   style: TextStyle(color: colors.secondaryText),
                 ),
               ),

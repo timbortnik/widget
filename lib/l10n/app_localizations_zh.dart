@@ -143,6 +143,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get searchCityHint => '搜索城市...';
 
   @override
+  String get noCitiesFound => '未找到城市';
+
+  @override
   String get clearSearch => '清除搜索';
 
   @override

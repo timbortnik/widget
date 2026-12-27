@@ -44,6 +44,7 @@
   "locationUnavailable": "आपका स्थान उपलब्ध नहीं है",
   "useMyLocation": "मेरे स्थान का उपयोग करें",
   "searchCityHint": "शहर खोजें...",
+  "noCitiesFound": "कोई शहर नहीं मिला",
   "clearSearch": "खोज साफ़ करें",
   "hourlyChartLabel": "48 घंटे का मौसम पूर्वानुमान चार्ट",
   "weeklyChartLabel": "7 दिन का मौसम पूर्वानुमान चार्ट",

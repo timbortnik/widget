@@ -44,6 +44,7 @@
   "locationUnavailable": "Sijaintisi ei ole saatavilla",
   "useMyLocation": "Käytä sijaintiani",
   "searchCityHint": "Hae kaupunkia...",
+  "noCitiesFound": "Kaupunkeja ei löytynyt",
   "clearSearch": "Tyhjennä haku",
   "hourlyChartLabel": "48 tunnin sääennustekaavio",
   "weeklyChartLabel": "7 päivän sääennustekaavio",

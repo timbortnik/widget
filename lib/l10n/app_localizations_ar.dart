@@ -147,6 +147,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get searchCityHint => 'ابحث عن مدينة...';
 
   @override
+  String get noCitiesFound => 'لم يتم العثور على مدن';
+
+  @override
   String get clearSearch => 'مسح البحث';
 
   @override

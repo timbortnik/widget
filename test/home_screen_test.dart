@@ -796,6 +796,17 @@ void main() {
       expect(find.text(title), findsOneWidget);
     });
 
+    testWidgets('a search without matches says so in the app language', (tester) async {
+      mockPermission = 'denied';
+      await tester.pumpWidget(createTestApp(locale: const Locale('de')));
+      await settle(tester);
+      // Tests get an HTTP error for every request, which reads as no matches.
+      await tester.enterText(find.byType(TextField), 'Xyzzy');
+      await settle(tester);
+
+      expect(find.text('Keine Städte gefunden'), findsOneWidget);
+    });
+
     testWidgets('using my location while denied says so and keeps the page', (tester) async {
       await firstStart(tester);
       await tester.tap(find.text('Use my location'));

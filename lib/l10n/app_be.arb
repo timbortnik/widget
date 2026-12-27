@@ -44,6 +44,7 @@
   "locationUnavailable": "Ваша месцазнаходжанне недаступнае",
   "useMyLocation": "Выкарыстаць маё месцазнаходжанне",
   "searchCityHint": "Пошук горада...",
+  "noCitiesFound": "Гарады не знойдзены",
   "clearSearch": "Ачысціць пошук",
   "hourlyChartLabel": "Графік прагнозу надвор'я на 48 гадзін",
   "weeklyChartLabel": "Графік прагнозу надвор'я на 7 дзён",

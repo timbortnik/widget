@@ -4,7 +4,7 @@
          Google Play's minimum-scope location policy (effective 2027-01-27) allows
          ACCESS_FINE_LOCATION only when coarse location can't support the feature. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <!-- Location is optional (manual city search + last-known/Berlin fallback), so don't
+    <!-- Location is optional (manual city search + last known location), so don't
          let the permission above imply a required feature that filters devices on Play -->
     <uses-feature android:name="android.hardware.location" android:required="false" />
     <!-- Internet permission for API calls -->

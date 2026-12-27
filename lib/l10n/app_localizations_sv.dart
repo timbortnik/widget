@@ -147,6 +147,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get searchCityHint => 'Sök stad...';
 
   @override
+  String get noCitiesFound => 'Inga städer hittades';
+
+  @override
   String get clearSearch => 'Rensa sökning';
 
   @override

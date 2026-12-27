@@ -44,6 +44,7 @@
   "locationUnavailable": "Dein Standort ist nicht verfügbar",
   "useMyLocation": "Meinen Standort verwenden",
   "searchCityHint": "Stadt suchen...",
+  "noCitiesFound": "Keine Städte gefunden",
   "clearSearch": "Suche löschen",
   "hourlyChartLabel": "48-Stunden-Wettervorhersage-Diagramm",
   "weeklyChartLabel": "7-Tage-Wettervorhersage-Diagramm",

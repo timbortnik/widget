@@ -44,6 +44,7 @@
   "locationUnavailable": "Staðsetning þín er ekki tiltæk",
   "useMyLocation": "Nota staðsetningu mína",
   "searchCityHint": "Leita að borg...",
+  "noCitiesFound": "Engar borgir fundust",
   "clearSearch": "Hreinsa leit",
   "hourlyChartLabel": "Veðurspárit fyrir 48 klukkustundir",
   "weeklyChartLabel": "Veðurspárit fyrir 7 daga",
