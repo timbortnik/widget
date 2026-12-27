@@ -7,7 +7,7 @@ VERSION_NAME := $(shell git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//
 # Build number from commit count (always incrementing)
 VERSION_CODE := $(shell git rev-list --count HEAD)
 
-.PHONY: debug release release-all release-split bundle install install-debug clean version test test-dart test-kotlin analyze
+.PHONY: debug release release-all release-split bundle install install-debug clean version test test-dart test-kotlin analyze widget-pictures
 
 # Generate version.dart from git info (tag or commit hash)
 version:
@@ -63,6 +63,11 @@ test-dart:
 # Run Kotlin unit tests only (requires JDK 17+, set JAVA_HOME if needed)
 test-kotlin:
 	cd android && ./gradlew :app:test --console=plain
+
+# Redraw the pictures the launcher's widget picker shows
+widget-pictures:
+	cd android && WIDGET_PICTURES_RES_DIR="$(CURDIR)/android/app/src/main/res" \
+		./gradlew :app:testDebugUnitTest --tests '*WidgetPickerPictures' --rerun --console=plain
 
 # Run Flutter analyzer
 analyze:

@@ -146,6 +146,9 @@ class AppLocalizationsIs extends AppLocalizations {
   String get searchCityHint => 'Leita að borg...';
 
   @override
+  String get noCitiesFound => 'Engar borgir fundust';
+
+  @override
   String get clearSearch => 'Hreinsa leit';
 
   @override

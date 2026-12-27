@@ -44,6 +44,7 @@
   "locationUnavailable": "現在地を取得できません",
   "useMyLocation": "現在地を使用",
   "searchCityHint": "都市を検索...",
+  "noCitiesFound": "都市が見つかりません",
   "clearSearch": "検索をクリア",
   "hourlyChartLabel": "48時間の天気予報チャート",
   "weeklyChartLabel": "7日間の天気予報チャート",

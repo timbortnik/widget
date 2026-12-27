@@ -44,6 +44,7 @@
   "locationUnavailable": "Вашата локација не е достапна",
   "useMyLocation": "Користи ја мојата локација",
   "searchCityHint": "Пребарај град...",
+  "noCitiesFound": "Не се пронајдени градови",
   "clearSearch": "Исчисти пребарување",
   "hourlyChartLabel": "Графикон со временска прогноза за 48 часа",
   "weeklyChartLabel": "Графикон со временска прогноза за 7 дена",

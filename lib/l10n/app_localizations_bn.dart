@@ -148,6 +148,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get searchCityHint => 'শহর খুঁজুন...';
 
   @override
+  String get noCitiesFound => 'কোনো শহর পাওয়া যায়নি';
+
+  @override
   String get clearSearch => 'অনুসন্ধান সাফ করুন';
 
   @override

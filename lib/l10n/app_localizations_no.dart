@@ -146,6 +146,9 @@ class AppLocalizationsNo extends AppLocalizations {
   String get searchCityHint => 'Søk by...';
 
   @override
+  String get noCitiesFound => 'Fant ingen byer';
+
+  @override
   String get clearSearch => 'Tøm søk';
 
   @override

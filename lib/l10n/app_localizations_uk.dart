@@ -148,6 +148,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get searchCityHint => 'Пошук міста...';
 
   @override
+  String get noCitiesFound => 'Міст не знайдено';
+
+  @override
   String get clearSearch => 'Очистити пошук';
 
   @override

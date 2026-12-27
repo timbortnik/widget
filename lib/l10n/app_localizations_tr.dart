@@ -148,6 +148,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get searchCityHint => 'Şehir ara...';
 
   @override
+  String get noCitiesFound => 'Şehir bulunamadı';
+
+  @override
   String get clearSearch => 'Aramayı temizle';
 
   @override

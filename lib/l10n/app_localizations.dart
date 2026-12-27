@@ -406,6 +406,12 @@ abstract class AppLocalizations {
   /// **'Search city...'**
   String get searchCityHint;
 
+  /// Shown under the city search when nothing matches
+  ///
+  /// In en, this message translates to:
+  /// **'No cities found'**
+  String get noCitiesFound;
+
   /// Accessibility label for the button that clears the city search field
   ///
   /// In en, this message translates to:

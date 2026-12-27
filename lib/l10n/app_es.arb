@@ -44,6 +44,7 @@
   "locationUnavailable": "Tu ubicación no está disponible",
   "useMyLocation": "Usar mi ubicación",
   "searchCityHint": "Buscar ciudad...",
+  "noCitiesFound": "No se encontraron ciudades",
   "clearSearch": "Borrar búsqueda",
   "hourlyChartLabel": "Gráfico de previsión meteorológica de 48 horas",
   "weeklyChartLabel": "Gráfico de previsión meteorológica de 7 días",

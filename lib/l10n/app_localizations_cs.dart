@@ -147,6 +147,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get searchCityHint => 'Hledat město...';
 
   @override
+  String get noCitiesFound => 'Nenalezena žádná města';
+
+  @override
   String get clearSearch => 'Vymazat hledání';
 
   @override

@@ -148,6 +148,9 @@ class AppLocalizationsBs extends AppLocalizations {
   String get searchCityHint => 'Pretraži grad...';
 
   @override
+  String get noCitiesFound => 'Nema pronađenih gradova';
+
+  @override
   String get clearSearch => 'Obriši pretragu';
 
   @override

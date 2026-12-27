@@ -246,6 +246,11 @@
     "description": "Placeholder text in city search field"
   },
 
+  "noCitiesFound": "No cities found",
+  "@noCitiesFound": {
+    "description": "Shown under the city search when nothing matches"
+  },
+
   "clearSearch": "Clear search",
   "@clearSearch": {
     "description": "Accessibility label for the button that clears the city search field"

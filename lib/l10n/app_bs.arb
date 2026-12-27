@@ -44,6 +44,7 @@
   "locationUnavailable": "Vaša lokacija nije dostupna",
   "useMyLocation": "Koristi moju lokaciju",
   "searchCityHint": "Pretraži grad...",
+  "noCitiesFound": "Nema pronađenih gradova",
   "clearSearch": "Obriši pretragu",
   "hourlyChartLabel": "Grafikon vremenske prognoze za 48 sati",
   "weeklyChartLabel": "Grafikon vremenske prognoze za 7 dana",

@@ -149,6 +149,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get searchCityHint => 'Pesquisar cidade...';
 
   @override
+  String get noCitiesFound => 'Nenhuma cidade encontrada';
+
+  @override
   String get clearSearch => 'Limpar pesquisa';
 
   @override

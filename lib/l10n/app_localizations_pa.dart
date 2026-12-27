@@ -148,6 +148,9 @@ class AppLocalizationsPa extends AppLocalizations {
   String get searchCityHint => 'ਸ਼ਹਿਰ ਲੱਭੋ...';
 
   @override
+  String get noCitiesFound => 'ਕੋਈ ਸ਼ਹਿਰ ਨਹੀਂ ਮਿਲਿਆ';
+
+  @override
   String get clearSearch => 'ਖੋਜ ਸਾਫ਼ ਕਰੋ';
 
   @override

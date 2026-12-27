@@ -44,6 +44,7 @@
   "locationUnavailable": "Vaša poloha nie je dostupná",
   "useMyLocation": "Použiť moju polohu",
   "searchCityHint": "Hľadať mesto...",
+  "noCitiesFound": "Nenašli sa žiadne mestá",
   "clearSearch": "Vymazať vyhľadávanie",
   "hourlyChartLabel": "Graf predpovede počasia na 48 hodín",
   "weeklyChartLabel": "Graf predpovede počasia na 7 dní",

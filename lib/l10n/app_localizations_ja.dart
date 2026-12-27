@@ -144,6 +144,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get searchCityHint => '都市を検索...';
 
   @override
+  String get noCitiesFound => '都市が見つかりません';
+
+  @override
   String get clearSearch => '検索をクリア';
 
   @override

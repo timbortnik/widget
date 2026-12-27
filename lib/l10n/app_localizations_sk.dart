@@ -148,6 +148,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get searchCityHint => 'Hľadať mesto...';
 
   @override
+  String get noCitiesFound => 'Nenašli sa žiadne mestá';
+
+  @override
   String get clearSearch => 'Vymazať vyhľadávanie';
 
   @override

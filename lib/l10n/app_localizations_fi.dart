@@ -147,6 +147,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get searchCityHint => 'Hae kaupunkia...';
 
   @override
+  String get noCitiesFound => 'Kaupunkeja ei löytynyt';
+
+  @override
   String get clearSearch => 'Tyhjennä haku';
 
   @override

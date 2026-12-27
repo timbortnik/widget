@@ -86,6 +86,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   // No location is known (e.g. permission denied on the first start), so the
   // user is asked for a city instead of being shown someone else's weather.
   bool _needsLocation = false;
+  // Device location was allowed when that was found out, so it just gave no fix.
+  bool _locationAllowedWithoutFix = false;
   static const double _chartAspectRatio = 2.0; // Fixed 2:1 for in-app display
   Brightness? _lastRenderedBrightness; // Track theme for re-render on change
   bool _isUpdatingWidget = false; // Prevents concurrent widget updates
@@ -262,9 +264,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
   }
 
-  /// Leave the "choose your city" state once device location can be used.
+  /// Leave the "choose your city" state once device location becomes usable. Only
+  /// on a change: the app also resumes when e.g. the keyboard opens, and trying
+  /// again then would wipe the search the user is typing.
   Future<void> _loadWeatherIfLocationAllowed() async {
-    if (_needsLocation && await _locationService.hasGpsAccess() && mounted) {
+    if (!_needsLocation || _locationAllowedWithoutFix) return;
+    if (await _locationService.hasGpsAccess() && mounted) {
       await _loadWeather();
     }
   }
@@ -418,6 +423,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       if (!mounted) return;
       _needsLocation = location == null;
       if (location == null) {
+        _locationAllowedWithoutFix = await _locationService.hasGpsAccess();
+        if (!mounted) return;
         setState(() {
           _loading = false;
           _error = null;
@@ -1611,7 +1618,7 @@ class _LocationPickerState extends State<_LocationPicker> {
               padding: const EdgeInsets.all(20),
               child: Center(
                 child: Text(
-                  _searchFailed ? l10n.searchConnectionError : 'No cities found',
+                  _searchFailed ? l10n.searchConnectionError : l10n.noCitiesFound,
                   style: TextStyle(color: colors.secondaryText),
                 ),
               ),

@@ -12,5 +12,6 @@
     android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/meteogram_widget"
     android:widgetCategory="home_screen"
+    android:previewImage="@drawable/widget_preview_hourly"
     android:previewLayout="@layout/meteogram_widget_preview"
     android:description="@string/widget_description" />

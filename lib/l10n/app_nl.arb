@@ -44,6 +44,7 @@
   "locationUnavailable": "Je locatie is niet beschikbaar",
   "useMyLocation": "Mijn locatie gebruiken",
   "searchCityHint": "Zoek stad...",
+  "noCitiesFound": "Geen steden gevonden",
   "clearSearch": "Zoekopdracht wissen",
   "hourlyChartLabel": "Weersverwachtingsgrafiek van 48 uur",
   "weeklyChartLabel": "Weersverwachtingsgrafiek van 7 dagen",

@@ -57,6 +57,7 @@ void main() {
   /// Native location state the tests can drive, and the settings screens opened.
   var mockServiceEnabled = true;
   var mockPermission = 'granted';
+  Map<String, double>? mockPosition;
   final openedSettings = <String>[];
 
   /// Native battery check: battery usage "Restricted" with a widget placed.
@@ -75,6 +76,7 @@ void main() {
     mockTimestamp = DateTime.now().millisecondsSinceEpoch.toString();
     mockServiceEnabled = true;
     mockPermission = 'granted';
+    mockPosition = {'latitude': 52.52, 'longitude': 13.405};
     openedSettings.clear();
     mockBackgroundRestricted = false;
     mockPlacement = 'placed';
@@ -126,9 +128,13 @@ void main() {
           case 'requestLocationPermission':
             return mockPermission;
           case 'getCurrentPosition':
-            return {'latitude': 52.52, 'longitude': 13.405};
+            // Finding no fix takes a while, long enough to show the spinner.
+            if (mockPosition == null) {
+              await Future<void>.delayed(const Duration(milliseconds: 500));
+            }
+            return mockPosition;
           case 'getLastKnownPosition':
-            return {'latitude': 52.52, 'longitude': 13.405};
+            return mockPosition;
           case 'openLocationSettings':
           case 'openAppSettings':
             openedSettings.add(methodCall.method);
@@ -796,6 +802,17 @@ void main() {
       expect(find.text(title), findsOneWidget);
     });
 
+    testWidgets('a search without matches says so in the app language', (tester) async {
+      mockPermission = 'denied';
+      await tester.pumpWidget(createTestApp(locale: const Locale('de')));
+      await settle(tester);
+      // Tests get an HTTP error for every request, which reads as no matches.
+      await tester.enterText(find.byType(TextField), 'Xyzzy');
+      await settle(tester);
+
+      expect(find.text('Keine Städte gefunden'), findsOneWidget);
+    });
+
     testWidgets('using my location while denied says so and keeps the page', (tester) async {
       await firstStart(tester);
       await tester.tap(find.text('Use my location'));
@@ -830,6 +847,22 @@ void main() {
       await comeBack();
       expect(find.text(title), findsNothing);
       expect(find.text('$mockCityName · Current location'), findsOneWidget);
+    });
+
+    testWidgets('regaining focus keeps the search when location is allowed but not found',
+        (tester) async {
+      mockPosition = null;
+      await tester.pumpWidget(createTestApp());
+      await settle(tester);
+      expect(find.text(title), findsOneWidget);
+      await tester.enterText(find.byType(TextField), 'Ky');
+
+      // E.g. the keyboard opening for the first time, or the notification shade.
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await settle(tester);
+
+      expect(find.text('Ky'), findsOneWidget);
     });
 
     testWidgets("an old default city's cached forecast doesn't hide the question",

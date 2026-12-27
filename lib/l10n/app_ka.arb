@@ -44,6 +44,7 @@
   "locationUnavailable": "თქვენი მდებარეობა მიუწვდომელია",
   "useMyLocation": "ჩემი მდებარეობის გამოყენება",
   "searchCityHint": "მოძებნე ქალაქი...",
+  "noCitiesFound": "ქალაქები ვერ მოიძებნა",
   "clearSearch": "ძიების გასუფთავება",
   "hourlyChartLabel": "ამინდის 48-საათიანი პროგნოზის დიაგრამა",
   "weeklyChartLabel": "ამინდის 7-დღიანი პროგნოზის დიაგრამა",

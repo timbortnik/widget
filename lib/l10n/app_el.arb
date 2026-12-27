@@ -44,6 +44,7 @@
   "locationUnavailable": "Η τοποθεσία σας δεν είναι διαθέσιμη",
   "useMyLocation": "Χρήση της τοποθεσίας μου",
   "searchCityHint": "Αναζήτηση πόλης...",
+  "noCitiesFound": "Δεν βρέθηκαν πόλεις",
   "clearSearch": "Εκκαθάριση αναζήτησης",
   "hourlyChartLabel": "Γράφημα πρόγνωσης καιρού 48 ωρών",
   "weeklyChartLabel": "Γράφημα πρόγνωσης καιρού 7 ημερών",

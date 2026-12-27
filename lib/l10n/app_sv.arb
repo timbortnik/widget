@@ -44,6 +44,7 @@
   "locationUnavailable": "Din plats är inte tillgänglig",
   "useMyLocation": "Använd min plats",
   "searchCityHint": "Sök stad...",
+  "noCitiesFound": "Inga städer hittades",
   "clearSearch": "Rensa sökning",
   "hourlyChartLabel": "48-timmars väderprognosdiagram",
   "weeklyChartLabel": "7-dagars väderprognosdiagram",
