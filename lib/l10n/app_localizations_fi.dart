@@ -24,11 +24,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get now => 'Nyt';
 
   @override
-  String updatedAt(String time) {
-    return 'Päivitetty $time';
-  }
-
-  @override
   String minutesAgo(int count) {
     return '$count min sitten';
   }
@@ -62,9 +57,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get retry => 'Yritä uudelleen';
-
-  @override
-  String get offline => 'OFFLINE';
 
   @override
   String forecastHours(int hours) {

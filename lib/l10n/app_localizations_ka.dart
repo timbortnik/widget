@@ -24,11 +24,6 @@ class AppLocalizationsKa extends AppLocalizations {
   String get now => 'ახლა';
 
   @override
-  String updatedAt(String time) {
-    return 'განახლდა $time';
-  }
-
-  @override
   String minutesAgo(int count) {
     return '$count წუთის წინ';
   }
@@ -62,9 +57,6 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get retry => 'ხელახლა ცდა';
-
-  @override
-  String get offline => 'ᲝᲤᲚᲐᲘᲜ';
 
   @override
   String forecastHours(int hours) {

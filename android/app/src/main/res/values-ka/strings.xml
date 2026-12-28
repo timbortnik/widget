@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_updated">განახლდა %1$s</string>
     <string name="widget_description">მეტეოგრამა ტემპერატურით, ნალექით და დღის სინათლით</string>
     <string name="widget_placeholder">შეეხეთ პროგნოზის ჩასატვირთად</string>
     <string name="widget_weekly_description">7-დღიანი მეტეოგრამა ტემპერატურით, ნალექით და დღის სინათლით</string>

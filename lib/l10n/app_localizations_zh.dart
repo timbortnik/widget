@@ -24,11 +24,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get now => '现在';
 
   @override
-  String updatedAt(String time) {
-    return '更新于 $time';
-  }
-
-  @override
   String minutesAgo(int count) {
     return '$count 分钟前';
   }
@@ -62,9 +57,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get retry => '重试';
-
-  @override
-  String get offline => '离线';
 
   @override
   String forecastHours(int hours) {

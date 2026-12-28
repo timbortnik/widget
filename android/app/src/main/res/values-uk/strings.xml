@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_updated">Оновлено %1$s</string>
     <string name="widget_description">Метеограма з прогнозом температури, опадів та освітленості</string>
     <string name="widget_placeholder">Натисніть, щоб завантажити прогноз</string>
     <string name="widget_weekly_description">7-денна метеограма з прогнозом температури, опадів та освітленості</string>

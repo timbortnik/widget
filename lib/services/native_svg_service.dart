@@ -97,10 +97,15 @@ class NativeSvgService {
     return DateTime.fromMillisecondsSinceEpoch(lastUpdate);
   }
 
-  /// Check if we have cached weather data.
+  /// Whether there is a cached forecast that still covers the current hour.
   static Future<bool> hasWeatherData() async {
-    final lastUpdateStr = await WidgetStore.getWidgetData<String>(_keyLastWeatherUpdate);
-    return lastUpdateStr != null;
+    return await _channel.invokeMethod<bool>('hasForecast') ?? false;
+  }
+
+  /// "Updated Sun 17:36" in the device language when the cached forecast is over a
+  /// day old, otherwise null.
+  static Future<String?> getOutdatedLabel() {
+    return _channel.invokeMethod<String>('getOutdatedLabel');
   }
 
   /// Get cached city name.

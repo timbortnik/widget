@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_updated">Ажурирано %1$s</string>
     <string name="widget_description">Метеограм со температура, врнежи и дневна светлина</string>
     <string name="widget_placeholder">Допрете за да ја вчитате прогнозата</string>
     <string name="widget_weekly_description">7-дневен метеограм со температура, врнежи и дневна светлина</string>

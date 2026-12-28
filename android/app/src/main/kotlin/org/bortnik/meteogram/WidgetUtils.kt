@@ -7,8 +7,11 @@ import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.os.Bundle
+import android.text.format.DateFormat
 import android.util.Log
 import android.view.View
+import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.concurrent.Executors
 import kotlin.math.sqrt
 
@@ -28,6 +31,13 @@ object WidgetUtils {
     // Staleness threshold for weather data (15 minutes)
     const val STALE_THRESHOLD_MS = 15 * 60 * 1000L
 
+    // Age at which people are told the forecast is old. Long enough that a normal
+    // night without updates doesn't make the widget look broken.
+    const val OUTDATED_THRESHOLD_MS = 12 * 60 * 60 * 1000L
+
+    // Up to this age a weekday names the day unambiguously; later the date is shown.
+    private const val WEEKDAY_LABEL_MAX_MS = 6 * 24 * 60 * 60 * 1000L
+
     // SharedPreferences keys (contract between native and Flutter)
     const val PREFS_NAME = "HomeWidgetPreferences"
     const val KEY_WIDGET_WIDTH_PX = "widget_width_px"
@@ -42,6 +52,30 @@ object WidgetUtils {
     // Chart colour scheme, mirrored from Dart so the widget matches the app.
     // Values: see ChartSchemes.ids (absent == Thermal).
     const val KEY_COLOR_SCHEME = "color_scheme"
+
+    /** Whether a forecast downloaded at [fetchedAt] is old enough to tell people. */
+    fun isOutdated(fetchedAt: Long): Boolean =
+        System.currentTimeMillis() - fetchedAt >= OUTDATED_THRESHOLD_MS
+
+    /** "Updated Sun 17:36" in the device language, or null while not [isOutdated]. */
+    fun outdatedLabel(context: Context, fetchedAt: Long): String? =
+        if (isOutdated(fetchedAt)) {
+            context.getString(R.string.widget_updated, outdatedTime(context, fetchedAt))
+        } else {
+            null
+        }
+
+    /** "Sun 17:36", or "17 Dec" once the weekday could be last week's. */
+    internal fun outdatedTime(context: Context, fetchedAt: Long): String {
+        val locale = context.resources.configuration.locales[0]
+        val skeleton = when {
+            System.currentTimeMillis() - fetchedAt >= WEEKDAY_LABEL_MAX_MS -> "dMMM"
+            DateFormat.is24HourFormat(context) -> "EEEHHmm"
+            else -> "EEEhmm"
+        }
+        val pattern = DateFormat.getBestDateTimePattern(locale, skeleton)
+        return SimpleDateFormat(pattern, locale).format(Date(fetchedAt))
+    }
 
     /**
      * Map the user's in-app theme choice to (lightVisibility, darkVisibility)

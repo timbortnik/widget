@@ -103,9 +103,9 @@ drawn from made-up weather by the real chart code. Redraw them with
 
 The root `FrameLayout` carries `android:theme="@style/WidgetTheme"` and paints
 `?android:attr/colorBackground` at 80% alpha so the widget matches system
-chrome (Search bar, Clock). It contains two chart `ImageView`s (light + dark),
-a placeholder `TextView` ("Tap to load forecast"), and a hidden refresh
-indicator. The weekly layout (`meteogram_widget_weekly.xml`) mirrors it.
+chrome (Search bar, Clock). It contains a light and a dark `FrameLayout`, each
+with a chart `ImageView` and a hidden "Updated Sun 17:36" `TextView`, a placeholder
+`TextView` ("Tap to load forecast"), and a hidden refresh indicator. The weekly layout (`meteogram_widget_weekly.xml`) mirrors it.
 
 > **minSdk note:** `WidgetTheme`'s parent `android:Theme.DeviceDefault.DayNight`
 > requires **API 29**, which is why `minSdk` is pinned ≥ 29 (currently 30). On
@@ -121,11 +121,19 @@ layout holds **both** charts and the system/launcher decides which is visible:
 - `res/values-night/integers.xml` → the inverse.
 
 When the system theme changes, the launcher re-inflates the RemoteViews and the
-night-qualified integers flip which `ImageView` shows — no app code required.
+night-qualified integers flip which of the two shows — no app code required.
 A manual in-app theme choice (System/Light/Dark, mirrored to the
 `theme_mode` pref) overrides this in `MeteogramWidgetProvider.applyThemeOverride()`
 via `WidgetUtils.chartVisibilityForThemeMode()`, which also forces the card
 background to match the chosen mode.
+
+### Outdated forecasts
+
+After 12 hours without an update (`WidgetUtils.OUTDATED_THRESHOLD_MS`) the widget fades
+the chart and writes "Updated Sun 17:36" over it, or "Updated 17 Dec" after six days; the
+app shows the same words under the temperature. Once the last forecast hour has passed
+(`WeatherData.isOver`), `parseFromPrefs` returns null and the placeholder shows. A widget
+that Android has frozen (battery usage "Restricted") can't redraw, so it can't tell.
 
 ### Provider rendering (Kotlin)
 

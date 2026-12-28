@@ -84,6 +84,10 @@ data class WeatherData(
         return ChartView(hourly.subList(start, end), fullNow - start)
     }
 
+    /** Whether the last forecast hour has passed, so nothing is known about now. */
+    fun isOver(): Boolean =
+        hourly.isEmpty() || System.currentTimeMillis() >= hourly.last().time + 60 * 60 * 1000L
+
     /**
      * Get index of "now" in the hourly data.
      * Rounds to nearest hour (at :30 boundary) to match chart display.
@@ -139,7 +143,7 @@ object WeatherDataParser {
 
     /**
      * Parse cached weather JSON from SharedPreferences.
-     * @return WeatherData or null if not available/invalid
+     * @return WeatherData or null if not available, invalid or entirely in the past
      */
     fun parseFromPrefs(context: Context): WeatherData? {
         val prefs = context.getSharedPreferences(WidgetUtils.PREFS_NAME, Context.MODE_PRIVATE)
@@ -150,7 +154,7 @@ object WeatherDataParser {
         }
 
         return try {
-            parseJson(jsonStr)
+            parseJson(jsonStr).takeUnless { it.isOver() }
         } catch (e: Exception) {
             Log.e(TAG, "Error parsing weather data", e)
             null

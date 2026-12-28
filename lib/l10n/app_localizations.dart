@@ -196,12 +196,6 @@ abstract class AppLocalizations {
   /// **'Now'**
   String get now;
 
-  /// Shows when weather data was last refreshed
-  ///
-  /// In en, this message translates to:
-  /// **'Updated {time}'**
-  String updatedAt(String time);
-
   /// Time elapsed in minutes
   ///
   /// In en, this message translates to:
@@ -267,12 +261,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get retry;
-
-  /// Watermark shown on chart when displaying cached data
-  ///
-  /// In en, this message translates to:
-  /// **'OFFLINE'**
-  String get offline;
 
   /// Label showing forecast duration
   ///

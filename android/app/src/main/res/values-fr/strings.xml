@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_updated">Mis à jour %1$s</string>
     <string name="widget_description">Météogramme avec température, précipitations et lumière du jour</string>
     <string name="widget_placeholder">Appuyez pour charger les prévisions</string>
     <string name="widget_weekly_description">Météogramme 7 jours avec température, précipitations et lumière du jour</string>

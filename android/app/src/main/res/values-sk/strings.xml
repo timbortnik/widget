@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_updated">Aktualizované %1$s</string>
     <string name="widget_description">Meteogram s teplotou, zrážkami a denným svetlom</string>
     <string name="widget_placeholder">Klepnite pre načítanie predpovede</string>
     <string name="widget_weekly_description">7-dňový meteogram s teplotou, zrážkami a denným svetlom</string>

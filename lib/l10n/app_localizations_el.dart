@@ -24,11 +24,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get now => 'Τώρα';
 
   @override
-  String updatedAt(String time) {
-    return 'Ενημερώθηκε $time';
-  }
-
-  @override
   String minutesAgo(int count) {
     return '$count λεπτά πριν';
   }
@@ -62,9 +57,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get retry => 'Επανάληψη';
-
-  @override
-  String get offline => 'ΕΚΤΟΣ ΣΥΝΔΕΣΗΣ';
 
   @override
   String forecastHours(int hours) {

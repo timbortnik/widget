@@ -367,16 +367,16 @@ class WidgetUtilsTest {
         assertFalse(WidgetUtils.requestPinWidget(context, weekly = false))
     }
 
-    /** Cache 72 hours of weather around now, as the fetcher would. */
-    private fun cacheForecast() {
+    /** Cache 72 hours of weather from 12 hours before [fetchedAt], as the fetcher would. */
+    private fun cacheForecast(fetchedAt: Long = System.currentTimeMillis()) {
         val hour = 60 * 60 * 1000L
-        val start = System.currentTimeMillis() / hour * hour - 12 * hour
+        val start = fetchedAt / hour * hour - 12 * hour
         val iso = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
             .apply { timeZone = TimeZone.getTimeZone("UTC") }
         val hours = 0 until 72
         val json = JSONObject()
             .put("timezone", "UTC").put("latitude", 50.0).put("longitude", 30.0)
-            .put("fetchedAt", iso.format(Date()))
+            .put("fetchedAt", iso.format(Date(fetchedAt)))
             .put("hourly", JSONObject()
                 .put("time", JSONArray(hours.map { iso.format(Date(start + it * hour)) }))
                 .put("temperature_2m", JSONArray(hours.map { 10.0 + it % 24 / 2.0 }))
@@ -400,5 +400,35 @@ class WidgetUtilsTest {
     fun `requestPinWidget still asks the launcher without a forecast to preview`() {
         setPinSupported(true)
         assertTrue(WidgetUtils.requestPinWidget(context, weekly = false))
+    }
+
+    private fun hoursAgo(hours: Int): Long = System.currentTimeMillis() - hours * 60 * 60 * 1000L
+
+    @Test
+    fun `a forecast is outdated after twelve hours`() {
+        assertFalse(WidgetUtils.isOutdated(hoursAgo(11)))
+        assertNull(WidgetUtils.outdatedLabel(context, hoursAgo(11)))
+        assertTrue(WidgetUtils.isOutdated(hoursAgo(13)))
+    }
+
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.R], qualifiers = "en-rGB")
+    fun `outdatedTime names the weekday, and the date after six days`() {
+        // Robolectric doesn't lay the parts out for the language, so only look at which come first
+        fun assertStartsWith(pattern: String, time: Long) {
+            val text = WidgetUtils.outdatedTime(context, time)
+            assertTrue(text, text.startsWith(SimpleDateFormat(pattern, Locale.UK).format(Date(time))))
+        }
+        assertStartsWith("EEE", hoursAgo(25))
+        assertStartsWith("dMMM", hoursAgo(7 * 24))
+    }
+
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.R])
+    fun `parseFromPrefs ignores a forecast that is over`() {
+        cacheForecast(fetchedAt = hoursAgo(58)) // Its last hour started an hour or less ago
+        assertNotNull(WeatherDataParser.parseFromPrefs(context))
+        cacheForecast(fetchedAt = hoursAgo(62))
+        assertNull(WeatherDataParser.parseFromPrefs(context))
     }
 }

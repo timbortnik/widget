@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_updated">%1$s ਅੱਪਡੇਟ ਕੀਤਾ</string>
     <string name="widget_description">ਤਾਪਮਾਨ, ਵਰਖਾ ਅਤੇ ਦਿਨ ਦੀ ਰੌਸ਼ਨੀ ਵਾਲਾ ਮੌਸਮ ਚਾਰਟ</string>
     <string name="widget_placeholder">ਪੂਰਵ ਅਨੁਮਾਨ ਲੋਡ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ</string>
     <string name="widget_weekly_description">7-ਦਿਨ ਦਾ ਮੌਸਮ ਚਾਰਟ ਤਾਪਮਾਨ, ਵਰਖਾ ਅਤੇ ਦਿਨ ਦੀ ਰੌਸ਼ਨੀ ਵਾਲਾ</string>

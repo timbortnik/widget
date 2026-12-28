@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_updated">Aktualisiert %1$s</string>
     <string name="widget_description">Meteogramm mit Temperatur, Niederschlag und Tageslicht</string>
     <string name="widget_placeholder">Tippen, um Vorhersage zu laden</string>
     <string name="widget_weekly_description">7-Tage-Meteogramm mit Temperatur, Niederschlag und Tageslicht</string>

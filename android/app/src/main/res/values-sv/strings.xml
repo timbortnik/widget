@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_updated">Uppdaterad %1$s</string>
     <string name="widget_description">Meteogram med temperatur, nederbörd och dagsljus</string>
     <string name="widget_placeholder">Tryck för att ladda prognos</string>
     <string name="widget_weekly_description">7-dagars meteogram med temperatur, nederbörd och dagsljus</string>
