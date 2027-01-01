@@ -47,6 +47,9 @@ dependencies:
   # dependabot bumps.
   intl: any
 
+  # Material widgets; the copy inside the Flutter SDK is deprecated since 3.50.
+  material_ui: ^1.14.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

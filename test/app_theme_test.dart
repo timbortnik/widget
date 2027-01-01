@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meteogram_widget/services/material_you_service.dart';
 import 'package:meteogram_widget/theme/app_theme.dart';

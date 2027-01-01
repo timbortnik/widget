@@ -32,8 +32,8 @@ jobs:
           allow-licenses: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD, MPL-2.0
           # GitHub reports pub.dev licenses lowercase ("bsd-3-clause"), which the action rejects as
           # invalid SPDX: https://github.com/actions/dependency-review-action/issues/1168
-          # These are dart-lang packages (Apache-2.0 / BSD-3-Clause). Remove once fixed.
-          allow-dependencies-licenses: pkg:pub/clock, pkg:pub/stack_trace, pkg:pub/vector_math, pkg:pub/vm_service, pkg:pub/web, pkg:pub/http
+          # These are dart-lang and Flutter packages (Apache-2.0 / BSD-3-Clause). Remove once fixed.
+          allow-dependencies-licenses: pkg:pub/clock, pkg:pub/stack_trace, pkg:pub/vector_math, pkg:pub/vm_service, pkg:pub/web, pkg:pub/http, pkg:pub/listen, pkg:pub/test_api, pkg:pub/material_ui, pkg:pub/cupertino_ui
 
   test:
     runs-on: ubuntu-latest
@@ -51,7 +51,7 @@ jobs:
         uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: 'stable'
-          flutter-version: '3.47.9'
+          flutter-version: '3.50.4'
           cache: true
 
       # Own key prefix, not shared with codeql-default.yml: with a shared key the compile-only
