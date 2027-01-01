@@ -36,6 +36,7 @@ object WeatherFetcher {
 
     /** Where a forecast is for, with the name and source ("gps"/"manual") the app shows. */
     data class Place(val latitude: Float, val longitude: Float, val city: String?, val source: String?) {
+        /** Whether both have the same coordinates; the name may differ or be unknown. */
         fun isSameSpot(other: Place?): Boolean =
             latitude == other?.latitude && longitude == other.longitude
     }
