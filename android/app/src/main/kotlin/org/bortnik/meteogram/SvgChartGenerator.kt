@@ -390,7 +390,9 @@ class SvgChartGenerator {
         // Temperature labels (outside mask for full opacity)
         writeTempLabels(svg, data, colors, width, chartHeight, nowFraction)
 
-        writeDayLabels(svg, data, colors, width, height, chartHeight)
+        // Day names, 60% down in the area below the chart
+        val dayLabelY = (chartHeight + (height - chartHeight) * 0.6).toInt()
+        writeDayLabels(svg, data, colors, width, dayLabelY)
 
         if (faded) svg.append("</g>")
         svg.append("</svg>")
@@ -694,11 +696,8 @@ class SvgChartGenerator {
         }
     }
 
-    /**
-     * Indices of the first hour of each local day after the first one. Compares days
-     * instead of looking for hour 0, which clock changes can skip.
-     */
     private fun midnights(data: List<HourlyData>): List<Int> {
+        // Compare days instead of looking for hour 0, which clock changes can skip
         val calendar = Calendar.getInstance(TimeZone.getDefault())
         val dayOfYear = data.map {
             calendar.timeInMillis = it.time
@@ -707,23 +706,16 @@ class SvgChartGenerator {
         return (1 until data.size).filter { dayOfYear[it] != dayOfYear[it - 1] }
     }
 
-    /**
-     * Write each day's name at its noon. A day whose noon isn't on the chart, or is
-     * so close to an edge that the name would be cut off, has no name.
-     */
     private fun writeDayLabels(
         svg: StringBuilder,
         data: List<HourlyData>,
         colors: SvgChartColors,
         width: Double,
-        height: Double,
-        chartHeight: Double
+        labelY: Int
     ) {
         if (data.size < 2) return
         // Font size relative to width
         val fontSize = (width * ChartConstants.TIME_FONT_SIZE_RATIO).toInt()
-        // Position labels 60% down in the area below the chart
-        val labelY = chartHeight + (height - chartHeight) * 0.6
         val baseStyle = """font-size="$fontSize" font-weight="600" font-family="sans-serif" text-anchor="middle" dominant-baseline="middle""""
         val strokeStyle = """$baseStyle fill="none" stroke="${colors.outlineColor.toHex()}" stroke-width="${colors.outlineWidth}" stroke-opacity="${colors.outlineOpacity}""""
         val fillStyle = """$baseStyle fill="${colors.timeLabel.toHex()}""""
@@ -739,9 +731,9 @@ class SvgChartGenerator {
             val name = formatWeekday(Date(data[i].time))
             val x = (i.toDouble() / (data.size - 1)) * width
             val halfName = paint.measureText(name) / 2 + fontSize * 0.2
-            if (x < halfName || x > width - halfName) continue
-            svg.append("""<text x="${x.toInt()}" y="${labelY.toInt()}" $strokeStyle>$name</text>""")
-            svg.append("""<text x="${x.toInt()}" y="${labelY.toInt()}" $fillStyle>$name</text>""")
+            if (x < halfName || x > width - halfName) continue // The edge would cut it off
+            svg.append("""<text x="${x.toInt()}" y="$labelY" $strokeStyle>$name</text>""")
+            svg.append("""<text x="${x.toInt()}" y="$labelY" $fillStyle>$name</text>""")
         }
     }
 

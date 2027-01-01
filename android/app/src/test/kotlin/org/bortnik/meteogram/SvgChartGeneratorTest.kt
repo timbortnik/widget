@@ -904,8 +904,8 @@ class SvgChartGeneratorTest {
 
     @Test
     fun `a day that starts at one because the clocks change still gets its line`() {
-        // Havana skips from 23:59 to 1:00 on 14 March 2027
-        val (names, lines) = dayNamesAndLines(ZonedDateTime.of(2027, 3, 13, 12, 0, 0, 0, ZoneId.of("America/Havana")))
+        // Havana skipped from 23:59 to 1:00 on 10 March 2024. Keep to the past: future rules change.
+        val (names, lines) = dayNamesAndLines(ZonedDateTime.of(2024, 3, 9, 12, 0, 0, 0, ZoneId.of("America/Havana")))
         assertEquals(listOf(120, 350), lines)
         assertEquals(listOf("Su" to 230), names.filter { it.first == "Su" })
     }
