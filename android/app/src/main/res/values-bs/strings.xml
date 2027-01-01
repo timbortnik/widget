@@ -4,4 +4,6 @@
     <string name="widget_description">Meteogram s temperaturom, padavinama i dnevnim svjetlom</string>
     <string name="widget_placeholder">Dodirnite za učitavanje prognoze</string>
     <string name="widget_weekly_description">7-dnevni meteogram s temperaturom, padavinama i dnevnim svjetlom</string>
+    <string name="widget_chart_label">Grafikon vremenske prognoze za 48 sati</string>
+    <string name="widget_weekly_chart_label">Grafikon vremenske prognoze za 7 dana</string>
 </resources>

@@ -4,4 +4,6 @@
     <string name="widget_description">気温、降水量、日照を表示するメテオグラム</string>
     <string name="widget_placeholder">タップして予報を読み込む</string>
     <string name="widget_weekly_description">気温、降水量、日照を表示する7日間のメテオグラム</string>
+    <string name="widget_chart_label">48時間の天気予報チャート</string>
+    <string name="widget_weekly_chart_label">7日間の天気予報チャート</string>
 </resources>

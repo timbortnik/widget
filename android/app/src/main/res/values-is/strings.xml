@@ -4,4 +4,6 @@
     <string name="widget_description">Veðurrit með hita, úrkomu og dagsbirtu</string>
     <string name="widget_placeholder">Ýttu til að hlaða spá</string>
     <string name="widget_weekly_description">7 daga veðurrit með hita, úrkomu og dagsbirtu</string>
+    <string name="widget_chart_label">Veðurspárit fyrir 48 klukkustundir</string>
+    <string name="widget_weekly_chart_label">Veðurspárit fyrir 7 daga</string>
 </resources>

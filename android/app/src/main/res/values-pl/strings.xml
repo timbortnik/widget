@@ -4,4 +4,6 @@
     <string name="widget_description">Meteogram z temperaturą, opadami i światłem dziennym</string>
     <string name="widget_placeholder">Dotknij, aby załadować prognozę</string>
     <string name="widget_weekly_description">7-dniowy meteogram z temperaturą, opadami i światłem dziennym</string>
+    <string name="widget_chart_label">Wykres prognozy pogody na 48 godzin</string>
+    <string name="widget_weekly_chart_label">Wykres prognozy pogody na 7 dni</string>
 </resources>

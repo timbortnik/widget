@@ -4,4 +4,6 @@
     <string name="widget_description">Метеограма з прогнозом температури, опадів та освітленості</string>
     <string name="widget_placeholder">Натисніть, щоб завантажити прогноз</string>
     <string name="widget_weekly_description">7-денна метеограма з прогнозом температури, опадів та освітленості</string>
+    <string name="widget_chart_label">Графік прогнозу погоди на 48 годин</string>
+    <string name="widget_weekly_chart_label">Графік прогнозу погоди на 7 днів</string>
 </resources>

@@ -4,4 +4,6 @@
     <string name="widget_description">显示温度、降水和日照的气象图</string>
     <string name="widget_placeholder">点击加载预报</string>
     <string name="widget_weekly_description">显示未来7天温度、降水和日照的气象图</string>
+    <string name="widget_chart_label">48小时天气预报图表</string>
+    <string name="widget_weekly_chart_label">7天天气预报图表</string>
 </resources>

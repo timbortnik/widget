@@ -22,7 +22,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:scaleType="fitCenter"
-            android:contentDescription="Weekly weather forecast chart" />
+            android:contentDescription="@string/widget_weekly_chart_label" />
 
         <!-- Shown over a faded chart when the forecast is outdated -->
         <TextView
@@ -42,7 +42,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:scaleType="fitCenter"
-            android:contentDescription="Weekly weather forecast chart" />
+            android:contentDescription="@string/widget_weekly_chart_label" />
 
         <!-- Shown over a faded chart when the forecast is outdated -->
         <TextView

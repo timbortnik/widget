@@ -4,4 +4,6 @@
     <string name="widget_description">வெப்பநிலை, மழைப்பொழிவு மற்றும் பகல் ஒளி காட்டும் வானிலை வரைபடம்</string>
     <string name="widget_placeholder">முன்னறிவிப்பை ஏற்ற தட்டவும்</string>
     <string name="widget_weekly_description">7 நாள் வெப்பநிலை, மழைப்பொழிவு மற்றும் பகல் ஒளி காட்டும் வானிலை வரைபடம்</string>
+    <string name="widget_chart_label">48 மணிநேர வானிலை முன்னறிவிப்பு விளக்கப்படம்</string>
+    <string name="widget_weekly_chart_label">7 நாள் வானிலை முன்னறிவிப்பு விளக்கப்படம்</string>
 </resources>
