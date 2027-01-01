@@ -1,14 +1,22 @@
 package org.bortnik.meteogram
 
+import android.os.Build
+import java.time.ZonedDateTime
+import java.time.ZoneId
 import java.util.Locale
+import java.util.TimeZone
 import org.junit.Assert.*
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /**
  * Unit tests for SvgChartGenerator and related classes.
- * Weekday formatting uses android.icu at runtime; that path is exercised on
- * device rather than here because Robolectric does not shadow android.icu.
  */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [Build.VERSION_CODES.R])
 class SvgChartGeneratorTest {
 
     // ==================== SvgColor Tests ====================
@@ -857,6 +865,49 @@ class SvgChartGeneratorTest {
         rejects(listOf(10.0 to c, 0.0 to c))      // descending
         // Valid scales still construct.
         base.copy(temperatureScale = listOf(-20.0 to c, 40.0 to c))
+    }
+
+    /** Day names and day lines (x) of a 480 px wide, 48-hour chart that starts at [start]. */
+    private fun dayNamesAndLines(start: ZonedDateTime): Pair<List<Pair<String, Int>>, List<Int>> {
+        val savedZone = TimeZone.getDefault()
+        try {
+            TimeZone.setDefault(TimeZone.getTimeZone(start.zone))
+            val colors = SvgChartColors.light
+            val svg = SvgChartGenerator().generate(
+                data = (0..48L).map { HourlyData(start.plusHours(it).toInstant().toEpochMilli(), 10.0, 0.0, 50) },
+                nowIndex = 6, latitude = 50.0, longitude = 0.0, colors = colors,
+                width = 480.0, height = 240.0, locale = Locale.ENGLISH
+            )
+            val names = Regex("""<text x="(\d+)"[^>]*fill="${colors.timeLabel.toHex()}">([A-Z][a-z])</text>""")
+                .findAll(svg).map { it.groupValues[2] to it.groupValues[1].toInt() }.toList()
+            val lines = Regex("""<line x1="(\d+)"[^>]*opacity="0.5"/>""")
+                .findAll(svg).map { it.groupValues[1].toInt() }.toList()
+            return names to lines
+        } finally {
+            TimeZone.setDefault(savedZone)
+        }
+    }
+
+    @Test
+    fun `day lines sit at midnight and names at noon`() {
+        val (names, lines) = dayNamesAndLines(ZonedDateTime.of(2027, 1, 1, 14, 0, 0, 0, ZoneId.of("UTC")))
+        assertEquals(listOf(100, 340), lines)
+        assertEquals(listOf("Sa" to 220, "Su" to 460), names) // Friday's noon has passed
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE) // Measures text for real
+    fun `a name that the edge would cut off is left out`() {
+        val (names, _) = dayNamesAndLines(ZonedDateTime.of(2027, 1, 1, 12, 0, 0, 0, ZoneId.of("UTC")))
+        assertEquals(listOf("Sa" to 240), names) // Friday's and Sunday's noon are at the edges
+    }
+
+    @Test
+    fun `a day that starts at one because the clocks change still gets its line`() {
+        // Havana skipped from 23:59 to 1:00 on 10 March 2024. Keep to the past: future rules change.
+        val (names, lines) = dayNamesAndLines(ZonedDateTime.of(2024, 3, 9, 12, 0, 0, 0, ZoneId.of("America/Havana")))
+        assertEquals(listOf(120, 350), lines)
+        assertEquals(listOf("Su" to 230), names.filter { it.first == "Su" })
     }
 
     private fun createTestData(count: Int): List<HourlyData> {

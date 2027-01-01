@@ -11,7 +11,6 @@ import android.graphics.Bitmap
 import android.os.Build
 import android.graphics.Canvas
 import android.os.Bundle
-import android.text.format.DateFormat
 import android.util.Log
 import android.util.TypedValue
 import android.view.ContextThemeWrapper
@@ -26,7 +25,7 @@ import java.util.Locale
 /**
  * Default (48-hour) meteogram widget provider. Also serves as the base class
  * for variants (e.g. the 7-day weekly widget) — subclasses override the
- * extension points to change layout, time range, or time labels without
+ * extension points to change layout or time range without
  * re-implementing the full RemoteViews update cycle.
  */
 open class MeteogramWidgetProvider : AppWidgetProvider() {
@@ -35,12 +34,6 @@ open class MeteogramWidgetProvider : AppWidgetProvider() {
 
     /** Logcat tag for this provider. */
     protected open val logTag: String = "MeteogramWidget"
-
-    /** Spacing between X-axis labels and grid lines, in hours. */
-    protected open val labelStepHours: Int = 12
-
-    /** Format used for X-axis labels. */
-    protected open val labelFormat: TimeLabelFormat = TimeLabelFormat.HOUR
 
     /** Slice of weather data to render in the chart. */
     protected open fun chartView(weatherData: WeatherData): ChartView =
@@ -133,9 +126,6 @@ open class MeteogramWidgetProvider : AppWidgetProvider() {
                 height = height.toDouble(),
                 locale = Locale.getDefault(),
                 usesFahrenheit = usesFahrenheit(),
-                use24HourFormat = DateFormat.is24HourFormat(context),
-                labelStepHours = labelStepHours,
-                labelFormat = labelFormat,
                 faded = WidgetUtils.isOutdated(weatherData.fetchedAt)
             )
 

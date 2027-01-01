@@ -38,21 +38,16 @@ class WidgetPickerPictures {
             dir.mkdirs()
             draw(
                 File(dir, "widget_preview_hourly.webp"), isLight,
-                WeatherConstants.PAST_HOURS, WeatherConstants.DISPLAY_RANGE_HOURS,
-                labelStepHours = 12, TimeLabelFormat.HOUR
+                WeatherConstants.PAST_HOURS, WeatherConstants.DISPLAY_RANGE_HOURS
             )
             draw(
                 File(dir, "widget_preview_weekly.webp"), isLight,
-                WeatherConstants.WEEKLY_PAST_HOURS, WeatherConstants.WEEKLY_RANGE_HOURS,
-                labelStepHours = 24, TimeLabelFormat.WEEKDAY
+                WeatherConstants.WEEKLY_PAST_HOURS, WeatherConstants.WEEKLY_RANGE_HOURS
             )
         }
     }
 
-    private fun draw(
-        file: File, isLight: Boolean, pastHours: Int, totalHours: Int,
-        labelStepHours: Int, labelFormat: TimeLabelFormat
-    ) {
+    private fun draw(file: File, isLight: Boolean, pastHours: Int, totalHours: Int) {
         val svg = SVG.getFromString(
             SvgChartGenerator().generate(
                 data = (0 until totalHours).map { sampleHour(it - pastHours) },
@@ -62,9 +57,7 @@ class WidgetPickerPictures {
                 colors = ChartSchemes.palette(ChartSchemes.THERMAL, isLight)!!,
                 width = WIDTH.toDouble(),
                 height = HEIGHT.toDouble(),
-                locale = Locale.ENGLISH,
-                labelStepHours = labelStepHours,
-                labelFormat = labelFormat
+                locale = Locale.ENGLISH
             )
         )
         svg.documentWidth = WIDTH.toFloat()

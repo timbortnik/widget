@@ -7,8 +7,7 @@ The app ships **two native Android home-screen widgets**, both backed by
 
 - **`MeteogramWidgetProvider`** — the default 48-hour meteogram.
 - **`MeteogramWeeklyWidgetProvider`** — a 7-day variant that `extends`
-  `MeteogramWidgetProvider` and only overrides the layout, time range, and
-  X-axis labels (`labelStepHours = 24`, `TimeLabelFormat.WEEKDAY`).
+  `MeteogramWidgetProvider` and only overrides the layout and time range.
 
 The chart is generated as an SVG string natively in Kotlin
 (`SvgChartGenerator.kt`) and rasterised with the AndroidSVG library. The same

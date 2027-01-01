@@ -88,7 +88,7 @@ Native Kotlin SVG generation - single source of truth for both widget and in-app
 - Precipitation bars
 - Daylight intensity bars (computed from cloud cover + solar elevation)
 - Temperature labels (min/mid/max) with proper alignment
-- Time labels with locale-aware formatting
+- A line at every local midnight and day names in the phone's language
 - Width-based font sizing for consistent proportions
 
 **Key benefit:** Works in background without Dart/Flutter engine
