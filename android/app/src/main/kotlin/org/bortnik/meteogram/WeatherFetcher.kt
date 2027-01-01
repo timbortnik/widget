@@ -28,7 +28,7 @@ object WeatherFetcher {
     private val PAST_HOURS = WeatherConstants.WEEKLY_PAST_HOURS
     private const val FORECAST_DAYS = 7
 
-    /** The error when the server can't be reached at all. Dart shows a translated message for it. */
+    // The error when the server can't be reached at all. Dart shows a translated message for it.
     private const val NO_CONNECTION = "NO_CONNECTION"
 
     /**
