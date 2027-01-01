@@ -275,6 +275,60 @@ class WeatherFetcherTest {
         }
     }
 
+    // ==================== Place Tests ====================
+
+    private val berlin = WeatherFetcher.Place(52.52f, 13.405f, "Berlin", "gps")
+    private val lviv = WeatherFetcher.Place(49.84f, 24.03f, "Lviv", "manual")
+
+    private fun save(place: WeatherFetcher.Place) =
+        WeatherFetcher.saveForecast(context, place, createMockApiResponse())
+
+    @Test
+    fun `a forecast is saved together with its place`() {
+        WeatherFetcher.requestPlace(context, berlin)
+        save(berlin)
+        assertEquals("Berlin", prefs.getString("cached_city_name", null))
+        assertEquals("gps", prefs.getString("cached_location_source", null))
+
+        val unnamed = lviv.copy(city = null)
+        WeatherFetcher.requestPlace(context, unnamed)
+        save(unnamed)
+        assertNull("the old city's name must not stay", prefs.getString("cached_city_name", null))
+    }
+
+    @Test
+    fun `a fresh forecast for another place is stale`() {
+        WeatherFetcher.requestPlace(context, berlin)
+        save(berlin)
+        assertFalse(WidgetUtils.isWeatherDataStale(context))
+
+        WeatherFetcher.requestPlace(context, lviv)
+        assertTrue(WidgetUtils.isWeatherDataStale(context))
+
+        save(lviv)
+        assertFalse(WidgetUtils.isWeatherDataStale(context))
+    }
+
+    @Test
+    fun `a forecast for a place the user has left is dropped`() {
+        WeatherFetcher.requestPlace(context, lviv)
+        save(lviv)
+        save(berlin)
+        assertEquals("Lviv", prefs.getString("cached_city_name", null))
+    }
+
+    @Test
+    fun `installs without a requested place keep updating the forecast's place`() {
+        prefs.edit()
+            .putFloat("cached_latitude", berlin.latitude)
+            .putFloat("cached_longitude", berlin.longitude)
+            .putString("cached_city_name", "Berlin")
+            .commit()
+        assertFalse(WeatherFetcher.isForecastForOtherPlace(context))
+        save(berlin)
+        assertEquals("Berlin", prefs.getString("cached_city_name", null))
+    }
+
     // ==================== Helper Methods ====================
 
     private fun createMockApiResponse(): JSONObject {

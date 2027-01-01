@@ -191,7 +191,8 @@ object WidgetUtils {
     }
 
     /**
-     * Check if weather data is stale (older than STALE_THRESHOLD_MS).
+     * Check if weather data is stale: older than STALE_THRESHOLD_MS, or for another
+     * place than the user wants.
      * @return true if data should be refreshed
      */
     fun isWeatherDataStale(context: Context): Boolean {
@@ -199,7 +200,7 @@ object WidgetUtils {
         // Read as string (stored for home_widget compatibility)
         val lastUpdate = prefs.getString(KEY_LAST_WEATHER_UPDATE, null)?.toLongOrNull() ?: 0L
         val ageMs = System.currentTimeMillis() - lastUpdate
-        val isStale = ageMs > STALE_THRESHOLD_MS
+        val isStale = ageMs > STALE_THRESHOLD_MS || WeatherFetcher.isForecastForOtherPlace(context)
 
         val ageMinutes = ageMs / 60000
         Log.d(TAG, "Weather data age: ${ageMinutes}min, stale: $isStale")

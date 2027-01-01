@@ -63,6 +63,10 @@ void main() {
   /// Native battery check: battery usage "Restricted" with a widget placed.
   var mockBackgroundRestricted = false;
 
+  /// Whether loading a forecast fails, and the city of each attempt.
+  var mockFetchFails = false;
+  final fetchedCities = <String?>[];
+
   /// What native says about an outdated forecast.
   String? mockOutdatedLabel;
 
@@ -83,6 +87,8 @@ void main() {
     openedSettings.clear();
     mockBackgroundRestricted = false;
     mockOutdatedLabel = null;
+    mockFetchFails = false;
+    fetchedCities.clear();
     mockPlacement = 'placed';
     mockPinAccepted = true;
     pinRequests.clear();
@@ -113,7 +119,12 @@ void main() {
           case 'updateWidget':
             return true;
           case 'fetchWeather':
+            final args = methodCall.arguments as Map;
+            fetchedCities.add(args['city'] as String?);
+            if (mockFetchFails) return false;
             // Simulate successful fetch - populate mock data with current time
+            homeWidgetData['cached_city_name'] = args['city'];
+            homeWidgetData['cached_location_source'] = args['source'];
             homeWidgetData['last_weather_update'] =
                 DateTime.now().millisecondsSinceEpoch.toString();
             homeWidgetData['current_temperature_celsius'] = mockTemperature;
@@ -892,6 +903,38 @@ void main() {
       homeWidgetData['cached_location_source'] = 'manual';
       await firstStart(tester);
       expect(find.text(title), findsOneWidget);
+      expect(find.textContaining('Berlin'), findsNothing);
+    });
+  });
+
+  group('HomeScreen city change', () {
+    Future<void> settle(WidgetTester tester) async {
+      for (int i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    testWidgets('a failed change keeps the old city and tries again by itself',
+        (tester) async {
+      homeWidgetData['recent_cities'] = jsonEncode([
+        {'name': 'Lviv', 'latitude': 49.84, 'longitude': 24.03, 'country': 'Ukraine'},
+      ]);
+      await tester.pumpWidget(createTestApp());
+      await settle(tester);
+      expect(find.textContaining('Berlin'), findsOneWidget);
+
+      mockFetchFails = true;
+      await tester.tap(find.textContaining('Berlin'));
+      await settle(tester);
+      await tester.tap(find.textContaining('Lviv'));
+      await settle(tester);
+      expect(fetchedCities.last, 'Lviv');
+      expect(find.textContaining('Berlin'), findsOneWidget);
+
+      mockFetchFails = false;
+      await tester.pump(const Duration(minutes: 1));
+      await settle(tester);
+      expect(find.textContaining('Lviv'), findsOneWidget);
       expect(find.textContaining('Berlin'), findsNothing);
     });
   });

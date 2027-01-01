@@ -5,7 +5,9 @@ import android.os.Build
 import android.util.Log
 import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.Worker
@@ -27,16 +29,18 @@ class WeatherUpdateWorker(
     companion object {
         private const val TAG = "WeatherUpdateWorker"
         private const val WORK_NAME = "periodic_weather_update"
+        private const val RETRY_WORK_NAME = "place_change_retry"
+        private const val MAX_RETRIES = 5
+
+        private val constraints = Constraints.Builder()
+            .setRequiredNetworkType(NetworkType.CONNECTED)
+            .build()
 
         /**
          * Enqueue periodic weather update work.
          * Uses KEEP policy to avoid re-enqueuing if already scheduled.
          */
         fun enqueue(context: Context) {
-            val constraints = Constraints.Builder()
-                .setRequiredNetworkType(NetworkType.CONNECTED)
-                .build()
-
             // 30 minute interval - WorkManager will batch with other work for battery efficiency
             val workRequest = PeriodicWorkRequestBuilder<WeatherUpdateWorker>(
                 30, TimeUnit.MINUTES
@@ -50,6 +54,15 @@ class WeatherUpdateWorker(
                 workRequest
             )
             Log.d(TAG, "Periodic weather update work enqueued (30 min interval)")
+        }
+
+        /** Update once more as soon as there is a connection, for a newly chosen place. */
+        fun enqueueRetry(context: Context) {
+            WorkManager.getInstance(context).enqueueUniqueWork(
+                RETRY_WORK_NAME,
+                ExistingWorkPolicy.REPLACE,
+                OneTimeWorkRequestBuilder<WeatherUpdateWorker>().setConstraints(constraints).build()
+            )
         }
     }
 
@@ -73,6 +86,10 @@ class WeatherUpdateWorker(
                 WidgetUtils.rerenderAllWidgetsNative(applicationContext)
             }
 
+            // The widget still shows another place: try again soon, a few times
+            if (WeatherFetcher.isForecastForOtherPlace(applicationContext) && runAttemptCount < MAX_RETRIES) {
+                return Result.retry()
+            }
             return Result.success()
         } catch (e: Exception) {
             Log.e(TAG, "Weather update failed", e)

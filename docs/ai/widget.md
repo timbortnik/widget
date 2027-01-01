@@ -193,6 +193,11 @@ final lat = await WidgetStore.getWidgetData<double>('cached_latitude');
 await WidgetStore.updateWidget(androidName: 'MeteogramWidgetProvider');
 ```
 
+Two places are stored: `requested_*` is the one the user wants, `cached_*` the one
+the saved forecast is for. Background updates use `requested_*`; while the two differ
+the forecast counts as stale, whatever its age, and `WeatherUpdateWorker.enqueueRetry`
+tries again once there is a connection.
+
 `WidgetService.triggerWidgetUpdate()` refreshes **both** providers
 (`MeteogramWidgetProvider` and `MeteogramWeeklyWidgetProvider`).
 
