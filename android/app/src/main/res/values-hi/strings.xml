@@ -4,4 +4,6 @@
     <string name="widget_description">तापमान, वर्षा और दिन के उजाले दिखाने वाला मौसम चार्ट</string>
     <string name="widget_placeholder">पूर्वानुमान लोड करने के लिए टैप करें</string>
     <string name="widget_weekly_description">7-दिन का मौसम चार्ट तापमान, वर्षा और दिन के उजाले के साथ</string>
+    <string name="widget_chart_label">48 घंटे का मौसम पूर्वानुमान चार्ट</string>
+    <string name="widget_weekly_chart_label">7 दिन का मौसम पूर्वानुमान चार्ट</string>
 </resources>

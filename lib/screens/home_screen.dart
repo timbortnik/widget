@@ -123,6 +123,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   // Periodic timer for foreground auto-refresh (every minute)
   Timer? _refreshTimer;
+  Timer? _reconnectTimer;
   // Track last display hour for detecting half-hour boundary crossings
   // The "now" indicator snaps to nearest hour at :30, so we track that
   int? _lastDisplayHour;
@@ -199,6 +200,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   void dispose() {
     _refreshTimer?.cancel();
+    _reconnectTimer?.cancel();
     _locationService.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
@@ -207,6 +209,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// Refresh weather data if stale (>15 min old) or redraw on half-hour boundary.
   /// Called periodically by _refreshTimer and on first build.
   void _refreshIfStale() {
+    if (_error != null) {
+      _retryAfterError();
+      return;
+    }
     // Without a location a refresh would only ask for the permission again.
     if (_weatherFetchedAt == null || _loading || _needsLocation) return;
 
@@ -243,6 +249,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       _checkWidgetPlacement();
       // ...or from allowing location
       _loadWeatherIfLocationAllowed();
+      // ...or back online
+      _retryAfterError();
     } else if (state == AppLifecycleState.paused) {
       // The dialog leaves the app visible, so the user has gone elsewhere, e.g.
       // to the home screen to place the widget by hand. Don't send them there
@@ -380,6 +388,21 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
   }
 
+  /// Try again while the error screen is showing.
+  void _retryAfterError() {
+    if (!mounted || _error == null || _loading) return;
+    // In the background WorkManager tries instead; the app does when it resumes
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    if (lifecycle != null && lifecycle != AppLifecycleState.resumed) return;
+    _loadWeather(showLoadingIndicator: false);
+  }
+
+  /// What the error screen says below its title, if there is anything to add.
+  String? _errorDetail(AppLocalizations l10n) {
+    if (_error == NativeSvgService.noConnection) return l10n.errorNoConnection;
+    return _error!.startsWith('HTTP') ? _error : null;
+  }
+
   /// Show the saved forecast and the place it is for.
   Future<void> _showCachedForecast() async {
     final temperature = await NativeSvgService.getCurrentTemperatureCelsius();
@@ -446,9 +469,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       );
 
       if (!success) {
-        throw Exception(
-          NativeSvgService.lastFetchError ?? 'Failed to fetch weather data',
-        );
+        throw NativeSvgService.lastFetchError ?? 'Failed to fetch weather data';
       }
 
       _placeChangePending = false;
@@ -481,6 +502,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         _error = e.toString();
         _loading = false;
       });
+      if (_error == NativeSvgService.noConnection) {
+        _reconnectTimer?.cancel();
+        _reconnectTimer = Timer(kReconnectInterval, _retryAfterError);
+      }
     } finally {
       _isLoadingWeather = false;
     }
@@ -645,15 +670,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(height: 8),
-              Text(
-                _error!,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: colors.secondaryText,
-                  fontSize: 14,
+              if (_errorDetail(l10n) case final detail?) ...[
+                const SizedBox(height: 8),
+                Text(
+                  detail,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: colors.secondaryText,
+                    fontSize: 14,
+                  ),
                 ),
-              ),
+              ],
               const SizedBox(height: 32),
               _identified(
                 A11yIds.homeRetryButton,

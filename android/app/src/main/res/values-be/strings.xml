@@ -4,4 +4,6 @@
     <string name="widget_description">Метэаграма з тэмпературай, ападкамі і дзённым святлом</string>
     <string name="widget_placeholder">Націсніце, каб загрузіць прагноз</string>
     <string name="widget_weekly_description">7-дзённая метэаграма з тэмпературай, ападкамі і дзённым святлом</string>
+    <string name="widget_chart_label">Графік прагнозу надвор\'я на 48 гадзін</string>
+    <string name="widget_weekly_chart_label">Графік прагнозу надвор\'я на 7 дзён</string>
 </resources>

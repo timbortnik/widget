@@ -4,4 +4,6 @@
     <string name="widget_description">Meteogram med temperatur, nederbörd och dagsljus</string>
     <string name="widget_placeholder">Tryck för att ladda prognos</string>
     <string name="widget_weekly_description">7-dagars meteogram med temperatur, nederbörd och dagsljus</string>
+    <string name="widget_chart_label">48-timmars väderprognosdiagram</string>
+    <string name="widget_weekly_chart_label">7-dagars väderprognosdiagram</string>
 </resources>

@@ -4,4 +4,6 @@
     <string name="widget_description">Meteogrammi lämpötilan, sademäärän ja päivänvalon kanssa</string>
     <string name="widget_placeholder">Napauta ladataksesi ennusteen</string>
     <string name="widget_weekly_description">7 päivän meteogrammi lämpötilan, sademäärän ja päivänvalon kanssa</string>
+    <string name="widget_chart_label">48 tunnin sääennustekaavio</string>
+    <string name="widget_weekly_chart_label">7 päivän sääennustekaavio</string>
 </resources>

@@ -63,8 +63,8 @@ void main() {
   /// Native battery check: battery usage "Restricted" with a widget placed.
   var mockBackgroundRestricted = false;
 
-  /// Whether loading a forecast fails, and the city of each attempt.
-  var mockFetchFails = false;
+  /// Why loading a forecast fails, if it does, and the city of each attempt.
+  String? mockFetchError;
   final fetchedCities = <String?>[];
 
   /// What native says about an outdated forecast.
@@ -87,7 +87,7 @@ void main() {
     openedSettings.clear();
     mockBackgroundRestricted = false;
     mockOutdatedLabel = null;
-    mockFetchFails = false;
+    mockFetchError = null;
     fetchedCities.clear();
     mockPlacement = 'placed';
     mockPinAccepted = true;
@@ -121,7 +121,9 @@ void main() {
           case 'fetchWeather':
             final args = methodCall.arguments as Map;
             fetchedCities.add(args['city'] as String?);
-            if (mockFetchFails) return false;
+            if (mockFetchError != null) {
+              throw PlatformException(code: 'FETCH_FAILED', message: mockFetchError);
+            }
             // Simulate successful fetch - populate mock data with current time
             homeWidgetData['cached_city_name'] = args['city'];
             homeWidgetData['cached_location_source'] = args['source'];
@@ -923,7 +925,7 @@ void main() {
       await settle(tester);
       expect(find.textContaining('Berlin'), findsOneWidget);
 
-      mockFetchFails = true;
+      mockFetchError = 'HTTP 503';
       await tester.tap(find.textContaining('Berlin'));
       await settle(tester);
       await tester.tap(find.textContaining('Lviv'));
@@ -931,7 +933,7 @@ void main() {
       expect(fetchedCities.last, 'Lviv');
       expect(find.textContaining('Berlin'), findsOneWidget);
 
-      mockFetchFails = false;
+      mockFetchError = null;
       await tester.pump(const Duration(minutes: 1));
       await settle(tester);
       expect(find.textContaining('Lviv'), findsOneWidget);
@@ -971,6 +973,43 @@ void main() {
       expect(find.text('Unable to load weather'), findsOneWidget);
       expect(find.text('Retry'), findsOneWidget);
       expect(find.byIcon(Icons.cloud_off_rounded), findsOneWidget);
+    });
+
+    Future<void> start(WidgetTester tester, {Locale locale = const Locale('en')}) async {
+      await tester.pumpWidget(createTestApp(locale: locale));
+      for (int i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    testWidgets('says there is no connection, and loads once there is one', (tester) async {
+      mockFetchError = 'NO_CONNECTION';
+      await start(tester, locale: const Locale('de'));
+      expect(find.text('Keine Internetverbindung'), findsOneWidget);
+      expect(find.textContaining('NO_CONNECTION'), findsNothing);
+
+      await tester.pump(const Duration(seconds: 5)); // Still offline
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('Keine Internetverbindung'), findsOneWidget);
+
+      mockFetchError = null;
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('Keine Internetverbindung'), findsNothing);
+      expect(find.textContaining('Berlin'), findsOneWidget);
+    });
+
+    testWidgets('shows a server error code but no other technical message', (tester) async {
+      mockFetchError = 'HTTP 503';
+      await start(tester);
+      expect(find.text('HTTP 503'), findsOneWidget);
+
+      mockFetchError = 'SSLException: handshake failed';
+      await tester.pump(const Duration(minutes: 1));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('Unable to load weather'), findsOneWidget);
+      expect(find.textContaining('SSLException'), findsNothing);
+      expect(find.text('HTTP 503'), findsNothing);
     });
   });
 

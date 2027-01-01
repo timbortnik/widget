@@ -4,4 +4,6 @@
     <string name="widget_description">مخطط جوي يعرض درجة الحرارة والهطول وضوء النهار</string>
     <string name="widget_placeholder">انقر لتحميل التوقعات</string>
     <string name="widget_weekly_description">مخطط جوي لـ 7 أيام يعرض درجة الحرارة والهطول وضوء النهار</string>
+    <string name="widget_chart_label">مخطط توقعات الطقس لمدة 48 ساعة</string>
+    <string name="widget_weekly_chart_label">مخطط توقعات الطقس لمدة 7 أيام</string>
 </resources>

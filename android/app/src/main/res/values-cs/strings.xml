@@ -4,4 +4,6 @@
     <string name="widget_description">Meteogram s teplotou, srážkami a denním světlem</string>
     <string name="widget_placeholder">Klepněte pro načtení předpovědi</string>
     <string name="widget_weekly_description">7denní meteogram s teplotou, srážkami a denním světlem</string>
+    <string name="widget_chart_label">Graf předpovědi počasí na 48 hodin</string>
+    <string name="widget_weekly_chart_label">Graf předpovědi počasí na 7 dní</string>
 </resources>

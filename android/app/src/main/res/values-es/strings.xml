@@ -4,4 +4,6 @@
     <string name="widget_description">Meteograma con temperatura, precipitación y luz diurna</string>
     <string name="widget_placeholder">Toca para cargar el pronóstico</string>
     <string name="widget_weekly_description">Meteograma de 7 días con temperatura, precipitación y luz diurna</string>
+    <string name="widget_chart_label">Gráfico de previsión meteorológica de 48 horas</string>
+    <string name="widget_weekly_chart_label">Gráfico de previsión meteorológica de 7 días</string>
 </resources>

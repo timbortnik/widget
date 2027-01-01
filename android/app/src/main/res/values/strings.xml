@@ -5,4 +5,6 @@
     <string name="widget_description">Weather meteogram showing temperature, precipitation, and daylight</string>
     <string name="widget_weekly_description">7-day weather meteogram showing temperature, precipitation, and daylight</string>
     <string name="widget_placeholder">Tap to load forecast</string>
+    <string name="widget_chart_label">48-hour weather forecast chart</string>
+    <string name="widget_weekly_chart_label">7-day weather forecast chart</string>
 </resources>

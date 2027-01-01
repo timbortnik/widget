@@ -4,4 +4,6 @@
     <string name="widget_description">Meteogram karo suhu, udan lan cahya awan</string>
     <string name="widget_placeholder">Tutul kanggo mbukak ramalan</string>
     <string name="widget_weekly_description">Meteogram 7 dina karo suhu, udan lan cahya awan</string>
+    <string name="widget_chart_label">Bagan ramalan cuaca 48 jam</string>
+    <string name="widget_weekly_chart_label">Bagan ramalan cuaca 7 dina</string>
 </resources>

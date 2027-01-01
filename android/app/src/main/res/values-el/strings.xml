@@ -4,4 +4,6 @@
     <string name="widget_description">Μετεωρόγραμμα με θερμοκρασία, βροχόπτωση και φως ημέρας</string>
     <string name="widget_placeholder">Πατήστε για φόρτωση πρόβλεψης</string>
     <string name="widget_weekly_description">7ήμερο μετεωρόγραμμα με θερμοκρασία, βροχόπτωση και φως ημέρας</string>
+    <string name="widget_chart_label">Γράφημα πρόγνωσης καιρού 48 ωρών</string>
+    <string name="widget_weekly_chart_label">Γράφημα πρόγνωσης καιρού 7 ημερών</string>
 </resources>

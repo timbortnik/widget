@@ -4,4 +4,6 @@
     <string name="widget_description">ਤਾਪਮਾਨ, ਵਰਖਾ ਅਤੇ ਦਿਨ ਦੀ ਰੌਸ਼ਨੀ ਵਾਲਾ ਮੌਸਮ ਚਾਰਟ</string>
     <string name="widget_placeholder">ਪੂਰਵ ਅਨੁਮਾਨ ਲੋਡ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ</string>
     <string name="widget_weekly_description">7-ਦਿਨ ਦਾ ਮੌਸਮ ਚਾਰਟ ਤਾਪਮਾਨ, ਵਰਖਾ ਅਤੇ ਦਿਨ ਦੀ ਰੌਸ਼ਨੀ ਵਾਲਾ</string>
+    <string name="widget_chart_label">48 ਘੰਟੇ ਦਾ ਮੌਸਮ ਪੂਰਵ-ਅਨੁਮਾਨ ਚਾਰਟ</string>
+    <string name="widget_weekly_chart_label">7 ਦਿਨ ਦਾ ਮੌਸਮ ਪੂਰਵ-ਅਨੁਮਾਨ ਚਾਰਟ</string>
 </resources>

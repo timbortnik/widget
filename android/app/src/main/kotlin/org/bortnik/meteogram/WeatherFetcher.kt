@@ -7,8 +7,10 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedReader
 import java.io.InputStreamReader
+import java.net.ConnectException
 import java.net.HttpURLConnection
 import java.net.URL
+import java.net.UnknownHostException
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -26,9 +28,12 @@ object WeatherFetcher {
     private val PAST_HOURS = WeatherConstants.WEEKLY_PAST_HOURS
     private const val FORECAST_DAYS = 7
 
+    // The error when the server can't be reached at all. Dart shows a translated message for it.
+    private const val NO_CONNECTION = "NO_CONNECTION"
+
     /**
      * Outcome of a single fetch: [success] plus, on failure, a short [error]
-     * reason (e.g. "HTTP 429", "UnknownHostException: ...") for the UI's error
+     * reason (e.g. "HTTP 429", [NO_CONNECTION]) for the UI's error
      * screen. Returned per call — no shared mutable state, so concurrent fetches
      * (in-app + background worker/alarm) can't clobber each other's reason.
      */
@@ -263,6 +268,12 @@ object WeatherFetcher {
             reader.close()
 
             JSONObject(response.toString()) to null
+        } catch (e: UnknownHostException) {
+            Log.w(TAG, "No connection", e)
+            null to NO_CONNECTION
+        } catch (e: ConnectException) {
+            Log.w(TAG, "No connection", e)
+            null to NO_CONNECTION
         } catch (e: Exception) {
             Log.e(TAG, "Network error", e)
             null to (e.javaClass.simpleName + (e.message?.let { ": $it" } ?: ""))

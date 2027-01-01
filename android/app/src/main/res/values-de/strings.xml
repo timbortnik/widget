@@ -4,4 +4,6 @@
     <string name="widget_description">Meteogramm mit Temperatur, Niederschlag und Tageslicht</string>
     <string name="widget_placeholder">Tippen, um Vorhersage zu laden</string>
     <string name="widget_weekly_description">7-Tage-Meteogramm mit Temperatur, Niederschlag und Tageslicht</string>
+    <string name="widget_chart_label">48-Stunden-Wettervorhersage-Diagramm</string>
+    <string name="widget_weekly_chart_label">7-Tage-Wettervorhersage-Diagramm</string>
 </resources>

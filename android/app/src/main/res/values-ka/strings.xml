@@ -4,4 +4,6 @@
     <string name="widget_description">მეტეოგრამა ტემპერატურით, ნალექით და დღის სინათლით</string>
     <string name="widget_placeholder">შეეხეთ პროგნოზის ჩასატვირთად</string>
     <string name="widget_weekly_description">7-დღიანი მეტეოგრამა ტემპერატურით, ნალექით და დღის სინათლით</string>
+    <string name="widget_chart_label">ამინდის 48-საათიანი პროგნოზის დიაგრამა</string>
+    <string name="widget_weekly_chart_label">ამინდის 7-დღიანი პროგნოზის დიაგრამა</string>
 </resources>

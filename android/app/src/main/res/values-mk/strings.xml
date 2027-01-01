@@ -4,4 +4,6 @@
     <string name="widget_description">Метеограм со температура, врнежи и дневна светлина</string>
     <string name="widget_placeholder">Допрете за да ја вчитате прогнозата</string>
     <string name="widget_weekly_description">7-дневен метеограм со температура, врнежи и дневна светлина</string>
+    <string name="widget_chart_label">Графикон со временска прогноза за 48 часа</string>
+    <string name="widget_weekly_chart_label">Графикон со временска прогноза за 7 дена</string>
 </resources>

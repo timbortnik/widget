@@ -19,9 +19,11 @@ class NativeSvgService {
   // ============ Weather Fetching ============
 
   /// Reason for the most recent failed [fetchWeather] — the native error
-  /// message (e.g. `HTTP 429`, `UnknownHostException: ...`), or null after a
-  /// success. Surfaced on the error screen for diagnostics.
+  /// message (e.g. `HTTP 429` or [noConnection]), or null after a success.
   static String? lastFetchError;
+
+  /// The [lastFetchError] when the server can't be reached at all.
+  static const noConnection = 'NO_CONNECTION';
 
   /// Fetch weather data via native Kotlin HTTP client.
   /// Weather is saved to SharedPreferences for later use.

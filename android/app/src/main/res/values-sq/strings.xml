@@ -4,4 +4,6 @@
     <string name="widget_description">Meteogram me temperaturë, reshje dhe dritë ditore</string>
     <string name="widget_placeholder">Prekni për të ngarkuar parashikimin</string>
     <string name="widget_weekly_description">Meteogram 7-ditor me temperaturë, reshje dhe dritë ditore</string>
+    <string name="widget_chart_label">Grafiku i parashikimit të motit për 48 orë</string>
+    <string name="widget_weekly_chart_label">Grafiku i parashikimit të motit për 7 ditë</string>
 </resources>

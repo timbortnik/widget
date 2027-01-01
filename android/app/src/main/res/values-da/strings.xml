@@ -4,4 +4,6 @@
     <string name="widget_description">Meteogram med temperatur, nedbør og dagslys</string>
     <string name="widget_placeholder">Tryk for at indlæse vejrudsigt</string>
     <string name="widget_weekly_description">7-dages meteogram med temperatur, nedbør og dagslys</string>
+    <string name="widget_chart_label">48-timers vejrudsigtsdiagram</string>
+    <string name="widget_weekly_chart_label">7-dages vejrudsigtsdiagram</string>
 </resources>
