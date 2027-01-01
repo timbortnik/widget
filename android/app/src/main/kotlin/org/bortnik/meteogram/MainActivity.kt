@@ -9,7 +9,6 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.net.Uri
 import android.provider.Settings
-import android.text.format.DateFormat
 import android.util.Log
 import com.caverock.androidsvg.SVG
 import io.flutter.embedding.android.FlutterActivity
@@ -378,10 +377,7 @@ class MainActivity : FlutterActivity() {
             width = width.toDouble(),
             height = height.toDouble(),
             locale = Locale.getDefault(),
-            usesFahrenheit = usesFahrenheit,
-            use24HourFormat = DateFormat.is24HourFormat(this),
-            labelStepHours = if (weekly) 24 else 12,
-            labelFormat = if (weekly) TimeLabelFormat.WEEKDAY else TimeLabelFormat.HOUR
+            usesFahrenheit = usesFahrenheit
         )
     }
 

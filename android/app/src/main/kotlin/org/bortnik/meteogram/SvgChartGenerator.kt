@@ -1,5 +1,7 @@
 package org.bortnik.meteogram
 
+import android.graphics.Paint
+import android.graphics.Typeface
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
@@ -213,16 +215,6 @@ data class SvgChartColors(
 }
 
 /**
- * Format to use for time labels along the X axis.
- */
-enum class TimeLabelFormat {
-    /** Hour of day ("15" or "3 PM"). Used by the 48h meteogram. */
-    HOUR,
-    /** Short weekday abbreviation ("Sat"). Used by the weekly meteogram. */
-    WEEKDAY
-}
-
-/**
  * Hourly weather data for chart generation.
  */
 data class HourlyData(
@@ -245,8 +237,11 @@ data class HourlyData(
  * Chart visual constants for SVG generation.
  */
 object ChartConstants {
-    /** Time label font size as ratio of chart width (4% of width). */
+    /** Day name font size as ratio of chart width (4% of width). */
     const val TIME_FONT_SIZE_RATIO = 0.04
+
+    /** Width of the lines between days as ratio of chart width. */
+    const val DAY_LINE_WIDTH_RATIO = 0.002
 
     /** Temperature label font size as ratio of chart width (4.5% of width). */
     const val TEMP_FONT_SIZE_RATIO = 0.045
@@ -278,7 +273,6 @@ class SvgChartGenerator {
 
     private var locale: Locale = Locale.getDefault()
     private var usesFahrenheit: Boolean = false
-    private var use24HourFormat: Boolean = true
 
     /**
      * Generate SVG chart string.
@@ -292,10 +286,7 @@ class SvgChartGenerator {
      * @param height Chart height in pixels
      * @param locale Locale for time formatting
      * @param usesFahrenheit Whether to display temperature in Fahrenheit
-     * @param use24HourFormat Whether to use 24-hour time format (false = 12-hour with AM/PM)
      * @param usePastFade Whether to fade past data
-     * @param labelStepHours Spacing between X-axis labels and grid lines, in hours
-     * @param labelFormat Format for X-axis labels (hour of day vs weekday)
      * @param faded Whether to fade the whole chart, to show the forecast is outdated
      * @return SVG string
      */
@@ -309,15 +300,11 @@ class SvgChartGenerator {
         height: Double,
         locale: Locale = Locale.getDefault(),
         usesFahrenheit: Boolean = false,
-        use24HourFormat: Boolean = true,
         usePastFade: Boolean = true,
-        labelStepHours: Int = 12,
-        labelFormat: TimeLabelFormat = TimeLabelFormat.HOUR,
         faded: Boolean = false
     ): String {
         this.locale = locale
         this.usesFahrenheit = usesFahrenheit
-        this.use24HourFormat = use24HourFormat
 
         if (data.isEmpty()) {
             return """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width.toInt()} ${height.toInt()}"></svg>"""
@@ -328,7 +315,7 @@ class SvgChartGenerator {
         val current = data[nowIndex.coerceIn(0, data.size - 1)].temperature
         return render(
             data, nowIndex, latitude, longitude, colors.atTemperature(current),
-            width, height, usePastFade, labelStepHours, labelFormat, faded
+            width, height, usePastFade, faded
         )
     }
 
@@ -341,8 +328,6 @@ class SvgChartGenerator {
         width: Double,
         height: Double,
         usePastFade: Boolean,
-        labelStepHours: Int,
-        labelFormat: TimeLabelFormat,
         faded: Boolean
     ): String {
         val svg = StringBuilder()
@@ -392,26 +377,12 @@ class SvgChartGenerator {
         val nowX = (nowIndex.toDouble() / (data.size - 1)) * width
         svg.append("""<line x1="${nowX.toInt()}" y1="0" x2="${nowX.toInt()}" y2="${chartHeight.toInt()}" stroke="${colors.nowIndicator.toHex()}" stroke-width="${colors.nowIndicatorWidth}"/>""")
 
-        // Grid lines. Weekday charts mark every local midnight so each day has
-        // a clear left boundary; hour charts stick to fixed labelStepHours
-        // intervals anchored on now.
-        val step = labelStepHours.coerceAtLeast(1)
-        if (labelFormat == TimeLabelFormat.WEEKDAY) {
-            val gridCalendar = Calendar.getInstance(TimeZone.getDefault())
-            for (i in data.indices) {
-                if (i < 2 || i > data.size - 3) continue
-                gridCalendar.time = Date(data[i].time)
-                if (gridCalendar.get(Calendar.HOUR_OF_DAY) != 0) continue
-                val x = (i.toDouble() / (data.size - 1)) * width
-                svg.append("""<line x1="${x.toInt()}" y1="0" x2="${x.toInt()}" y2="${chartHeight.toInt()}" stroke="${colors.timeLabel.toHex()}" stroke-width="1" opacity="0.5"/>""")
-            }
-        } else {
-            var i = nowIndex + step
-            while (i < data.size - 4) {
-                val x = (i.toDouble() / (data.size - 1)) * width
-                svg.append("""<line x1="${x.toInt()}" y1="0" x2="${x.toInt()}" y2="${chartHeight.toInt()}" stroke="${colors.timeLabel.toHex()}" stroke-width="1" opacity="0.5"/>""")
-                i += step
-            }
+        // A line at every local midnight, where one day ends and the next begins
+        val dayLineWidth = (width * ChartConstants.DAY_LINE_WIDTH_RATIO).coerceIn(2.0, 3.0)
+        for (i in midnights(data)) {
+            if (i < 2 || i > data.size - 3) continue
+            val x = (i.toDouble() / (data.size - 1)) * width
+            svg.append("""<line x1="${x.toInt()}" y1="0" x2="${x.toInt()}" y2="${chartHeight.toInt()}" stroke="${colors.timeLabel.toHex()}" stroke-width="$dayLineWidth" opacity="0.5"/>""")
         }
 
         svg.append("</g>")
@@ -419,8 +390,7 @@ class SvgChartGenerator {
         // Temperature labels (outside mask for full opacity)
         writeTempLabels(svg, data, colors, width, chartHeight, nowFraction)
 
-        // Time labels
-        writeTimeLabels(svg, data, nowIndex, colors, width, height, chartHeight, step, labelFormat)
+        writeDayLabels(svg, data, colors, width, height, chartHeight)
 
         if (faded) svg.append("</g>")
         svg.append("</svg>")
@@ -725,20 +695,31 @@ class SvgChartGenerator {
     }
 
     /**
-     * Write time labels to SVG.
+     * Indices of the first hour of each local day after the first one. Compares days
+     * instead of looking for hour 0, which clock changes can skip.
      */
-    private fun writeTimeLabels(
+    private fun midnights(data: List<HourlyData>): List<Int> {
+        val calendar = Calendar.getInstance(TimeZone.getDefault())
+        val dayOfYear = data.map {
+            calendar.timeInMillis = it.time
+            calendar.get(Calendar.DAY_OF_YEAR)
+        }
+        return (1 until data.size).filter { dayOfYear[it] != dayOfYear[it - 1] }
+    }
+
+    /**
+     * Write each day's name at its noon. A day whose noon isn't on the chart, or is
+     * so close to an edge that the name would be cut off, has no name.
+     */
+    private fun writeDayLabels(
         svg: StringBuilder,
         data: List<HourlyData>,
-        nowIndex: Int,
         colors: SvgChartColors,
         width: Double,
         height: Double,
-        chartHeight: Double,
-        stepHours: Int,
-        format: TimeLabelFormat
+        chartHeight: Double
     ) {
-        val step = stepHours.coerceAtLeast(1)
+        if (data.size < 2) return
         // Font size relative to width
         val fontSize = (width * ChartConstants.TIME_FONT_SIZE_RATIO).toInt()
         // Position labels 60% down in the area below the chart
@@ -746,42 +727,21 @@ class SvgChartGenerator {
         val baseStyle = """font-size="$fontSize" font-weight="600" font-family="sans-serif" text-anchor="middle" dominant-baseline="middle""""
         val strokeStyle = """$baseStyle fill="none" stroke="${colors.outlineColor.toHex()}" stroke-width="${colors.outlineWidth}" stroke-opacity="${colors.outlineOpacity}""""
         val fillStyle = """$baseStyle fill="${colors.timeLabel.toHex()}""""
+        val paint = Paint().apply {
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+            textSize = fontSize.toFloat()
+        }
+        val calendar = Calendar.getInstance(TimeZone.getDefault())
 
-        if (format == TimeLabelFormat.WEEKDAY) {
-            // Weekday labels sit at local noon of each day so the label sits
-            // in the middle of "its" day on the chart. The step controls how
-            // many days apart labels are (e.g. 48h = every other day), and
-            // the sequence is anchored on "today" so the first visible label
-            // is today rather than whichever day the past window starts on.
-            val dayStep = (step / 24).coerceAtLeast(1)
-            val calendar = Calendar.getInstance(TimeZone.getDefault())
-            calendar.time = Date(data[nowIndex.coerceIn(data.indices)].time)
-            val todayOrdinal = calendar.get(Calendar.YEAR) * 400 + calendar.get(Calendar.DAY_OF_YEAR)
-            for (i in data.indices) {
-                if (i < 2 || i > data.size - 3) continue
-                calendar.time = Date(data[i].time)
-                if (calendar.get(Calendar.HOUR_OF_DAY) != 12) continue
-                val delta = calendar.get(Calendar.YEAR) * 400 + calendar.get(Calendar.DAY_OF_YEAR) - todayOrdinal
-                if (delta < 0 || delta % dayStep != 0) continue
-                val timeStr = formatWeekday(Date(data[i].time))
-                val x = (i.toDouble() / (data.size - 1)) * width
-                svg.append("""<text x="${x.toInt()}" y="${labelY.toInt()}" $strokeStyle>$timeStr</text>""")
-                svg.append("""<text x="${x.toInt()}" y="${labelY.toInt()}" $fillStyle>$timeStr</text>""")
-            }
-        } else {
-            var i = nowIndex
-            while (i < data.size - 4) {
-                val offset = i - nowIndex
-                if (offset >= 0 && offset % step == 0) {
-                    val date = Date(data[i].time)
-                    val timeStr = formatHourOnly(date)
-                    val x = (i.toDouble() / (data.size - 1)) * width
-
-                    svg.append("""<text x="${x.toInt()}" y="${labelY.toInt()}" $strokeStyle>$timeStr</text>""")
-                    svg.append("""<text x="${x.toInt()}" y="${labelY.toInt()}" $fillStyle>$timeStr</text>""")
-                }
-                i++
-            }
+        for (i in data.indices) {
+            calendar.timeInMillis = data[i].time
+            if (calendar.get(Calendar.HOUR_OF_DAY) != 12) continue
+            val name = formatWeekday(Date(data[i].time))
+            val x = (i.toDouble() / (data.size - 1)) * width
+            val halfName = paint.measureText(name) / 2 + fontSize * 0.2
+            if (x < halfName || x > width - halfName) continue
+            svg.append("""<text x="${x.toInt()}" y="${labelY.toInt()}" $strokeStyle>$name</text>""")
+            svg.append("""<text x="${x.toInt()}" y="${labelY.toInt()}" $fillStyle>$name</text>""")
         }
     }
 
@@ -801,25 +761,6 @@ class SvgChartGenerator {
             android.icu.text.DateFormatSymbols.SHORT
         )
         return shortNames[dayOfWeek]
-    }
-
-    /**
-     * Format time to show only hour (locale-aware: "3 PM" or "15").
-     */
-    private fun formatHourOnly(date: Date): String {
-        val calendar = Calendar.getInstance().apply {
-            time = date
-            timeZone = TimeZone.getDefault()
-        }
-        val hour = calendar.get(Calendar.HOUR_OF_DAY)
-
-        return if (!use24HourFormat) {
-            val hour12 = if (hour == 0) 12 else if (hour > 12) hour - 12 else hour
-            val amPm = if (hour < 12) "AM" else "PM"
-            "$hour12 $amPm"
-        } else {
-            hour.toString()
-        }
     }
 
     // ==================== Scientific Calculations ====================

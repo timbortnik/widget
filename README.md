@@ -23,7 +23,7 @@ chart. Powered by the free Open-Meteo API.
   - Precipitation bars
   - Daylight intensity (computed from cloud cover and sun position)
   - Current time marker
-  - Weekday labels (weekly) / hour labels (48h)
+  - A line at every midnight and the name of each day
 - **Smart refresh**:
   - Foreground timer checks every minute for stale data (>15 min) and
     redraws at half-hour boundaries

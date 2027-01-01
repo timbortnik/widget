@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 7-day weekly meteogram widget. Structurally identical to meteogram_widget.xml;
-     the provider draws a longer time range with weekday labels. -->
+     the provider draws a longer time range. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
