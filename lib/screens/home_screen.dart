@@ -83,6 +83,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// Tells when the forecast was downloaded, once that is over a day ago.
   String? _outdatedLabel;
   String? _locationName;
+
+  /// The user has switched to another place, but its forecast hasn't loaded yet.
+  bool _placeChangePending = false;
   bool _loading = true;
   String? _error;
   LocationSource _locationSource = LocationSource.gps;
@@ -180,24 +183,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // First, immediately show cached data if available (same as widget)
     final hasCached = await NativeSvgService.hasWeatherData();
     if (hasCached) {
-      final cachedTemp = await NativeSvgService.getCurrentTemperatureCelsius();
-      final cachedTime = await NativeSvgService.getLastWeatherUpdate();
-      final cachedCity = await NativeSvgService.getCachedCityName();
-      final cachedSource = await NativeSvgService.getCachedLocationSource();
-      setState(() {
-        _currentTemperatureCelsius = cachedTemp;
-        _weatherFetchedAt = cachedTime;
-        _locationName = cachedCity;
-        if (cachedSource != null) {
-          _locationSource = LocationSource.values.firstWhere(
-            (s) => s.name == cachedSource,
-            orElse: () => LocationSource.gps,
-          );
-        }
-        _loading = false;
-        _lastDisplayHour = DateTime.now().minute >= 30 ? (DateTime.now().hour + 1) % 24 : DateTime.now().hour;
-        _invalidateChartCaches();
-      });
+      await _showCachedForecast();
       debugPrint('Showing cached data immediately: $_weatherFetchedAt');
     }
 
@@ -238,9 +224,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
     _lastDisplayHour ??= displayHour;
 
-    // Check if data is stale
+    // Check if data is stale, or still for the place the user has switched from
     final age = now.difference(_weatherFetchedAt!);
-    if (age >= kWeatherStalenessThreshold) {
+    if (age >= kWeatherStalenessThreshold || _placeChangePending) {
       debugPrint('Data is ${age.inMinutes} min old, refreshing...');
       _loadWeather(showLoadingIndicator: false);
     }
@@ -360,19 +346,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
     final isStale = await NativeSvgService.isCacheStale();
     if (isStale || wasResized || themeChanged || cacheIsNewer) {
-      final cachedTemp = await NativeSvgService.getCurrentTemperatureCelsius();
-      final cachedCity = await NativeSvgService.getCachedCityName();
       if (cachedTime != null) {
         if (cacheIsNewer) {
           debugPrint('Cache is newer than in-memory data, syncing: $cachedTime > $_weatherFetchedAt');
         }
-        setState(() {
-          _currentTemperatureCelsius = cachedTemp;
-          _weatherFetchedAt = cachedTime;
-          _locationName = cachedCity;
-          _lastDisplayHour = DateTime.now().minute >= 30 ? (DateTime.now().hour + 1) % 24 : DateTime.now().hour;
-          _invalidateChartCaches();
-        });
+        await _showCachedForecast();
         // Update widget after frame is rendered
         WidgetsBinding.instance.addPostFrameCallback((_) async {
           await _updateWidget();
@@ -400,6 +378,30 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     } finally {
       _isUpdatingWidget = false;
     }
+  }
+
+  /// Show the saved forecast and the place it is for.
+  Future<void> _showCachedForecast() async {
+    final temperature = await NativeSvgService.getCurrentTemperatureCelsius();
+    final fetchedAt = await NativeSvgService.getLastWeatherUpdate();
+    final city = await NativeSvgService.getCachedCityName();
+    final source = await NativeSvgService.getCachedLocationSource();
+    if (!mounted) return;
+    setState(() {
+      _currentTemperatureCelsius = temperature;
+      _weatherFetchedAt = fetchedAt;
+      _locationName = city;
+      if (source != null) {
+        _locationSource = LocationSource.values.firstWhere(
+          (s) => s.name == source,
+          orElse: () => LocationSource.gps,
+        );
+      }
+      _error = null;
+      _loading = false;
+      _lastDisplayHour = DateTime.now().minute >= 30 ? (DateTime.now().hour + 1) % 24 : DateTime.now().hour;
+      _invalidateChartCaches();
+    });
   }
 
   Future<void> _loadWeather({
@@ -439,6 +441,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       final success = await NativeSvgService.fetchWeather(
         latitude: location.latitude,
         longitude: location.longitude,
+        city: location.city,
+        source: location.source.name,
       );
 
       if (!success) {
@@ -447,22 +451,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         );
       }
 
-      // Read the cached values (Kotlin saves current temp and timestamp)
-      final temp = await NativeSvgService.getCurrentTemperatureCelsius();
-      final fetchedAt = await NativeSvgService.getLastWeatherUpdate();
-
-      setState(() {
-        _currentTemperatureCelsius = temp;
-        _weatherFetchedAt = fetchedAt;
-        _locationName = location.city;
-        _locationSource = location.source;
-        _loading = false;
-        _lastDisplayHour = DateTime.now().minute >= 30 ? (DateTime.now().hour + 1) % 24 : DateTime.now().hour;
-        _invalidateChartCaches();
-      });
-
-      // Cache location info for offline use
-      await NativeSvgService.cacheLocationInfo(location.city, _locationSource.name);
+      _placeChangePending = false;
+      await _showCachedForecast();
 
       // Update widget after frame is rendered
       WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -472,24 +462,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       // Try to use cached weather data on any failure
       final hasCached = await NativeSvgService.hasWeatherData();
       if (hasCached) {
-        final cachedTemp = await NativeSvgService.getCurrentTemperatureCelsius();
-        final cachedTime = await NativeSvgService.getLastWeatherUpdate();
-        final cachedCity = await NativeSvgService.getCachedCityName();
-        final cachedSource = await NativeSvgService.getCachedLocationSource();
-        setState(() {
-          _currentTemperatureCelsius = cachedTemp;
-          _weatherFetchedAt = cachedTime;
-          _locationName = cachedCity;
-          if (cachedSource != null) {
-            _locationSource = LocationSource.values.firstWhere(
-              (s) => s.name == cachedSource,
-              orElse: () => LocationSource.gps,
-            );
-          }
-          _loading = false;
-          _lastDisplayHour = DateTime.now().minute >= 30 ? (DateTime.now().hour + 1) % 24 : DateTime.now().hour;
-          _invalidateChartCaches();
-        });
+        await _showCachedForecast();
 
         // Update widget with cached data
         WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -1223,6 +1196,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final access = await _locationService.requestGpsAccess();
     if (access == GpsAccess.granted) {
       await _locationService.useGpsLocation();
+      _placeChangePending = true;
       await _loadWeather(userTriggered: true);
       return;
     }
@@ -1257,6 +1231,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       city.longitude,
       city: city.name,
     );
+    _placeChangePending = true;
     await _loadWeather(userTriggered: true);
   }
 

@@ -1,6 +1,7 @@
 package org.bortnik.meteogram
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.util.Log
 import org.json.JSONArray
 import org.json.JSONObject
@@ -33,39 +34,84 @@ object WeatherFetcher {
      */
     data class FetchResult(val success: Boolean, val error: String? = null)
 
+    /** Where a forecast is for, with the name and source ("gps"/"manual") the app shows. */
+    data class Place(val latitude: Float, val longitude: Float, val city: String?, val source: String?) {
+        /** Whether both have the same coordinates; the name may differ or be unknown. */
+        fun isSameSpot(other: Place?): Boolean =
+            latitude == other?.latitude && longitude == other.longitude
+    }
+
+    private fun prefs(context: Context): SharedPreferences =
+        context.getSharedPreferences(WidgetUtils.PREFS_NAME, Context.MODE_PRIVATE)
+
+    private fun forecastPlace(prefs: SharedPreferences): Place? {
+        val latitude = prefs.getFloat("cached_latitude", 0f)
+        val longitude = prefs.getFloat("cached_longitude", 0f)
+        if (latitude == 0f && longitude == 0f) return null
+        return Place(
+            latitude, longitude,
+            prefs.getString("cached_city_name", null), prefs.getString("cached_location_source", null)
+        )
+    }
+
+    private fun requestedPlace(prefs: SharedPreferences): Place? {
+        // Installs updated from 1.3.9 or older have only the forecast's place until the app is opened
+        if (!prefs.contains("requested_latitude")) return forecastPlace(prefs)
+        return Place(
+            prefs.getFloat("requested_latitude", 0f), prefs.getFloat("requested_longitude", 0f),
+            prefs.getString("requested_city_name", null), prefs.getString("requested_location_source", null)
+        )
+    }
+
+    /** Remember the place the user wants, for background updates, even if loading its forecast fails. */
+    internal fun requestPlace(context: Context, place: Place) {
+        prefs(context).edit()
+            .putFloat("requested_latitude", place.latitude)
+            .putFloat("requested_longitude", place.longitude)
+            .putString("requested_city_name", place.city)
+            .putString("requested_location_source", place.source)
+            .apply()
+    }
+
+    /** Whether the saved forecast is for another place than the user wants. */
+    fun isForecastForOtherPlace(context: Context): Boolean {
+        val prefs = prefs(context)
+        return requestedPlace(prefs)?.isSameSpot(forecastPlace(prefs)) == false
+    }
+
     /**
-     * Fetch weather data synchronously and save to SharedPreferences.
-     * Uses cached location from SharedPreferences.
+     * Fetch the forecast for the place the user wants and redraw the widgets.
      * Call from background thread only.
      */
     fun fetchAndUpdateSync(context: Context) {
-        val prefs = context.getSharedPreferences(WidgetUtils.PREFS_NAME, Context.MODE_PRIVATE)
-
-        // Get cached location
-        val latitude = prefs.getFloat("cached_latitude", 0f).toDouble()
-        val longitude = prefs.getFloat("cached_longitude", 0f).toDouble()
-
-        if (latitude == 0.0 && longitude == 0.0) {
-            Log.w(TAG, "No cached location available")
+        val place = requestedPlace(prefs(context))
+        if (place == null) {
+            Log.w(TAG, "No location available")
             return
         }
-
-        if (fetchWeatherSync(context, latitude, longitude).success) {
-            // Trigger widget update
+        if (fetchWeatherSync(context, place).success) {
             WidgetUtils.rerenderAllWidgetsNative(context)
         }
     }
 
     /**
-     * Fetch weather data synchronously for given coordinates.
-     * Saves to SharedPreferences. Does NOT trigger widget update (caller's responsibility).
+     * Fetch the forecast for a [place] the app asks for. If that fails and the saved
+     * forecast is for another place, try again as soon as there is a connection.
      * Call from background thread only.
-     * @return a [FetchResult] — success flag plus, on failure, the reason.
      */
-    fun fetchWeatherSync(context: Context, latitude: Double, longitude: Double): FetchResult {
-        Log.d(TAG, "Fetching weather for $latitude, $longitude")
+    fun fetchRequestedSync(context: Context, place: Place): FetchResult {
+        requestPlace(context, place)
+        val result = fetchWeatherSync(context, place)
+        if (!result.success && isForecastForOtherPlace(context)) {
+            WeatherUpdateWorker.enqueueRetry(context)
+        }
+        return result
+    }
 
-        val (jsonResponse, fetchError) = fetchFromApi(latitude, longitude)
+    private fun fetchWeatherSync(context: Context, place: Place): FetchResult {
+        Log.d(TAG, "Fetching weather for ${place.latitude}, ${place.longitude}")
+
+        val (jsonResponse, fetchError) = fetchFromApi(place.latitude.toDouble(), place.longitude.toDouble())
         if (jsonResponse == null) {
             Log.e(TAG, "Failed to fetch weather from API")
             return FetchResult(false, fetchError ?: "Failed to fetch weather from API")
@@ -78,30 +124,40 @@ object WeatherFetcher {
             return FetchResult(false, "Failed to parse weather data")
         }
 
-        // Save to SharedPreferences
-        // Note: Values read by Dart via home_widget must be stored as strings
-        val prefs = context.getSharedPreferences(WidgetUtils.PREFS_NAME, Context.MODE_PRIVATE)
-        val now = System.currentTimeMillis()
+        saveForecast(context, place, cachedJson)
+        return FetchResult(true)
+    }
+
+    /**
+     * Save a forecast together with its place, so that they always match. Dropped if
+     * the user has chosen another place while it was loading.
+     */
+    internal fun saveForecast(context: Context, place: Place, cachedJson: JSONObject) {
+        val prefs = prefs(context)
+        if (requestedPlace(prefs)?.isSameSpot(place) == false) {
+            Log.d(TAG, "Another place was chosen meanwhile, dropping this forecast")
+            return
+        }
 
         // Extract current temperature using same logic as Dart's getNowIndex()
         val currentTemp = extractCurrentTemperature(cachedJson)
 
+        // Values read by Dart must be stored as strings
         prefs.edit()
             .putString("cached_weather", cachedJson.toString())
-            .putFloat("cached_latitude", latitude.toFloat())
-            .putFloat("cached_longitude", longitude.toFloat())
-            // Store as string for home_widget compatibility (Dart reads via HomeWidget.getWidgetData)
-            .putString(WidgetUtils.KEY_LAST_WEATHER_UPDATE, now.toString())
+            .putFloat("cached_latitude", place.latitude)
+            .putFloat("cached_longitude", place.longitude)
+            .putString("cached_city_name", place.city)
+            .putString("cached_location_source", place.source)
+            .putString(WidgetUtils.KEY_LAST_WEATHER_UPDATE, System.currentTimeMillis().toString())
             .apply {
                 if (currentTemp != null) {
-                    // Store as string for home_widget compatibility
                     putString("current_temperature_celsius", currentTemp.toString())
                 }
             }
             .apply()
 
         Log.d(TAG, "Weather data cached successfully, current temp: $currentTemp°C")
-        return FetchResult(true)
     }
 
     /**

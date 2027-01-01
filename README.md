@@ -42,7 +42,7 @@ chart. Powered by the free Open-Meteo API.
 - **Locale-aware units** (°F for US/Liberia/Myanmar, °C elsewhere; 12/24h time)
 - **Offline support** with smart caching:
   - Automatic cache fallback when offline
-  - Fibonacci retry backoff (1, 2, 3, 5, 8 min) for background refresh
+  - After a failed city change, tries again as soon as there is a connection
   - Outdated forecasts (over 12 hours old) are faded and show when they were updated
   - Cached location and city name preserved
 - **No API key required** — uses free Open-Meteo API

@@ -95,10 +95,15 @@ class MainActivity : FlutterActivity() {
                         return@setMethodCallHandler
                     }
 
+                    val place = WeatherFetcher.Place(
+                        latitude.toFloat(), longitude.toFloat(),
+                        call.argument<String>("city"), call.argument<String>("source")
+                    )
+
                     // Run on background thread
                     Thread {
                         try {
-                            val fetchResult = WeatherFetcher.fetchWeatherSync(this, latitude, longitude)
+                            val fetchResult = WeatherFetcher.fetchRequestedSync(this, place)
                             runOnUiThread {
                                 if (fetchResult.success) {
                                     result.success(true)

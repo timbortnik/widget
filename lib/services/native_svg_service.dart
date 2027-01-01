@@ -25,16 +25,22 @@ class NativeSvgService {
 
   /// Fetch weather data via native Kotlin HTTP client.
   /// Weather is saved to SharedPreferences for later use.
+  /// Saves [city] and [source] with it. Background updates use this place from now
+  /// on, even if this fails.
   /// Returns true on success, false on failure ([lastFetchError] holds why).
   static Future<bool> fetchWeather({
     required double latitude,
     required double longitude,
+    required String? city,
+    required String source,
   }) async {
     lastFetchError = null;
     try {
       final result = await _channel.invokeMethod<bool>('fetchWeather', {
         'latitude': latitude,
         'longitude': longitude,
+        'city': city,
+        'source': source,
       });
       return result ?? false;
     } on PlatformException catch (e) {
@@ -128,18 +134,6 @@ class NativeSvgService {
 
     final age = DateTime.now().millisecondsSinceEpoch - lastUpdate;
     return age > _staleThreshold.inMilliseconds;
-  }
-
-  // ============ Cache Writing ============
-
-  /// Save location info to cache for offline display.
-  static Future<void> cacheLocationInfo(String? cityName, String? locationSource) async {
-    if (cityName != null) {
-      await WidgetStore.saveWidgetData<String>(_keyCachedCityName, cityName);
-    }
-    if (locationSource != null) {
-      await WidgetStore.saveWidgetData<String>(_keyCachedLocationSource, locationSource);
-    }
   }
 
   /// Chart rendering modes for the native generator.
