@@ -42,6 +42,21 @@ class _OfflineHttpClient extends Fake implements HttpClient {
 /// Note: HomeScreen has a periodic timer for auto-refresh, so we use
 /// pump() with specific durations instead of pumpAndSettle() to avoid timeouts.
 void main() {
+  test('charts go side by side on landscape and square screens', () {
+    for (final (name, size, expected) in const [
+      ('phone', Size(411, 891), false),
+      ('phone, landscape', Size(891, 411), true),
+      ('foldable, 1:1', Size(802, 802), true),
+      ('foldable, slightly tall', Size(791, 820), true),
+      ('foldable, 4:3 landscape', Size(1024, 768), true),
+      ('foldable, 4:3 portrait', Size(768, 1024), false),
+      ('tablet, portrait', Size(800, 1280), false),
+      ('phone, square split screen', Size(411, 440), false),
+    ]) {
+      expect(chartsSideBySide(size), expected, reason: name);
+    }
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
 
   // Mock data for tests - use current timestamp to avoid staleness refresh loops

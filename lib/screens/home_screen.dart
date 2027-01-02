@@ -43,6 +43,15 @@ Widget _identified(
   );
 }
 
+/// Whether the two charts go side by side instead of one above the other.
+///
+/// Always in landscape. Also on the roughly square screen of an unfolded
+/// foldable, where stacked charts don't fit without scrolling. Narrow windows
+/// that happen to be square (split screen) stay stacked.
+bool chartsSideBySide(Size window) =>
+    window.width > window.height ||
+    (window.width >= 600 && window.height < window.width * 1.2);
+
 /// Main home screen displaying the meteogram.
 class HomeScreen extends StatefulWidget {
   final MaterialYouColors? materialYouColors;
@@ -829,9 +838,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               // Unified weather card: temperature + legend + chart
               Center(
               child: Container(
-                // Landscape now hosts two charts side by side; give the card
+                // With two charts side by side, give the card
                 // more horizontal room than the single-chart layout needed.
-                constraints: MediaQuery.of(context).orientation == Orientation.landscape
+                constraints: chartsSideBySide(MediaQuery.sizeOf(context))
                     ? BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.95)
                     : null,
                   padding: const EdgeInsets.all(16),
@@ -912,13 +921,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         ),
                       const SizedBox(height: 16),
                       // Meteograph charts - 48h on top/left, 7-day stacked/next to it.
-                      // Portrait = Column, landscape = Row (each chart gets half width).
-                      // Use device orientation (not layout constraints), since the enclosing
+                      // Column, or Row (each chart gets half width).
+                      // Use the window size (not layout constraints), since the enclosing
                       // card is width-constrained and would otherwise always look portrait.
                       Builder(
                         builder: (context) {
-                          final orientation = MediaQuery.of(context).orientation;
-                          if (orientation == Orientation.landscape) {
+                          if (chartsSideBySide(MediaQuery.sizeOf(context))) {
                             return Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -1094,15 +1102,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
 
     // The buttons' 48dp tap targets add 4dp above and below what is drawn.
-    // One row in landscape, where height is short and the charts need it.
-    final landscape = MediaQuery.orientationOf(context) == Orientation.landscape;
+    // One row where height is short and the charts need it.
+    final wide = chartsSideBySide(MediaQuery.sizeOf(context));
     return Container(
       width: double.infinity,
-      padding: landscape
+      padding: wide
           ? const EdgeInsets.symmetric(horizontal: 16, vertical: 8)
           : const EdgeInsets.fromLTRB(16, 16, 16, 12),
       decoration: decoration,
-      child: landscape
+      child: wide
           ? Row(
               children: [
                 Expanded(child: prompt),
