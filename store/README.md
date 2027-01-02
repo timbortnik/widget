@@ -8,7 +8,10 @@ This directory contains assets for the Google Play Store listing.
 |------|------------|-------------|
 | `icon-512.png` | 512x512 | Hi-res app icon |
 | `feature-graphic.png` | 1024x500 | Banner at top of store listing |
-| `screenshots/*.png` | 1080x1920+ | Phone screenshots (min 2, max 8) |
+| `screenshots/*.png` | 1440x2560 | Phone screenshots (min 2, max 8). Keep at least four at 9:16 and 1080+ px wide: Google Play needs them for its larger recommendation layouts |
+
+`screenshots/screen*_thumb.png` are 400 px wide copies for forum posts, not for Google Play.
+Posts elsewhere may link to the screenshots and thumbnails, so replace the pictures but keep the file names.
 
 ## Optional Files
 
