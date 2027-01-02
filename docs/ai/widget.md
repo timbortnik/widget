@@ -144,6 +144,10 @@ that Android has frozen (battery usage "Restricted") can't redraw, so it can't t
 3. Generates light **and** dark SVGs with `SvgChartGenerator.generate(...)` and
    rasterises each to a `Bitmap` in memory (`generateChartBitmap`), then
    `setImageViewBitmap` on the two `ImageView`s.
+   This happens once per size the launcher may show the widget at
+   (`WidgetUtils.widgetSizes`: portrait, landscape, folded, unfolded), and the
+   launcher picks the matching version. All sizes share one bitmap budget
+   (`WidgetUtils.clampChartSizes`).
 4. Falls back to any previously-saved SVG file paths (`svg_path_light_<id>` /
    `svg_path_dark_<id>`) if in-memory generation fails.
 5. If there's still no chart (e.g. no weather cached yet), shows the

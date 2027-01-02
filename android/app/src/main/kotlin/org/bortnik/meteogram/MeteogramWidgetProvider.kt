@@ -12,6 +12,7 @@ import android.os.Build
 import android.graphics.Canvas
 import android.os.Bundle
 import android.util.Log
+import android.util.SizeF
 import android.util.TypedValue
 import android.view.ContextThemeWrapper
 import android.view.View
@@ -71,6 +72,32 @@ open class MeteogramWidgetProvider : AppWidgetProvider() {
             context, AppWidgetManager.INVALID_APPWIDGET_ID, prefs, weatherData, widthPx, heightPx,
             nativeOnly = true
         )
+    }
+
+    // One size the widget can be shown at: what the launcher calls it, and the
+    // pixel size of the chart drawn for it.
+    private class ChartSize(val dp: SizeF, val widthPx: Int, val heightPx: Int)
+
+    private fun chartSizes(context: Context, options: Bundle): List<ChartSize> {
+        val density = context.resources.displayMetrics.density
+        val sizes = WidgetUtils.widgetSizes(options)
+        val px = WidgetUtils.clampChartSizes(
+            context,
+            sizes.map { Pair((it.width * density).toInt(), (it.height * density).toInt()) }
+        )
+        return sizes.zip(px) { dp, (w, h) -> ChartSize(dp, w, h) }
+    }
+
+    // For when the launcher gives no size: the last known one, or a default.
+    private fun fallbackSize(context: Context, prefs: SharedPreferences, widgetId: Int): ChartSize {
+        // Saved dims can predate clampChartDimensions (e.g. upgraded from a build
+        // that stored the raw launcher size), so clamp them too: a stale over-budget
+        // value would otherwise OOM Bitmap.createBitmap and crash the receiver.
+        val (w, h) = getWidgetDimensions(prefs, widgetId)
+            ?.let { WidgetUtils.clampChartDimensions(context, it.first, it.second) }
+            ?: Pair(WidgetUtils.DEFAULT_WIDTH_PX, WidgetUtils.DEFAULT_HEIGHT_PX)
+        val density = context.resources.displayMetrics.density
+        return ChartSize(SizeF(w / density, h / density), w, h)
     }
 
     private fun saveWidgetDimensions(prefs: SharedPreferences, widgetId: Int, widthPx: Int, heightPx: Int, density: Float) {
@@ -280,36 +307,49 @@ open class MeteogramWidgetProvider : AppWidgetProvider() {
      * identical; halving both dimensions quarters the bitmap memory and almost
      * always fits on the first retry.
      *
+     * @param sizes every size the widget can be shown at; the launcher picks the
+     *   matching one, e.g. when the home screen rotates.
      * @param buildViews builds the complete RemoteViews for the given pixel size,
      *   or null if there's nothing to show at that size (caller handles it).
      */
     private fun updateWidgetWithRetry(
         appWidgetManager: AppWidgetManager,
         appWidgetId: Int,
-        widthPx: Int,
-        heightPx: Int,
+        sizes: List<ChartSize>,
         buildViews: (width: Int, height: Int) -> RemoteViews?
     ) {
-        var w = widthPx
-        var h = heightPx
+        var divisor = 1
         for (attempt in 0 until MAX_UPDATE_ATTEMPTS) {
-            val views = buildViews(w, h) ?: return
+            val bySize = sizes.mapNotNull { size ->
+                buildViews(size.widthPx / divisor, size.heightPx / divisor)?.let { size.dp to it }
+            }
+            val views = combineSizes(bySize) ?: return
             try {
                 appWidgetManager.updateAppWidget(appWidgetId, views)
                 if (attempt == 0) {
                     Log.d(logTag, "Updated widget $appWidgetId")
                 } else {
-                    Log.w(logTag, "Updated widget $appWidgetId at reduced ${w}x$h after $attempt retr${if (attempt == 1) "y" else "ies"}")
+                    Log.w(logTag, "Updated widget $appWidgetId at 1/$divisor size after $attempt retr${if (attempt == 1) "y" else "ies"}")
                 }
                 return
             } catch (e: Exception) {
-                Log.e(logTag, "Widget $appWidgetId update rejected at ${w}x$h (attempt ${attempt + 1}/$MAX_UPDATE_ATTEMPTS)", e)
-                w /= 2
-                h /= 2
-                if (w < MIN_CHART_DIMENSION_PX || h < MIN_CHART_DIMENSION_PX) break
+                Log.e(logTag, "Widget $appWidgetId update rejected at 1/$divisor size (attempt ${attempt + 1}/$MAX_UPDATE_ATTEMPTS)", e)
+                divisor *= 2
+                if (sizes.any { minOf(it.widthPx, it.heightPx) / divisor < MIN_CHART_DIMENSION_PX }) break
             }
         }
         Log.e(logTag, "Gave up updating widget $appWidgetId — could not fit launcher bitmap budget")
+    }
+
+    // One RemoteViews that shows the version matching the widget's current size.
+    private fun combineSizes(bySize: List<Pair<SizeF, RemoteViews>>): RemoteViews? = when {
+        bySize.size < 2 -> bySize.firstOrNull()?.second
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+            val (sizes, views) = bySize.unzip()
+            RemoteViews(WidgetUtils.withHeightTolerance(sizes).zip(views).toMap())
+        }
+        // Android 11 can only tell landscape from portrait.
+        else -> RemoteViews(bySize[1].second, bySize[0].second)
     }
 
     /**
@@ -425,27 +465,21 @@ open class MeteogramWidgetProvider : AppWidgetProvider() {
     ) {
         Log.d(logTag, "Widget $appWidgetId resized")
 
-        val minWidth = newOptions.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
-        val maxHeight = newOptions.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
-        val density = context.resources.displayMetrics.density
-        val (widthPx, heightPx) = WidgetUtils.clampChartDimensions(
-            context,
-            (minWidth * density).toInt(),
-            (maxHeight * density).toInt()
-        )
-
-        Log.d(logTag, "Widget $appWidgetId new dimensions: ${minWidth}dp x ${maxHeight}dp = ${widthPx}px x ${heightPx}px")
+        val sizes = chartSizes(context, newOptions)
+        Log.d(logTag, "Widget $appWidgetId new sizes: ${sizes.joinToString { "${it.dp}dp = ${it.widthPx}x${it.heightPx}px" }}")
 
         val prefs = context.getSharedPreferences(WidgetUtils.PREFS_NAME, Context.MODE_PRIVATE)
 
-        saveWidgetDimensions(prefs, appWidgetId, widthPx, heightPx, density)
+        sizes.firstOrNull()?.let {
+            saveWidgetDimensions(prefs, appWidgetId, it.widthPx, it.heightPx, context.resources.displayMetrics.density)
+        }
 
         prefs.edit()
             .putBoolean("widget_resized", true)
             .commit()
 
         val weatherData = WeatherDataParser.parseFromPrefs(context)
-        if (weatherData != null && widthPx > 0 && heightPx > 0) {
+        if (weatherData != null && sizes.isNotEmpty()) {
             Log.d(logTag, "Generating native chart for resize")
 
             var rendered = false
@@ -455,7 +489,7 @@ open class MeteogramWidgetProvider : AppWidgetProvider() {
             // nativeOnly: on resize we want only a freshly generated chart (no
             // stale-file/placeholder fallback), so a null result falls through to
             // the weather fetch below.
-            updateWidgetWithRetry(appWidgetManager, appWidgetId, widthPx, heightPx) { w, h ->
+            updateWidgetWithRetry(appWidgetManager, appWidgetId, sizes) { w, h ->
                 buildWidgetViews(context, appWidgetId, prefs, weatherData, w, h, nativeOnly = true)
                     ?.also { rendered = true }
             }
@@ -491,44 +525,18 @@ open class MeteogramWidgetProvider : AppWidgetProvider() {
 
         for (appWidgetId in appWidgetIds) {
             val options = appWidgetManager.getAppWidgetOptions(appWidgetId)
-            val minWidth = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
-            val maxHeight = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
-            val density = context.resources.displayMetrics.density
+            val sizes = chartSizes(context, options)
+            Log.d(logTag, "Widget $appWidgetId sizes: ${sizes.joinToString { "${it.dp}dp = ${it.widthPx}x${it.heightPx}px" }}")
 
-            val clamped = WidgetUtils.clampChartDimensions(
-                context,
-                (minWidth * density).toInt(),
-                (maxHeight * density).toInt()
-            )
-            var widthPx = clamped.first
-            var heightPx = clamped.second
-
-            Log.d(logTag, "Widget $appWidgetId dimensions: ${minWidth}dp x ${maxHeight}dp = ${widthPx}px x ${heightPx}px")
-
-            if (widthPx > 0 && heightPx > 0) {
-                saveWidgetDimensions(widgetData, appWidgetId, widthPx, heightPx, density)
-            } else {
-                val savedDims = getWidgetDimensions(widgetData, appWidgetId)
-                if (savedDims != null) {
-                    // Saved dims can predate clampChartDimensions (e.g. upgraded
-                    // from a build that stored the raw launcher size), so clamp
-                    // them too — a stale over-budget value here would otherwise
-                    // OOM Bitmap.createBitmap and crash the in-process receiver.
-                    val clampedSaved = WidgetUtils.clampChartDimensions(context, savedDims.first, savedDims.second)
-                    widthPx = clampedSaved.first
-                    heightPx = clampedSaved.second
-                    Log.d(logTag, "Widget $appWidgetId using saved dimensions: ${widthPx}x${heightPx}px")
-                } else {
-                    widthPx = WidgetUtils.DEFAULT_WIDTH_PX
-                    heightPx = WidgetUtils.DEFAULT_HEIGHT_PX
-                    Log.d(logTag, "Widget $appWidgetId using default dimensions: ${widthPx}x${heightPx}px")
-                }
+            sizes.firstOrNull()?.let {
+                saveWidgetDimensions(widgetData, appWidgetId, it.widthPx, it.heightPx, context.resources.displayMetrics.density)
             }
 
-            // Clamping should keep the two chart bitmaps under the launcher's
+            // Clamping should keep the chart bitmaps under the launcher's
             // budget; if a host rejects the update anyway, updateWidgetWithRetry
             // shrinks and retries so the widget never freezes permanently.
-            updateWidgetWithRetry(appWidgetManager, appWidgetId, widthPx, heightPx) { w, h ->
+            val shownSizes = sizes.ifEmpty { listOf(fallbackSize(context, widgetData, appWidgetId)) }
+            updateWidgetWithRetry(appWidgetManager, appWidgetId, shownSizes) { w, h ->
                 buildWidgetViews(context, appWidgetId, widgetData, weatherData, w, h)
             }
         }

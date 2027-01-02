@@ -6,13 +6,16 @@ import android.appwidget.AppWidgetProvider
 import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
+import android.os.Build
 import android.os.Bundle
 import android.text.format.DateFormat
 import android.util.Log
+import android.util.SizeF
 import android.view.View
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.concurrent.Executors
+import kotlin.math.abs
 import kotlin.math.sqrt
 
 /**
@@ -27,6 +30,12 @@ object WidgetUtils {
     // Based on typical 4x4 grid widget at ~3x density: 300dp * 3 ≈ 900px
     const val DEFAULT_WIDTH_PX = 1000
     const val DEFAULT_HEIGHT_PX = 500
+
+    // RemoteViews accepts at most this many sizes.
+    private const val MAX_WIDGET_SIZES = 16
+
+    // See withHeightTolerance.
+    private const val HEIGHT_TOLERANCE = 0.95f
 
     // Staleness threshold for weather data (15 minutes)
     const val STALE_THRESHOLD_MS = 15 * 60 * 1000L
@@ -138,26 +147,70 @@ object WidgetUtils {
      *
      * @return (width, height) in pixels, guaranteed to fit the budget.
      */
-    fun clampChartDimensions(context: Context, widthPx: Int, heightPx: Int): Pair<Int, Int> {
-        if (widthPx <= 0 || heightPx <= 0) return Pair(widthPx, heightPx)
+    fun clampChartDimensions(context: Context, widthPx: Int, heightPx: Int): Pair<Int, Int> =
+        clampChartSizes(context, listOf(Pair(widthPx, heightPx))).first()
+
+    /**
+     * [clampChartDimensions] for a widget that carries one light and one dark chart
+     * per size: all sizes together must fit the budget, so they shrink by the same
+     * factor when they don't.
+     */
+    fun clampChartSizes(context: Context, sizes: List<Pair<Int, Int>>): List<Pair<Int, Int>> {
+        if (sizes.any { (w, h) -> w <= 0 || h <= 0 }) return sizes
 
         val metrics = context.resources.displayMetrics
         val screenArea = metrics.widthPixels.toLong() * metrics.heightPixels.toLong()
-        if (screenArea <= 0L) return Pair(widthPx, heightPx)
+        if (screenArea <= 0L) return sizes
 
         val maxBitmapArea = (screenArea * 0.6).toLong()
-        val requestedArea = widthPx.toLong() * heightPx.toLong()
-        if (requestedArea <= maxBitmapArea) return Pair(widthPx, heightPx)
+        val requestedArea = sizes.sumOf { (w, h) -> w.toLong() * h.toLong() }
+        if (requestedArea <= maxBitmapArea) return sizes
 
         val scale = sqrt(maxBitmapArea.toDouble() / requestedArea.toDouble())
-        val clampedWidth = (widthPx * scale).toInt().coerceAtLeast(1)
-        val clampedHeight = (heightPx * scale).toInt().coerceAtLeast(1)
-        Log.d(
-            TAG,
-            "Clamped chart dimensions ${widthPx}x$heightPx -> ${clampedWidth}x$clampedHeight " +
-                "(screen area $screenArea, max bitmap area $maxBitmapArea)"
-        )
-        return Pair(clampedWidth, clampedHeight)
+        val clamped = sizes.map { (w, h) ->
+            Pair((w * scale).toInt().coerceAtLeast(1), (h * scale).toInt().coerceAtLeast(1))
+        }
+        Log.d(TAG, "Clamped chart sizes $sizes -> $clamped (screen area $screenArea, max bitmap area $maxBitmapArea)")
+        return clamped
+    }
+
+    /**
+     * Sizes in dp at which the launcher may show a widget, portrait first. Launchers
+     * list them since Android 12 (a foldable has more than two); before that, and for
+     * launchers that don't, portrait is min width x max height and landscape is
+     * max width x min height. Empty when the launcher gave no size.
+     */
+    fun widgetSizes(options: Bundle): List<SizeF> {
+        @Suppress("DEPRECATION") // The typed getter needs API 33.
+        val listed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            options.getParcelableArrayList<SizeF>(AppWidgetManager.OPTION_APPWIDGET_SIZES)
+        } else {
+            null
+        }
+        val fromLauncher = listed.orEmpty().filter { it.width > 0 && it.height > 0 }
+        val sizes = fromLauncher.ifEmpty {
+            fun dp(key: String) = options.getInt(key).toFloat()
+            listOf(
+                SizeF(dp(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH), dp(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)),
+                SizeF(dp(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH), dp(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT))
+            ).filter { it.width > 0 && it.height > 0 }
+        }
+        return sizes.distinct().take(MAX_WIDGET_SIZES)
+    }
+
+    /**
+     * [sizes] as they should be passed to RemoteViews. Android skips a version that is
+     * taller than the widget, and launchers can list a few dp more than they give (a
+     * folded Pixel 9 Pro Fold: 259 for 247), so heights are lowered a little. Not where
+     * the launcher also lists a slightly lower height: then the exact one is known, and
+     * lowering both would make the taller one win.
+     */
+    fun withHeightTolerance(sizes: List<SizeF>): List<SizeF> = sizes.map { size ->
+        val lowered = size.height * HEIGHT_TOLERANCE
+        val listsSlightlyLower = sizes.any {
+            abs(it.width - size.width) < 1f && it.height >= lowered && it.height < size.height
+        }
+        if (listsSlightlyLower) size else SizeF(size.width, lowered)
     }
 
     /**

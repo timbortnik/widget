@@ -5,6 +5,8 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.os.Build
+import android.os.Bundle
+import android.util.SizeF
 import android.view.View
 import androidx.test.core.app.ApplicationProvider
 import java.text.SimpleDateFormat
@@ -288,6 +290,82 @@ class WidgetUtilsTest {
         setScreen(1080, 2400)
         assertEquals(Pair(0, 500), WidgetUtils.clampChartDimensions(context, 0, 500))
         assertEquals(Pair(-1, -1), WidgetUtils.clampChartDimensions(context, -1, -1))
+    }
+
+    @Test
+    fun `clampChartSizes keeps sizes that fit together`() {
+        setScreen(1080, 2400)
+        val sizes = listOf(Pair(1000, 600), Pair(1400, 400))
+        assertEquals(sizes, WidgetUtils.clampChartSizes(context, sizes))
+    }
+
+    @Test
+    fun `clampChartSizes fits all sizes together into the budget`() {
+        setScreen(1080, 2400)
+        // Each fits on its own, both together don't.
+        val sizes = listOf(Pair(1000, 1500), Pair(2000, 700))
+        val clamped = WidgetUtils.clampChartSizes(context, sizes)
+
+        val area = clamped.sumOf { (w, h) -> w.toLong() * h }
+        assertTrue("total $area must be <= 0.6x screen", area <= screenArea() * 3L / 5L)
+        for ((before, after) in sizes.zip(clamped)) {
+            assertEquals(before.first.toDouble() / before.second, after.first.toDouble() / after.second, 0.02)
+        }
+    }
+
+    // ---- widgetSizes ----
+
+    private fun sizeOptions(minW: Int, maxW: Int, minH: Int, maxH: Int) = Bundle().apply {
+        putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, minW)
+        putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, maxW)
+        putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, minH)
+        putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, maxH)
+    }
+
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.R])
+    fun `widgetSizes gives portrait then landscape before Android 12`() {
+        assertEquals(
+            listOf(SizeF(440f, 256f), SizeF(583f, 230f)),
+            WidgetUtils.widgetSizes(sizeOptions(440, 583, 230, 256))
+        )
+    }
+
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.S])
+    fun `widgetSizes uses every size the launcher lists`() {
+        val listed = arrayListOf(SizeF(350f, 218f), SizeF(600f, 180f), SizeF(440f, 256f), SizeF(350f, 218f))
+        val options = sizeOptions(350, 600, 180, 256)
+        options.putParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES, listed)
+        assertEquals(listed.distinct(), WidgetUtils.widgetSizes(options))
+    }
+
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.S])
+    fun `widgetSizes falls back when the launcher lists none`() {
+        assertEquals(
+            listOf(SizeF(440f, 256f), SizeF(583f, 230f)),
+            WidgetUtils.widgetSizes(sizeOptions(440, 583, 230, 256))
+        )
+    }
+
+    @Test
+    fun `widgetSizes gives one size when both orientations match`() {
+        assertEquals(listOf(SizeF(350f, 218f)), WidgetUtils.widgetSizes(sizeOptions(350, 350, 218, 218)))
+    }
+
+    @Test
+    fun `widgetSizes is empty when the launcher gives no size`() {
+        assertEquals(emptyList<SizeF>(), WidgetUtils.widgetSizes(Bundle()))
+    }
+
+    @Test
+    fun `withHeightTolerance lowers heights except above a slightly lower one`() {
+        val sizes = listOf(SizeF(360f, 224f), SizeF(360f, 218f), SizeF(289f, 220f), SizeF(360f, 100f))
+        assertEquals(
+            listOf(SizeF(360f, 224f), SizeF(360f, 218f * 0.95f), SizeF(289f, 220f * 0.95f), SizeF(360f, 100f * 0.95f)),
+            WidgetUtils.withHeightTolerance(sizes)
+        )
     }
 
     private fun setBackgroundRestricted(restricted: Boolean) {
