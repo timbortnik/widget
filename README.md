@@ -51,10 +51,12 @@ chart. Powered by the free Open-Meteo API.
 ## Screenshots
 
 <p>
-  <img src="store/screenshots/screen1.png" width="22%" alt="Home screen widget">
-  <img src="store/screenshots/screen2.png" width="22%" alt="In-app chart">
-  <img src="store/screenshots/screen3.png" width="22%" alt="Dark mode">
-  <img src="store/screenshots/screen4.png" width="22%" alt="Location picker">
+  <img src="store/screenshots/screen2.png" width="30%" alt="48-hour and 7-day widgets on the home screen">
+  <img src="store/screenshots/screen1.png" width="30%" alt="The same widgets in dark mode">
+  <img src="store/screenshots/screen4.png" width="30%" alt="The app">
+  <img src="store/screenshots/screen3.png" width="30%" alt="The app in dark mode">
+  <img src="store/screenshots/screen5.png" width="30%" alt="Theme and color scheme">
+  <img src="store/screenshots/screen6.png" width="30%" alt="City search">
 </p>
 
 ## Installation
